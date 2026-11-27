@@ -1,42 +1,54 @@
 Standard: c++20
 
-UseTab: ForIndentation
-IndentWidth: 8
-TabWidth: 8
-AccessModifierOffset: -8
-ContinuationIndentWidth: 8
-ConstructorInitializerIndentWidth: 8
-MaxEmptyLinesToKeep: 1
+UseTab: Never
+IndentWidth: 2
+ContinuationIndentWidth: 2
+ConstructorInitializerIndentWidth: 2
+AccessModifierOffset: -1
 NamespaceIndentation: None
-InsertBraces: true
+IndentPPDirectives: BeforeHash
 
-ColumnLimit: 140
-ReflowComments: true
+ColumnLimit: 100
+MaxEmptyLinesToKeep: 1
+
+InsertBraces: true
 BreakBeforeBraces: Attach
+
+ReflowComments: Always
 AlwaysBreakTemplateDeclarations: Yes
+AlignAfterOpenBracket: Align
+AlignOperands: AlignAfterOperator
+
+AllowShortFunctionsOnASingleLine: InlineOnly
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortLambdasOnASingleLine: Empty
+AllowShortEnumsOnASingleLine: false
+AllowShortCompoundRequirementOnASingleLine: true
+
+AlignConsecutiveAssignments:
+  Enabled: true
+  AlignFunctionDeclarations: true
+AlignConsecutiveMacros: Consecutive
+AlignConsecutiveBitFields: Consecutive
+AlignConsecutiveDeclarations:
+  Enabled: false
+AlignConsecutiveShortCaseStatements:
+  Enabled: true
+AlignArrayOfStructures: Left
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 1
+AlignEscapedNewlines: Right
+
+BreakConstructorInitializers: BeforeComma
+PackConstructorInitializers: Never
 
 DerivePointerAlignment: false
 PointerAlignment: Left
 QualifierAlignment: Right
 
-AllowShortFunctionsOnASingleLine: true
-AllowShortIfStatementsOnASingleLine: false
-AllowShortLoopsOnASingleLine: false
-AllowShortBlocksOnASingleLine: false
-AllowShortCaseLabelsOnASingleLine: false
-AllowShortLambdasOnASingleLine: false
-AllowShortEnumsOnASingleLine: false
-
-AlignConsecutiveAssignments: Consecutive
-AlignAfterOpenBracket: Align
-AlignConsecutiveMacros: true
-AlignTrailingComments:
-  Kind: Always
-  OverEmptyLines: 1
-
-IndentPPDirectives: BeforeHash
-AlignEscapedNewlines: Right
-SortIncludes: true
-
-BreakConstructorInitializers: BeforeComma
-PackConstructorInitializers: Never
+SortIncludes:
+  Enabled: true

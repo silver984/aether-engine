@@ -9,35 +9,38 @@
 namespace aether {
 
 strong_ref<Texture> loader<Texture>::load(zip_archive const& arc, std::string_view filename) {
-	std::string fn(filename);
-	fn.append(".png");
+  std::string fn(filename);
+  fn.append(".png");
 
-	if (!arc.contains(fn)) {
-		return nullptr;
-	}
+  if (!arc.contains(fn)) {
+    return nullptr;
+  }
 
-	blob buffer = arc.read(fn);
+  blob buffer = arc.read(fn);
 
-	if (buffer.empty()) {
-		return nullptr;
-	}
+  if (buffer.empty()) {
+    return nullptr;
+  }
 
-	Image img = LoadImageFromMemory(".png", reinterpret_cast<unsigned char*>(buffer.data()), (int)buffer.size());
+  Image img = LoadImageFromMemory(".png", reinterpret_cast<unsigned char*>(buffer.data()),
+                                  (int)buffer.size());
 
-	if (!IsImageValid(img)) {
-		return nullptr;
-	}
+  if (!IsImageValid(img)) {
+    return nullptr;
+  }
 
-	strong_ref<Texture> tex = strong<Texture>(LoadTextureFromImage(img));
+  strong_ref<Texture> tex = strong<Texture>(LoadTextureFromImage(img));
 
-	if (!IsTextureValid(*tex)) {
-		return nullptr;
-	}
+  if (!IsTextureValid(*tex)) {
+    return nullptr;
+  }
 
-	UnloadImage(img);
-	return tex;
+  UnloadImage(img);
+  return tex;
 };
 
-void loader<Texture>::unload(Texture const& texture) { UnloadTexture(texture); }
+void loader<Texture>::unload(Texture const& texture) {
+  UnloadTexture(texture);
+}
 
 } // namespace aether

@@ -7,8 +7,8 @@
 namespace aether::_renderer_impl {
 
 struct draw_guard_ final {
-	draw_guard_();
-	~draw_guard_();
+  draw_guard_();
+  ~draw_guard_();
 };
 
 void setup_2d_();

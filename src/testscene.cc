@@ -9,27 +9,27 @@
 using namespace aether;
 
 bool testscene::init_() {
-	if (!scene::init_()) {
-		return false;
-	}
+  if (!scene::init_()) {
+    return false;
+  }
 
-	zip_archive pak("aether.pak");
-	strong_ref<node> boy = node::create(this->ctx_);
+  zip_archive pak("aether.pak");
+  strong_ref<node> boy = node::create(this->ctx_);
 
-	if (!boy) {
-		return false;
-	}
+  if (!boy) {
+    return false;
+  }
 
-	{
-		strong_ref<sprite> sc = boy->add_component<sprite>();
-		sc->set_texture(pak, "boy");
-		sc->set_antialiasing(true);
+  {
+    strong_ref<sprite> sc = boy->add_component<sprite>();
+    sc->set_texture(pak, "boy");
+    sc->set_antialiasing(true);
 
-		strong_ref<transform> tc = boy->component<transform>();
-		tc->set_scale(0.6f);
-		tc->set_position(static_cast<vec2<float>>(window::bounds()) * 0.5f);
-		this->add_child(boy);
-	}
+    strong_ref<transform> tc = boy->component<transform>();
+    tc->set_scale(0.6f);
+    tc->set_position(static_cast<vec2<float>>(window::bounds()) * 0.5f);
+    this->add_child(boy);
+  }
 
-	return true;
+  return true;
 }

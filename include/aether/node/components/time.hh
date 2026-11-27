@@ -7,13 +7,17 @@
 namespace aether {
 
 class time final : public node_component {
-public:
-	using node_component::node_component;
-	void set_scale(float val) { scale_ = std::max(val, 0.f); }
-	[[nodiscard]] float scale() const { return scale_; }
+ public:
+  using node_component::node_component;
+  void set_scale(float val) {
+    scale_ = std::max(val, 0.f);
+  }
+  [[nodiscard]] float scale() const {
+    return scale_;
+  }
 
-private:
-	float scale_ = 1.f;
+ private:
+  float scale_ = 1.f;
 };
 
 } // namespace aether

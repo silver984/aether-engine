@@ -19,27 +19,29 @@ namespace aether::_res_impl {
 
 template <typename T>
 concept loadable_ = requires {
-	{ loader<T>::load(std::declval<zip_archive const&>(), std::declval<std::string_view>()) } -> std::same_as<strong_ref<T>>;
-	{ loader<T>::unload(std::declval<T const&>()) } -> std::same_as<void>;
+  {
+    loader<T>::load(std::declval<zip_archive const&>(), std::declval<std::string_view>())
+  } -> std::same_as<strong_ref<T>>;
+  { loader<T>::unload(std::declval<T const&>()) } -> std::same_as<void>;
 };
 
 struct resource_cleaner_ final {
-	resource_cleaner_() = delete;
+  resource_cleaner_() = delete;
 
-	static void schedule_once_for_cleanup(void (*fn)()) {
-		if (!std::ranges::contains(queue_, fn)) {
-			queue_.push_back(fn);
-		}
-	}
+  static void schedule_once_for_cleanup(void (*fn)()) {
+    if (!std::ranges::contains(queue_, fn)) {
+      queue_.push_back(fn);
+    }
+  }
 
-	static void purge_all_() {
-		for (auto it = queue_.begin(); it != queue_.end();) {
-			(*it)(); // call the function
-			it = queue_.erase(it);
-		}
-	}
+  static void purge_all_() {
+    for (auto it = queue_.begin(); it != queue_.end();) {
+      (*it)(); // call the function
+      it = queue_.erase(it);
+    }
+  }
 
-	static inline std::vector<void (*)()> queue_;
+  static inline std::vector<void (*)()> queue_;
 };
 
 } // namespace aether::_res_impl
@@ -48,62 +50,62 @@ namespace aether {
 
 template <_res_impl::loadable_ T>
 class resources final {
-	friend class game;
+  friend class game;
 
-public:
-	resources() = delete;
+ public:
+  resources() = delete;
 
-	[[nodiscard]] static strong_ref<T> load(zip_archive const& pkg, std::string_view file) {
-		if (strong_ref<T> from_cache = cache_fetch_(file)) {
-			return from_cache;
-		}
+  [[nodiscard]] static strong_ref<T> load(zip_archive const& pkg, std::string_view file) {
+    if (strong_ref<T> from_cache = cache_fetch_(file)) {
+      return from_cache;
+    }
 
-		strong_ref<T> out = nullptr;
+    strong_ref<T> out = nullptr;
 
-		{
-			util::timer_guard<trace> const timer({"Loading resource \"{}\"", file});
-			out = loader<T>::load(pkg, file);
-			if (!out) {
-				log<error>({"Failed"});
-				return nullptr;
-			}
-		}
+    {
+      util::timer_guard<trace> const timer({"Loading resource \"{}\"", file});
+      out = loader<T>::load(pkg, file);
+      if (!out) {
+        log<error>({"Failed"});
+        return nullptr;
+      }
+    }
 
-		purge_unused_();
-		auto const [it, _] = cache_.emplace(std::string(file), std::move(out));
-		_res_impl::resource_cleaner_::schedule_once_for_cleanup(&purge_all_);
-		return it->second;
-	}
+    purge_unused_();
+    auto const [it, _] = cache_.emplace(std::string(file), std::move(out));
+    _res_impl::resource_cleaner_::schedule_once_for_cleanup(&purge_all_);
+    return it->second;
+  }
 
-private:
-	[[nodiscard]] static strong_ref<T> cache_fetch_(std::string_view file) {
-		if (auto const it = cache_.find(file); it != cache_.end()) {
-			return it->second;
-		}
-		return nullptr;
-	}
+ private:
+  [[nodiscard]] static strong_ref<T> cache_fetch_(std::string_view file) {
+    if (auto const it = cache_.find(file); it != cache_.end()) {
+      return it->second;
+    }
+    return nullptr;
+  }
 
-	static void purge_unused_() {
-		for (auto it = cache_.begin(); it != cache_.end();) {
-			if (it->second.strong_count() <= 1) {
-				unload_(*it->second);
-				it = cache_.erase(it);
-				continue;
-			}
-			++it;
-		}
-	}
+  static void purge_unused_() {
+    for (auto it = cache_.begin(); it != cache_.end();) {
+      if (it->second.strong_count() <= 1) {
+        unload_(*it->second);
+        it = cache_.erase(it);
+        continue;
+      }
+      ++it;
+    }
+  }
 
-	static void purge_all_() {
-		for (auto it = cache_.begin(); it != cache_.end();) {
-			unload_(*it->second);
-			it = cache_.erase(it);
-		}
-	}
+  static void purge_all_() {
+    for (auto it = cache_.begin(); it != cache_.end();) {
+      unload_(*it->second);
+      it = cache_.erase(it);
+    }
+  }
 
-	static void unload_(T& data) { loader<T>::unload(data); }
+  static void unload_(T& data) { loader<T>::unload(data); }
 
-	static inline util::string_map<strong_ref<T>> cache_;
+  static inline util::string_map<strong_ref<T>> cache_;
 };
 
 } // namespace aether

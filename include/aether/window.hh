@@ -9,16 +9,16 @@
 namespace aether::window {
 
 enum class flags : uint8_t {
-	none        = 0,
-	resizable   = 1 << 0,
-	undecorated = 1 << 1,
+  none        = 0,
+  resizable   = 1 << 0,
+  undecorated = 1 << 1,
 };
 
 struct configuration final {
-	std::string_view title                         = "unnamed";
-	size<uint32_t> bounds                          = {360};
-	uint32_t fps                                   = 60;
-	util::operable_enum_class<window::flags> flags = flags::none;
+  std::string_view title                         = "unnamed";
+  size<uint32_t> bounds                          = {360};
+  uint32_t fps                                   = 60;
+  util::operable_enum_class<window::flags> flags = flags::none;
 };
 
 [[nodiscard]] size<uint32_t> bounds();
