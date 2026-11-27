@@ -4,7 +4,7 @@ Aether Engine is distributed under multiple licenses.
 
 ## Source Code
 
-Aether Engine's source code is licensed under the **MIT License.** Read the license [here.](licenses/Aether%20Engine/LICENSE-MIT.txt)
+Aether Engine's source code is licensed under **GNU General Public License v3.0 (GPL-3.0)** Read the license [here.](licenses/Aether%20Engine/LICENSE-GPL3.txt)
 
 ## Content
 
@@ -20,7 +20,7 @@ This license applies only to assets created by Aether Engine and does NOT apply 
 
 - Third-party dependencies
 - External game assets (e.g. Friday Night Funkin' assets)
-- Source code (licensed separately under MIT)
+- Source code (licensed separately under GPL-3.0)
 
 ## Third-Party Notices
 
