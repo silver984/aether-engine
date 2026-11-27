@@ -22,12 +22,21 @@ target_sources(ae_rt PRIVATE ${AETHER_SOURCE})
 
 include(${CMAKE_SOURCE_DIR}/cmake/CPM.cmake)
 
+set(SDL_SHARED ON CACHE BOOL "" FORCE)
+set(SDL_STATIC OFF CACHE BOOL "" FORCE)
+set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+
 CPMAddPackage(
-  NAME              fmt
-  GITHUB_REPOSITORY fmtlib/fmt
-  GIT_TAG           12.1.0
+  NAME              SDL3
+  GITHUB_REPOSITORY libsdl-org/SDL
+  GIT_TAG           release-3.4.20
   GIT_SHALLOW       TRUE
 )
+
+add_library(glad STATIC)
+set(GLAD_DIR ${CMAKE_SOURCE_DIR}/vendor/glad)
+target_sources(glad PRIVATE ${GLAD_DIR}/src/glad.c)
+target_include_directories(glad PUBLIC ${GLAD_DIR}/include)
 
 add_library(soloud STATIC)
 
@@ -49,4 +58,17 @@ target_sources(
   ${SOLOUD_FILTER_SOURCE}
 )
 
-target_link_libraries(ae_rt PRIVATE fmt::fmt soloud)
+CPMAddPackage(
+  NAME              fmt
+  GITHUB_REPOSITORY fmtlib/fmt
+  GIT_TAG           12.1.0
+  GIT_SHALLOW       TRUE
+)
+
+target_link_libraries(
+  ae_rt PRIVATE
+  SDL3::SDL3
+  glad
+  soloud
+  fmt::fmt
+)
