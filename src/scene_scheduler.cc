@@ -1,4 +1,4 @@
-#include <aether/log.hh>
+#include <aether/debug/log.hh>
 #include <aether/scene.hh>
 #include <aether/scene_scheduler.hh>
 

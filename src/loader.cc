@@ -1,4 +1,3 @@
-#include <aether/blob.hh>
 #include <aether/loader.hh>
 #include <aether/zip_archive.hh>
 

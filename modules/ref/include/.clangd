@@ -1,4 +1,0 @@
-If:
-  PathMatch: .*aether/ref\.hh
-Diagnostics:
-  UnusedIncludes: None

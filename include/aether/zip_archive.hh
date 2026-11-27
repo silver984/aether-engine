@@ -1,11 +1,14 @@
 #pragma once
 
-#include <aether/blob.hh>
 #include <aether/ref.hh>
 
+#include <cstddef>
 #include <string_view>
+#include <vector>
 
 namespace aether {
+
+using blob = std::vector<std::byte>;
 
 class zip_archive final {
  public:

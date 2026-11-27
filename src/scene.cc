@@ -1,4 +1,4 @@
-#include <aether/node/node.hh>
+#include <aether/node.hh>
 #include <aether/scene.hh>
 
 namespace aether {

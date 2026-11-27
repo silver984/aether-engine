@@ -1,7 +1,7 @@
 #include <aether/context.hh>
-#include <aether/node/components/sprite.hh>
-#include <aether/node/components/transform.hh>
-#include <aether/node/node.hh>
+#include <aether/node-components/sprite.hh>
+#include <aether/node-components/transform.hh>
+#include <aether/node.hh>
 #include <aether/testscene.hh>
 #include <aether/window.hh>
 #include <aether/zip_archive.hh>

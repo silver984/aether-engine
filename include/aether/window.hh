@@ -1,7 +1,7 @@
 #pragma once
 
-#include <aether/operable_enum_class.hh>
-#include <aether/size.hh>
+#include <aether/math/size.hh>
+#include <aether/util/operable_enum_class.hh>
 
 #include <cstdint>
 #include <string_view>

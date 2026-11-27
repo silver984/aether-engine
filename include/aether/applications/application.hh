@@ -1,6 +1,6 @@
 #pragma once
 
-#include <aether/size.hh>
+#include <aether/math/size.hh>
 #include <aether/window.hh>
 
 namespace aether {
@@ -37,9 +37,7 @@ class application {
   virtual void on_window_minimized_() {}
   virtual void on_window_restored_() {}
 
-  [[nodiscard]] virtual window::configuration window_configuration_() const {
-    return {};
-  }
+  [[nodiscard]] virtual window::configuration window_configuration_() const { return {}; }
 
  private:
   void shutdown_();

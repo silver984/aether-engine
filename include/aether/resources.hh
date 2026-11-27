@@ -1,10 +1,10 @@
 #pragma once
 
+#include <aether/debug/log.hh>
 #include <aether/loader.hh>
-#include <aether/log.hh>
 #include <aether/ref.hh>
-#include <aether/string_map.hh>
-#include <aether/timer_guard.hh>
+#include <aether/util/string_map.hh>
+#include <aether/util/timer_guard.hh>
 #include <aether/zip_archive.hh>
 
 #include <algorithm>

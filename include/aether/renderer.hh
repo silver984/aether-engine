@@ -1,6 +1,6 @@
 #pragma once
 
-#include <aether/mat3.hh>
+#include <aether/math/mat3.hh>
 #include <aether/rect.hh>
 #include <aether/rgba.hh>
 

@@ -1,6 +1,6 @@
+#include <aether/math/size.hh>
+#include <aether/math/vec2.hh>
 #include <aether/renderer.hh>
-#include <aether/size.hh>
-#include <aether/vec2.hh>
 
 #include <raylib.h>
 #include <raymath.h>

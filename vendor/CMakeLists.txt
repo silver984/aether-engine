@@ -1,6 +1,3 @@
-target_include_directories(app PRIVATE miniz)
-target_sources(app PRIVATE miniz/miniz.c)
-
 add_library(soloud STATIC)
 
 file(GLOB_RECURSE SOLOUD_AUDIO_SOURCE soloud/src/audiosource/*.c*)
