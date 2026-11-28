@@ -34,6 +34,7 @@ cmake --build --preset <build-preset-name>
 - Try to use modern C++23 features.
 - Try to avoid massive class hierarchies.
 - Prefer not to settle for globals, go for explicit dependency injection instead.
+- Prefer `std::string_view` over `std::string const&`.
 - Don't use `#pragma once`, use header guards instead.
 - When using compiler specific features, try to unify functionality to work with other compilers as well.
 - Use and write cross platform code.
