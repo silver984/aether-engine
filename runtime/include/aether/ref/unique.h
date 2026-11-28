@@ -57,14 +57,14 @@ class unique_ref final {
 
   unique_ref& operator=(unique_ref&& ref) {
     if (this != &ref) {
-      return move_(ref);
+      return move(ref);
     }
     return *this;
   }
 
   template <std::derived_from<T> U>
   unique_ref& operator=(unique_ref<U>&& ref) {
-    return move_(ref);
+    return move(ref);
   }
 
   [[nodiscard]] bool operator==(std::nullptr_t) const { return get() == nullptr; }
@@ -95,7 +95,7 @@ class unique_ref final {
   }
 
   template <std::derived_from<T> U_>
-  unique_ref& move_(unique_ref<U_>& ref) {
+  unique_ref& move(unique_ref<U_>& ref) {
     release();
     block_ = std::exchange(ref.block_, nullptr);
     return *this;
