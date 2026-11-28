@@ -13,9 +13,6 @@
 
 namespace aether {
 
-template <typename T>
-concept is_self_ref = requires { typename T::aether_self_ref; };
-
 struct ref_factory;
 
 template <typename T>
@@ -139,7 +136,8 @@ class strong_ref final {
     block_->strong_count = 1;
     block_->weak_count   = 1; // implicit count
 
-    if constexpr (is_self_ref<T>) {
+    constexpr bool is_self_ref = requires { typename T::aether_self_ref; };
+    if constexpr (is_self_ref) {
       ptr->init_self_reference(*this);
     }
   }
