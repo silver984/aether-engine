@@ -12,8 +12,8 @@ renderer::~renderer() {
 }
 
 unique_ref<renderer> renderer::create(SDL_Window& sdl_window) {
-  unique_ref<renderer> out = create_unique_ref<renderer>();
-  out->sdl_gl_ctx_         = SDL_GL_CreateContext(&sdl_window);
+  unique_ref<renderer> out(new renderer);
+  out->sdl_gl_ctx_ = SDL_GL_CreateContext(&sdl_window);
 
   if (!out->sdl_gl_ctx_ ||
       !gladLoadGLLoader(reinterpret_cast<GLADloadproc>(SDL_GL_GetProcAddress))) {

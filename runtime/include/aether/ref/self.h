@@ -28,8 +28,8 @@ class self_ref {
   self_ref()          = default;
   virtual ~self_ref() = default;
 
-  [[nodiscard]] strong_ref<T> strong_self() const { return weak_.construct(); }
-  [[nodiscard]] weak_ref<T>   weak_self() const { return weak_; }
+  strong_ref<T> strong_self() const { return weak_.construct(); }
+  weak_ref<T>   weak_self() const { return weak_; }
 
  private:
   void init_self_ref(strong_ref<T> const& val) { weak_ = val; }

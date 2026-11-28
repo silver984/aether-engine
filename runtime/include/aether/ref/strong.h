@@ -79,12 +79,12 @@ class strong_ref final {
     }
   }
 
-  [[nodiscard]] T* get() const { return ptr_; }
-  [[nodiscard]] T* operator->() const { return get(); }
-  [[nodiscard]] T& operator*() const { return *get(); }
+  T* get() const { return ptr_; }
+  T* operator->() const { return get(); }
+  T& operator*() const { return *get(); }
 
-  [[nodiscard]] std::uint32_t strong_count() const { return block_ ? block_->strong_count : 0; }
-  [[nodiscard]] std::uint32_t weak_count() const { return block_ ? (block_->weak_count - 1) : 0; }
+  std::uint32_t strong_count() const { return block_ ? block_->strong_count : 0; }
+  std::uint32_t weak_count() const { return block_ ? (block_->weak_count - 1) : 0; }
 
   explicit operator bool() const { return get() != nullptr; }
 
@@ -112,16 +112,16 @@ class strong_ref final {
     return move(ref);
   }
 
-  [[nodiscard]] bool operator==(std::nullptr_t) const { return get() == nullptr; }
-  [[nodiscard]] bool operator!=(std::nullptr_t) const { return !(*this == nullptr); }
+  bool operator==(std::nullptr_t) const { return get() == nullptr; }
+  bool operator!=(std::nullptr_t) const { return !(*this == nullptr); }
 
   template <std::derived_from<T> U>
-  [[nodiscard]] bool operator==(strong_ref<U> const& ref) const {
+  bool operator==(strong_ref<U> const& ref) const {
     return get() == ref.get();
   }
 
   template <std::derived_from<T> U>
-  [[nodiscard]] bool operator!=(strong_ref<U> const& ref) const {
+  bool operator!=(strong_ref<U> const& ref) const {
     return !(*this == ref);
   }
 

@@ -11,11 +11,14 @@
 namespace aether {
 
 class renderer final {
+ private:
+  renderer() = default;
+
  public:
   ~renderer();
 
-  [[nodiscard]] static unique_ref<renderer> create(SDL_Window& sdl_window);
-  [[nodiscard]] static bool                 ensure_gl_attributes();
+  static unique_ref<renderer> create(SDL_Window& sdl_window);
+  static bool                 ensure_gl_attributes();
 
   void clear();
 

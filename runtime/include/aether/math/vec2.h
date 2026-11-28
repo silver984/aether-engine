@@ -24,7 +24,7 @@ struct vec2 final {
 
   template <typename U>
     requires std::is_arithmetic_v<U>
-  [[nodiscard]] static constexpr vec2 convert(vec2<U> other) {
+  static constexpr vec2 convert(vec2<U> other) {
     return vec2((U) other.x, (U) other.y);
   }
 
@@ -33,11 +33,11 @@ struct vec2 final {
     return std::forward_like<Self>(self);
   }
 
-  [[nodiscard]] constexpr vec2 operator-() { return vec2(-x, -y); }
-  [[nodiscard]] constexpr vec2 operator+(vec2 rhs) { return vec2(x + rhs.x, y + rhs.y); }
-  [[nodiscard]] constexpr vec2 operator-(vec2 rhs) { return vec2(x - rhs.x, y - rhs.y); }
-  [[nodiscard]] constexpr vec2 operator*(vec2 rhs) { return vec2(x * rhs.x, y * rhs.y); }
-  [[nodiscard]] constexpr vec2 operator/(vec2 rhs) { return vec2(x / rhs.x, y / rhs.y); }
+  constexpr vec2 operator-() { return vec2(-x, -y); }
+  constexpr vec2 operator+(vec2 rhs) { return vec2(x + rhs.x, y + rhs.y); }
+  constexpr vec2 operator-(vec2 rhs) { return vec2(x - rhs.x, y - rhs.y); }
+  constexpr vec2 operator*(vec2 rhs) { return vec2(x * rhs.x, y * rhs.y); }
+  constexpr vec2 operator/(vec2 rhs) { return vec2(x / rhs.x, y / rhs.y); }
 
   constexpr vec2& operator+=(vec2 rhs) {
     x += rhs.x;

@@ -11,14 +11,14 @@ window::~window() {
   SDL_Quit();
 }
 
-unique_ref<window> window::create() {
+unique_ref<window> window::create(std::string_view title, vec2<std::uint32_t> size) {
   if (!SDL_Init(SDL_INIT_VIDEO) || !renderer::ensure_gl_attributes()) {
     return nullptr;
   }
 
-  unique_ref<window> out = create_unique_ref<window>();
+  unique_ref<window> out(new window);
   out->sdl_window_ =
-    SDL_CreateWindow("Aether Engine", 1280, 720, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+    SDL_CreateWindow(title.data(), size.x, size.y, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
 
   if (!out->sdl_window_) {
     return nullptr;
@@ -26,6 +26,10 @@ unique_ref<window> window::create() {
 
   out->is_running_ = true;
   return out;
+}
+
+void window::set_minimum_size(vec2<std::uint32_t> val) const {
+  SDL_SetWindowMinimumSize(sdl_window_, val.x, val.y);
 }
 
 void window::poll_events() {

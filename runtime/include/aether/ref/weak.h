@@ -59,7 +59,7 @@ class weak_ref final {
     }
   }
 
-  [[nodiscard]] strong_ref<T> construct() const {
+  strong_ref<T> construct() const {
     if (is_expired()) {
       return nullptr;
     }
@@ -70,7 +70,7 @@ class weak_ref final {
     return out;
   }
 
-  [[nodiscard]] bool is_expired() const { return block_ == nullptr || block_->strong_count == 0; }
+  bool is_expired() const { return block_ == nullptr || block_->strong_count == 0; }
 
   weak_ref& operator=(weak_ref const& ref) {
     if (this == &ref) {

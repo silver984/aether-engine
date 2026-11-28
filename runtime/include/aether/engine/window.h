@@ -4,20 +4,29 @@
 #ifndef AETHER_ENGINE_WINDOW_H_
 #define AETHER_ENGINE_WINDOW_H_
 
+#include "../math/vec2.h"
 #include "../ref.h"
 
 #include <SDL3/SDL.h>
 
+#include <cstdint>
+#include <string_view>
+
 namespace aether {
 
 class window final {
+ private:
+  window() = default;
+
  public:
   ~window();
 
-  [[nodiscard]] static unique_ref<window> create();
+  static unique_ref<window> create(std::string_view title, vec2<std::uint32_t> size);
 
-  [[nodiscard]] bool        is_running() const { return is_running_; }
-  [[nodiscard]] SDL_Window* get_sdl() const { return sdl_window_; }
+  void set_minimum_size(vec2<std::uint32_t> val) const;
+
+  bool        is_running() const { return is_running_; }
+  SDL_Window* get_sdl() const { return sdl_window_; }
 
   void poll_events();
   void swap_buffers() const;

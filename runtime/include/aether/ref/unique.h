@@ -52,12 +52,10 @@ class unique_ref final {
     block_ = nullptr;
   }
 
-  [[nodiscard]] T* get() const {
-    return block_ ? static_cast<unique_ref_block<T>*>(block_)->ptr : nullptr;
-  }
+  T* get() const { return block_ ? static_cast<unique_ref_block<T>*>(block_)->ptr : nullptr; }
 
-  [[nodiscard]] T* operator->() const { return get(); }
-  [[nodiscard]] T& operator*() const { return *get(); }
+  T* operator->() const { return get(); }
+  T& operator*() const { return *get(); }
 
   explicit operator bool() const { return get() != nullptr; }
 
@@ -75,16 +73,16 @@ class unique_ref final {
     return move(ref);
   }
 
-  [[nodiscard]] bool operator==(std::nullptr_t) const { return get() == nullptr; }
-  [[nodiscard]] bool operator!=(std::nullptr_t) const { return !(*this == nullptr); }
+  bool operator==(std::nullptr_t) const { return get() == nullptr; }
+  bool operator!=(std::nullptr_t) const { return !(*this == nullptr); }
 
   template <std::derived_from<T> U>
-  [[nodiscard]] bool operator==(unique_ref<U> const& ref) const {
+  bool operator==(unique_ref<U> const& ref) const {
     return get() == ref.get();
   }
 
   template <std::derived_from<T> U>
-  [[nodiscard]] bool operator!=(unique_ref<U> const& ref) const {
+  bool operator!=(unique_ref<U> const& ref) const {
     return !(*this == ref);
   }
 

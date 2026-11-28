@@ -20,7 +20,7 @@ class mat3 final {
     return std::forward_like<Self>(self.m_[row * 3 + col]);
   }
 
-  [[nodiscard]] static mat3 rotation(float rad) {
+  static mat3 rotation(float rad) {
     float const c = std::cos(rad);
     float const s = std::sin(rad);
     mat3        out;
@@ -31,7 +31,7 @@ class mat3 final {
     return out;
   }
 
-  [[nodiscard]] static mat3 skew(vec2<> rad) {
+  static mat3 skew(vec2<> rad) {
     vec2<> const t(std::tan(rad.x), std::tan(rad.y));
     mat3         out;
     out[0, 1] = t.x;
@@ -39,30 +39,28 @@ class mat3 final {
     return out;
   }
 
-  [[nodiscard]] constexpr static mat3 translation(vec2<> val) {
+  constexpr static mat3 translation(vec2<> val) {
     mat3 out;
     out[0, 2] = val.x;
     out[1, 2] = val.y;
     return out;
   }
 
-  [[nodiscard]] constexpr static mat3 scale(vec2<> val) {
+  constexpr static mat3 scale(vec2<> val) {
     mat3 out;
     out[0, 0] = val.x;
     out[1, 1] = val.y;
     return out;
   }
 
-  [[nodiscard]] constexpr vec2<> transform_point(vec2<> val) const {
+  constexpr vec2<> transform_point(vec2<> val) const {
     return vec2<>(val.x * (*this)[0, 0] + val.y * (*this)[0, 1] + (*this)[0, 2],
                   val.x * (*this)[1, 0] + val.y * (*this)[1, 1] + (*this)[1, 2]);
   }
 
-  [[nodiscard]] constexpr vec2<> translation() const {
-    return vec2<>((*this)[0, 2], (*this)[1, 2]);
-  }
+  constexpr vec2<> translation() const { return vec2<>((*this)[0, 2], (*this)[1, 2]); }
 
-  [[nodiscard]] constexpr mat3 operator()(mat3 const& other) const {
+  constexpr mat3 operator()(mat3 const& other) const {
     mat3           out;
     constexpr auto range = std::views::iota(0, 3);
 
