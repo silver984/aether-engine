@@ -4,11 +4,11 @@
 #ifndef AETHER_REF_STRONG_H_
 #define AETHER_REF_STRONG_H_
 
+#include "../macros.h"
 #include "block.h"
 
 #include <concepts>
 #include <cstddef>
-#include <new>
 #include <utility>
 
 namespace aether {
@@ -31,6 +31,13 @@ class strong_ref final {
  public:
   strong_ref() = default;
   strong_ref(std::nullptr_t) {}
+
+  template <typename... Args>
+  explicit strong_ref(Args&&... args) {
+    construct(new T(std::forward<Args>(args)...));
+  }
+
+  explicit strong_ref(T* ptr) { construct(ptr); }
 
   strong_ref(strong_ref const& ref)
     : ptr_(ref.ptr_)
@@ -122,17 +129,11 @@ class strong_ref final {
   }
 
  private:
-  explicit strong_ref(T* ptr) {
-    if (!ptr) {
-      return;
-    }
+  void construct(T* ptr) {
+    AE_ASSERT(ptr != nullptr);
 
-    block_ = new (std::nothrow) shared_ref_block(ptr);
-
-    if (!block_) {
-      delete ptr;
-      return;
-    }
+    block_ = new shared_ref_block(ptr);
+    AE_ASSERT(block_ != nullptr);
 
     ptr_                 = ptr;
     block_->strong_count = 1;

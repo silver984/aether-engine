@@ -4,6 +4,7 @@
 #ifndef AETHER_REF_UNIQUE_H_
 #define AETHER_REF_UNIQUE_H_
 
+#include "../macros.h"
 #include "block.h"
 
 #include <concepts>
@@ -25,6 +26,13 @@ class unique_ref final {
   unique_ref() = default;
   unique_ref(std::nullptr_t) {}
   unique_ref(unique_ref const&) = delete;
+
+  template <typename... Args>
+  explicit unique_ref(Args&&... args) {
+    construct(new T(std::forward<Args>(args)...));
+  }
+
+  explicit unique_ref(T* ptr) { construct(ptr); }
 
   unique_ref(unique_ref&& ref)
     : block_(std::exchange(ref.block_, nullptr)) {}
@@ -81,17 +89,10 @@ class unique_ref final {
   }
 
  private:
-  explicit unique_ref(T* ptr) {
-    if (!ptr) {
-      return;
-    }
-
-    block_ = new (std::nothrow) unique_ref_block(ptr);
-
-    if (!block_) {
-      delete ptr;
-      return;
-    }
+  void construct(T* ptr) {
+    AE_ASSERT_NULLPTR(ptr);
+    block_ = new unique_ref_block(ptr);
+    AE_ASSERT_NULLPTR(block_);
   }
 
   template <std::derived_from<T> U_>

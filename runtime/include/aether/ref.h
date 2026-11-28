@@ -5,7 +5,6 @@
 #define AETHER_REF_H_
 
 // IWYU pragma: begin_exports
-#include "ref/factory.h"
 #include "ref/self.h"
 #include "ref/strong.h"
 #include "ref/unique.h"
