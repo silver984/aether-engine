@@ -41,9 +41,9 @@ cmake --build --preset <build-preset-name>
 - Forward declare only to avoid circular header include.
 - Separate header includes into blocks. Aether headers always go first, STL headers always go last.
 - Don't throw exceptions. You can use modern STL types (ex: `std::expected` for detailed errors), or simply return booleans or status enums.
-- Always catch and handle exceptions from libraries.
+  > The runtime is already disables exceptions also.
 - When using the STL's filesystem library, use non-throwing function overloads (ones that use `std::error_code`).
-- Use assertions using the already written `AE_ASSERT` macro.
+- Use assertions using the already made `AE_ASSERT` macro.
   > Remember to use assertions pragmatically.
 - In any case you want to vendor or introduce third party libraries, update [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and include their licenses inside the [licenses/](licenses/) directory.
 - You may use C-style cast between arithmetic types. Anything else, use explicit casts like `static_cast`.

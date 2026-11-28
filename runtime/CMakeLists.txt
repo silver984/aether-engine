@@ -26,6 +26,12 @@ target_sources(
   ${AETHER_ENGINE_SOURCE}
 )
 
+if(MSVC)
+  target_compile_options(ae_rt PRIVATE /EHs-c-)
+else()
+  target_compile_options(ae_rt PRIVATE -fno-exceptions)
+endif()
+
 include(${CMAKE_SOURCE_DIR}/cmake/CPM.cmake)
 
 set(SDL_SHARED ON CACHE BOOL "" FORCE)
