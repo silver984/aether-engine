@@ -19,6 +19,7 @@ unique_ref<renderer> renderer::create(SDL_Window& sdl_window) {
     return nullptr;
   }
 
+  SDL_GL_MakeCurrent(&sdl_window, out->gl_ctx_);
   return out;
 }
 
