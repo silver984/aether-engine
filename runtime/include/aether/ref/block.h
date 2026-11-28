@@ -14,8 +14,8 @@ struct ref_block {
 };
 
 struct counted_ref_block : ref_block {
-  uint32_t strong_count{};
-  uint32_t weak_count{};
+  std::uint32_t strong_count;
+  std::uint32_t weak_count;
 };
 
 template <typename T>

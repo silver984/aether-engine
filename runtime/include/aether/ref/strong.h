@@ -79,8 +79,8 @@ class strong_ref final {
   [[nodiscard]] T* operator->() const { return get(); }
   [[nodiscard]] T& operator*() const { return *get(); }
 
-  [[nodiscard]] uint32_t strong_count() const { return block_ ? block_->strong_count : 0; }
-  [[nodiscard]] uint32_t weak_count() const { return block_ ? (block_->weak_count - 1) : 0; }
+  [[nodiscard]] std::uint32_t strong_count() const { return block_ ? block_->strong_count : 0; }
+  [[nodiscard]] std::uint32_t weak_count() const { return block_ ? (block_->weak_count - 1) : 0; }
 
   explicit operator bool() const { return get() != nullptr; }
 

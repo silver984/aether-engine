@@ -47,6 +47,7 @@ class unique_ref final {
   [[nodiscard]] T* get() const {
     return block_ ? static_cast<unique_ref_block<T>*>(block_)->ptr : nullptr;
   }
+
   [[nodiscard]] T* operator->() const { return get(); }
   [[nodiscard]] T& operator*() const { return *get(); }
 
