@@ -11,7 +11,7 @@ namespace aether {
 
 void runtime_launch() {
   unique_ref<window>   wndw = window::create();
-  unique_ref<renderer> rndr = renderer::create(wndw->get_sdl());
+  unique_ref<renderer> rndr = renderer::create(*wndw->get_sdl());
 
   AE_ASSERT(wndw != nullptr);
   AE_ASSERT(rndr != nullptr);
