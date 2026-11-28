@@ -7,7 +7,7 @@
 namespace aether {
 
 window::~window() {
-  SDL_DestroyWindow(sdl_window_);
+  SDL_DestroyWindow(sdl_);
   SDL_Quit();
 }
 
@@ -17,10 +17,10 @@ unique_ref<window> window::create(std::string_view title, vec2<std::uint32_t> si
   }
 
   unique_ref<window> out(new window);
-  out->sdl_window_ =
+  out->sdl_ =
     SDL_CreateWindow(title.data(), size.x, size.y, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
 
-  if (!out->sdl_window_) {
+  if (!out->sdl_) {
     return nullptr;
   }
 
@@ -29,7 +29,7 @@ unique_ref<window> window::create(std::string_view title, vec2<std::uint32_t> si
 }
 
 void window::set_minimum_size(vec2<std::uint32_t> val) const {
-  SDL_SetWindowMinimumSize(sdl_window_, val.x, val.y);
+  SDL_SetWindowMinimumSize(sdl_, val.x, val.y);
 }
 
 void window::poll_events() {
@@ -42,7 +42,7 @@ void window::poll_events() {
 }
 
 void window::swap_buffers() const {
-  SDL_GL_SwapWindow(sdl_window_);
+  SDL_GL_SwapWindow(sdl_);
 }
 
 } // namespace aether

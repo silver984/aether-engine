@@ -11,6 +11,10 @@ namespace aether {
 
 class runtime final : public application {
  protected:
+  bool init() override;
+  void update() override;
+  void draw() override;
+
   constexpr std::string_view window_title() const override { return "Aether Engine"; }
 
   constexpr vec2<std::uint32_t> window_size() const override {

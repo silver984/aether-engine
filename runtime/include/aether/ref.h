@@ -5,10 +5,12 @@
 #define AETHER_REF_H_
 
 // IWYU pragma: begin_exports
+
 #include "ref/self.h"
 #include "ref/strong.h"
 #include "ref/unique.h"
 #include "ref/weak.h"
+
 // IWYU pragma: end_exports
 
 #endif // AETHER_REF_H_

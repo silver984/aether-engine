@@ -18,6 +18,11 @@ target_include_directories(
 )
 
 file(GLOB AETHER_GENERAL_SOURCE CONFIGURE_DEPENDS src/*.cxx)
+
+if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
+  list(REMOVE_ITEM SOURCES src/debug.cxx)
+endif()
+
 file(GLOB AETHER_ENGINE_SOURCE CONFIGURE_DEPENDS src/engine/*.cxx)
 
 target_sources(
@@ -50,6 +55,32 @@ set(GLAD_DIR ${CMAKE_SOURCE_DIR}/vendor/glad)
 target_sources(glad PRIVATE ${GLAD_DIR}/src/glad.c)
 target_include_directories(glad PUBLIC ${GLAD_DIR}/include)
 
+CPMAddPackage(
+  NAME              imgui
+  GITHUB_REPOSITORY ocornut/imgui
+  GIT_TAG           v1.93.1-docking
+  GIT_SHALLOW       TRUE
+  DOWNLOAD_ONLY     TRUE
+)
+
+add_library(
+  imgui STATIC
+  ${imgui_SOURCE_DIR}/imgui.cpp
+  ${imgui_SOURCE_DIR}/imgui_draw.cpp
+  ${imgui_SOURCE_DIR}/imgui_tables.cpp
+  ${imgui_SOURCE_DIR}/imgui_widgets.cpp
+  ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl3.cpp
+  ${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
+)
+
+target_include_directories(
+  imgui PUBLIC
+  ${imgui_SOURCE_DIR}
+  ${imgui_SOURCE_DIR}/backends
+)
+
+target_link_libraries(imgui PUBLIC SDL3::SDL3)
+
 add_library(soloud STATIC)
 
 set(SOLOUD_DIR ${CMAKE_SOURCE_DIR}/vendor/soloud)
@@ -74,5 +105,6 @@ target_link_libraries(
   ae_rt PUBLIC
   SDL3::SDL3
   glad
+  imgui
   soloud
 )

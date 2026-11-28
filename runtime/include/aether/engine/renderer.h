@@ -22,8 +22,10 @@ class renderer final {
 
   void clear();
 
+  SDL_GLContext gl_ctx() const { return gl_ctx_; }
+
  private:
-  SDL_GLContext sdl_gl_ctx_ = nullptr;
+  SDL_GLContext gl_ctx_ = nullptr;
 };
 
 } // namespace aether

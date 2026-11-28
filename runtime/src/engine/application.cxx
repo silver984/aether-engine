@@ -30,7 +30,7 @@ bool application::init() {
   }
 
   window_->set_minimum_size(minimum_window_size());
-  renderer_ = renderer::create(*window_->get_sdl());
+  renderer_ = renderer::create(*window_->sdl());
 
   if (!renderer_) {
     return false;

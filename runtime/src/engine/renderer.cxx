@@ -8,15 +8,14 @@
 namespace aether {
 
 renderer::~renderer() {
-  SDL_GL_DestroyContext(sdl_gl_ctx_);
+  SDL_GL_DestroyContext(gl_ctx_);
 }
 
 unique_ref<renderer> renderer::create(SDL_Window& sdl_window) {
   unique_ref<renderer> out(new renderer);
-  out->sdl_gl_ctx_ = SDL_GL_CreateContext(&sdl_window);
+  out->gl_ctx_ = SDL_GL_CreateContext(&sdl_window);
 
-  if (!out->sdl_gl_ctx_ ||
-      !gladLoadGLLoader(reinterpret_cast<GLADloadproc>(SDL_GL_GetProcAddress))) {
+  if (!out->gl_ctx_ || !gladLoadGLLoader(reinterpret_cast<GLADloadproc>(SDL_GL_GetProcAddress))) {
     return nullptr;
   }
 

@@ -24,6 +24,9 @@ class application {
 
   void run();
 
+  window*   get_window() { return window_.get(); }
+  renderer* get_renderer() { return renderer_.get(); }
+
  protected:
   virtual bool init();
   virtual void update() {}
@@ -36,8 +39,8 @@ class application {
  private:
   bool init_interface() { return init(); }
 
-  unique_ref<renderer> renderer_;
   unique_ref<window>   window_;
+  unique_ref<renderer> renderer_;
 };
 
 } // namespace aether

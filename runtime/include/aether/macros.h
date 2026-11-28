@@ -5,9 +5,13 @@
 #define AETHER_MACROS_H_
 
 // IWYU pragma: begin_exports
-#include "debug.h"
+
+#ifdef AE_DEBUG
+  #include "debug.h"
+#endif // AE_DEBUG
 
 #include <aether/export.h>
+
 // IWYU pragma: end_exports
 
 #include <cassert>

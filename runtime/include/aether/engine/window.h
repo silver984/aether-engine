@@ -26,13 +26,13 @@ class window final {
   void set_minimum_size(vec2<std::uint32_t> val) const;
 
   bool        is_running() const { return is_running_; }
-  SDL_Window* get_sdl() const { return sdl_window_; }
+  SDL_Window* sdl() const { return sdl_; }
 
   void poll_events();
   void swap_buffers() const;
 
  private:
-  SDL_Window* sdl_window_ = nullptr;
+  SDL_Window* sdl_        = nullptr;
   bool        is_running_ = false;
 };
 
