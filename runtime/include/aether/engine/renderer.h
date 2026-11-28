@@ -14,7 +14,7 @@ class renderer final {
  public:
   ~renderer();
 
-  [[nodiscard]] static unique_ref<renderer> create(SDL_Window* sdl_window);
+  [[nodiscard]] static unique_ref<renderer> create(SDL_Window& sdl_window);
   [[nodiscard]] static bool                 ensure_gl_attributes();
 
   void clear();
