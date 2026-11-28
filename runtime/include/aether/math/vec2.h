@@ -25,7 +25,7 @@ struct vec2 final {
   template <typename U>
     requires std::is_arithmetic_v<U>
   [[nodiscard]] static constexpr vec2 convert(vec2<U> other) {
-    return vec2(static_cast<U>(other.x), static_cast<U>(other.y));
+    return vec2((U) other.x, (U) other.y);
   }
 
   template <typename Self>
