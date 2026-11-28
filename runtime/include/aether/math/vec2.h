@@ -4,12 +4,14 @@
 #ifndef AETHER_VEC2_H_
 #define AETHER_VEC2_H_
 
-#include <aether/math/math_array.h>
+#include <type_traits>
+#include <utility>
 
 namespace aether {
 
-template <arithmetic T = float>
-struct vec2 final : math_array<vec2, T, 2> {
+template <typename T = float>
+  requires std::is_arithmetic_v<T>
+struct vec2 final {
   constexpr vec2() = default;
 
   constexpr vec2(T v)
@@ -20,9 +22,45 @@ struct vec2 final : math_array<vec2, T, 2> {
     : x(xv)
     , y(yv) {}
 
+  template <typename U>
+    requires std::is_arithmetic_v<U>
+  [[nodiscard]] static constexpr vec2 convert(vec2<U> other) {
+    return vec2(static_cast<U>(other.x), static_cast<U>(other.y));
+  }
+
   template <typename Self>
-  constexpr decltype(auto) operator[](this Self&& self, std::size_t i) {
-    return i == 0 ? std::forward_like<Self>(self.x) : std::forward_like<Self>(self.y);
+  constexpr decltype(auto) operator+(this Self&& self) {
+    return std::forward_like<Self>(self);
+  }
+
+  [[nodiscard]] constexpr vec2 operator-() { return vec2(-x, -y); }
+  [[nodiscard]] constexpr vec2 operator+(vec2 rhs) { return vec2(x + rhs.x, y + rhs.y); }
+  [[nodiscard]] constexpr vec2 operator-(vec2 rhs) { return vec2(x - rhs.x, y - rhs.y); }
+  [[nodiscard]] constexpr vec2 operator*(vec2 rhs) { return vec2(x * rhs.x, y * rhs.y); }
+  [[nodiscard]] constexpr vec2 operator/(vec2 rhs) { return vec2(x / rhs.x, y / rhs.y); }
+
+  constexpr vec2& operator+=(vec2 rhs) {
+    x += rhs.x;
+    y += rhs.y;
+    return *this;
+  }
+
+  constexpr vec2& operator-=(vec2 rhs) {
+    x -= rhs.x;
+    y -= rhs.y;
+    return *this;
+  }
+
+  constexpr vec2& operator*=(vec2 rhs) {
+    x *= rhs.x;
+    y *= rhs.y;
+    return *this;
+  }
+
+  constexpr vec2& operator/=(vec2 rhs) {
+    x /= rhs.x;
+    y /= rhs.y;
+    return *this;
   }
 
   T x = T{0};
