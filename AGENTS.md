@@ -45,6 +45,7 @@ cmake --build --preset <build-preset-name>
 - Use assertions using the already written `AE_ASSERT` macro.
   > Remember to use assertions pragmatically.
 - In any case you want to vendor or introduce third party libraries, update [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and include their licenses inside the [licenses/](licenses/) directory.
+- You may use C-style cast between arithmetic types. Anything else, use explicit casts like `static_cast`.
 
 ### Naming convention
 
