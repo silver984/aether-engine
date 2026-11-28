@@ -16,9 +16,11 @@
 #define AE_DLL AETHER_EXPORT
 
 #ifdef AE_DEBUG
-  #define AE_ASSERT(__EXPR__) ((__EXPR__) ? (void) 0 : aether::assertion_failure(#__EXPR__))
+  #define AE_ASSERT(__EXPR__)        ((__EXPR__) ? (void) 0 : aether::assertion_failure(#__EXPR__))
+  #define AE_ASSERT_NULLPTR(__PTR__) AE_ASSERT((__PTR__) != nullptr)
 #else
-  #define AE_ASSERT(...) ((void) 0)
+  #define AE_ASSERT(...)         ((void) 0)
+  #define AE_ASSERT_NULLPTR(...) ((void) 0)
 #endif
 
 #endif // AETHER_MACROS_H_
