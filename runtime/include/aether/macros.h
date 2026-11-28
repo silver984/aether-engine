@@ -6,11 +6,13 @@
 
 // IWYU pragma: begin_exports
 #include "debug.h"
+
 #include <aether/export.h>
 // IWYU pragma: end_exports
 
 #include <cassert>
 
+// shorter name
 #define AE_DLL AETHER_EXPORT
 
 #ifdef AE_DEBUG

@@ -19,6 +19,8 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU")
   target_link_options(launcher PRIVATE -mwindows)
 endif()
 
+# todo: probably just put all of this functionality in a python script
+
 # find_package(Python COMPONENTS Interpreter REQUIRED)
 # add_custom_command(
 #   TARGET launcher POST_BUILD

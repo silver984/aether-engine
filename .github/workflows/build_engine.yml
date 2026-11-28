@@ -1,3 +1,8 @@
+# Copyright (c) 2026 silver984
+# SPDX-License-Identifier: GPL-3.0
+
+# todo: UPDATE THIS, also we dont support other platforms than windows now
+
 name: Build Aether Engine
 
 on:

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0
 
 #include <aether/engine/renderer.h>
+#include <aether/macros.h>
 
 #include <glad/glad.h>
 
@@ -12,6 +13,8 @@ renderer::~renderer() {
 }
 
 unique_ref<renderer> renderer::create(SDL_Window* sdl_window) {
+  AE_ASSERT(sdl_window != nullptr);
+
   unique_ref<renderer> out = create_unique_ref<renderer>();
   out->sdl_gl_ctx_         = SDL_GL_CreateContext(sdl_window);
 
