@@ -130,10 +130,10 @@ class strong_ref final {
 
  private:
   void construct(T* ptr) {
-    AE_ASSERT(ptr != nullptr);
+    AE_ASSERT_NULLPTR(ptr);
 
     block_ = new shared_ref_block(ptr);
-    AE_ASSERT(block_ != nullptr);
+    AE_ASSERT_NULLPTR(block_);
 
     ptr_                 = ptr;
     block_->strong_count = 1;
