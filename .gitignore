@@ -11,3 +11,7 @@
 # CMake
 /build/
 /CMakeUserPresets.json
+
+# todo
+/runtime/include/aether/todo/
+/runtime/src/todo/

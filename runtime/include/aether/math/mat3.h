@@ -1,10 +1,10 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_MAT3_H_
-#define AETHER_MAT3_H_
+#ifndef AETHER_MATH_MAT3_H_
+#define AETHER_MATH_MAT3_H_
 
-#include <aether/math/vec2.h>
+#include "vec2.h"
 
 #include <cmath>
 #include <ranges>
@@ -23,7 +23,7 @@ class mat3 final {
   [[nodiscard]] static mat3 rotation(float rad) {
     float const c = std::cos(rad);
     float const s = std::sin(rad);
-    mat3 out;
+    mat3        out;
     out[0, 0] = c;
     out[0, 1] = -s;
     out[1, 0] = s;
@@ -33,7 +33,7 @@ class mat3 final {
 
   [[nodiscard]] static mat3 skew(vec2<> rad) {
     vec2<> const t(std::tan(rad.x), std::tan(rad.y));
-    mat3 out;
+    mat3         out;
     out[0, 1] = t.x;
     out[1, 0] = t.y;
     return out;
@@ -63,7 +63,7 @@ class mat3 final {
   }
 
   [[nodiscard]] constexpr mat3 operator()(mat3 const& other) const {
-    mat3 out;
+    mat3           out;
     constexpr auto range = std::views::iota(0, 3);
 
     for (std::size_t row : range) {
@@ -91,4 +91,4 @@ class mat3 final {
 
 } // namespace aether
 
-#endif // AETHER_MAT3_H_
+#endif // AETHER_MATH_MAT3_H_

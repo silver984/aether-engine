@@ -2,28 +2,19 @@
 
 Aether Engine includes software developed by third parties.
 
-## {fmt}
+## glad
 
-- Version: 12.1.0
-- Copyright: Copyright (c) 2012 - present, Victor Zverovich and {fmt} contributors
-- License: [MIT](licenses/{fmt}/LICENSE-MIT.txt)
-- Source: https://github.com/fmtlib/fmt
+- Version: v0.1.36
+- Copyright: Copyright (c) 2013-2021 David Herberth
+- License: [MIT](licenses/glad/LICENSE-MIT.txt)
+- Source: https://github.com/Dav1dde/glad
 
-## miniz
+## SDL
 
-- Version: 3.12.0
-- Copyrights:
-    - Copyright 2013-2014 RAD Game Tools and Valve Software
-    - Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
-- License: [MIT](licenses/miniz/LICENSE-MIT.txt)
-- Source: https://github.com/richgel999/miniz
-
-## raylib
-
-- Version: 6.0
-- Copyright: Copyright (c) 2013-2026 Ramon Santamaria (@raysan5)
-- License: [zlib](licenses/raylib/LICENSE-ZLIB.txt)
-- Source: https://github.com/raysan5/raylib
+- Version: release-3.4.20
+- Copyright: Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
+- License: [zlib](licenses/SDL/LICENSE-ZLIB.txt)
+- Source: https://github.com/libsdl-org/SDL
 
 ## SoLoud
 

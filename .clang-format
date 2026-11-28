@@ -34,7 +34,9 @@ AlignConsecutiveAssignments:
 AlignConsecutiveMacros: Consecutive
 AlignConsecutiveBitFields: Consecutive
 AlignConsecutiveDeclarations:
-  Enabled: false
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
 AlignConsecutiveShortCaseStatements:
   Enabled: true
 AlignArrayOfStructures: Left
@@ -52,3 +54,5 @@ QualifierAlignment: Right
 
 SortIncludes:
   Enabled: true
+
+SpaceAfterCStyleCast: true

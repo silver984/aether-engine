@@ -4,11 +4,11 @@
 #ifndef AETHER_RUNTIME_H_
 #define AETHER_RUNTIME_H_
 
-#include <aether/export.h>
+#include "macros.h"
 
 namespace aether {
 
-[[nodiscard]] AETHER_EXPORT int runtime_launch();
+AE_DLL void runtime_launch();
 
 }
 

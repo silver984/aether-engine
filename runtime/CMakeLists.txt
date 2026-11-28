@@ -17,8 +17,14 @@ target_include_directories(
   ${CMAKE_CURRENT_BINARY_DIR}/generated
 )
 
-file(GLOB AETHER_SOURCE CONFIGURE_DEPENDS src/*.cxx)
-target_sources(ae_rt PRIVATE ${AETHER_SOURCE})
+file(GLOB AETHER_GENERAL_SOURCE CONFIGURE_DEPENDS src/*.cxx)
+file(GLOB AETHER_ENGINE_SOURCE CONFIGURE_DEPENDS src/engine/*.cxx)
+
+target_sources(
+  ae_rt PRIVATE
+  ${AETHER_GENERAL_SOURCE}
+  ${AETHER_ENGINE_SOURCE}
+)
 
 include(${CMAKE_SOURCE_DIR}/cmake/CPM.cmake)
 
@@ -58,17 +64,9 @@ target_sources(
   ${SOLOUD_FILTER_SOURCE}
 )
 
-CPMAddPackage(
-  NAME              fmt
-  GITHUB_REPOSITORY fmtlib/fmt
-  GIT_TAG           12.1.0
-  GIT_SHALLOW       TRUE
-)
-
 target_link_libraries(
-  ae_rt PRIVATE
+  ae_rt PUBLIC
   SDL3::SDL3
   glad
   soloud
-  fmt::fmt
 )
