@@ -108,3 +108,9 @@ target_link_libraries(
   imgui
   soloud
 )
+
+if(BUILD_TESTING)
+  add_executable(ae_rt_ui_tests tests/ui_tests.cxx)
+  target_link_libraries(ae_rt_ui_tests PRIVATE ae_rt)
+  add_test(NAME ae_rt_ui_tests COMMAND ae_rt_ui_tests)
+endif()

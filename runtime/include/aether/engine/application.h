@@ -6,6 +6,7 @@
 
 #include "renderer.h"
 #include "window.h"
+#include <aether/ui/ui.h>
 
 namespace aether {
 
@@ -49,6 +50,7 @@ class application {
 
   window*   get_window() { return window_.get(); }
   renderer* get_renderer() { return renderer_.get(); }
+  ui::manager* get_ui_manager() { return &ui_manager_; }
 
  protected:
   virtual bool init();
@@ -73,6 +75,7 @@ class application {
   unique_ref<window>        window_;
   unique_ref<renderer>      renderer_;
   unique_ref<frame_limiter> frame_limiter_;
+  ui::manager               ui_manager_;
 
   std::uint32_t target_fps_ = 60;
 };

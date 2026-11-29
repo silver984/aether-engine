@@ -23,6 +23,7 @@ class runtime final : public application {
   constexpr vec2<std::uint32_t> minimum_window_size() const override {
     return vec2<std::uint32_t>(640, 480);
   }
+
 };
 
 AE_DLL void runtime_launch();
