@@ -26,6 +26,8 @@ bool runtime::init() {
   io.IniFilename = nullptr;
 
   this->set_target_fps(240);
+  this->get_window()->set_vsync(true);
+
   return true;
 }
 
