@@ -21,19 +21,12 @@ class window final {
   static unique_ref<window> create(std::string_view title, vec2<std::uint32_t> size);
 
   void set_minimum_size(vec2<std::uint32_t> val) const;
-  bool set_vsync(bool val) const { return SDL_GL_SetSwapInterval(val); }
+  bool set_vsync(bool val) const;
 
   SDL_Window* sdl() const { return sdl_; }
   bool        is_running() const { return is_running_; }
   bool        is_minimized() const { return is_minimized_; }
-
-  bool has_vsync() const {
-    int i{};
-    if (SDL_GL_GetSwapInterval(&i)) {
-      return i == 1;
-    }
-    return false;
-  }
+  bool        has_vsync() const;
 
   void poll_events();
   void swap_buffers() const;

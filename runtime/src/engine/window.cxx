@@ -4,6 +4,8 @@
 #include <aether/engine/renderer.h>
 #include <aether/engine/window.h>
 
+#include <imgui_impl_sdl3.h>
+
 namespace aether {
 
 window::~window() {
@@ -44,10 +46,28 @@ void window::set_minimum_size(vec2<std::uint32_t> val) const {
   SDL_SetWindowMinimumSize(sdl_, val.x, val.y);
 }
 
+bool window::set_vsync(bool val) const {
+  return SDL_GL_SetSwapInterval(val);
+}
+
+bool window::has_vsync() const {
+  int i{};
+  if (SDL_GL_GetSwapInterval(&i)) {
+    return i == 1;
+  }
+  return false;
+}
+
 void window::poll_events() {
-  SDL_Event event;
-  while (SDL_PollEvent(&event)) {
-    switch (event.type) {
+  SDL_Event e;
+  while (SDL_PollEvent(&e)) {
+    ImGui_ImplSDL3_ProcessEvent(&e);
+    switch (e.type) {
+    case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
+      if (e.window.windowID == SDL_GetWindowID(sdl())) {
+        is_running_ = false;
+      }
+      break;
     case SDL_EVENT_QUIT:
       is_running_ = false;
       break;

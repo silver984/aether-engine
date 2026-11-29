@@ -5,6 +5,10 @@
 
 #include <aether/macros.h>
 
+#include <imgui.h>
+#include <imgui_impl_opengl3.h>
+#include <imgui_impl_sdl3.h>
+
 #include <chrono>
 
 namespace aether {
@@ -54,6 +58,16 @@ void frame_limiter::delay() {
   next_frame_ns_ = SDL_GetTicksNS();              // dont burst on restore
 }
 
+application::~application() {
+  ImGui_ImplOpenGL3_Shutdown();
+  ImGui_ImplSDL3_Shutdown();
+  ImGui::DestroyPlatformWindows();
+  ImGui::DestroyContext();
+
+  renderer_.release();
+  window_.release();
+}
+
 void application::run() {
   frame_limiter* ptr = mem::alloc<frame_limiter>(target_fps());
   AE_ASSERT_NULLPTR(ptr);
@@ -81,8 +95,6 @@ void application::run() {
   }
 
   frame_limiter_.release();
-  renderer_.release();
-  window_.release();
 }
 
 bool application::init() {
@@ -99,7 +111,36 @@ bool application::init() {
     return false;
   }
 
+  if (!ImGui::CreateContext()) {
+    return false;
+  }
+
+  ImGui::StyleColorsDark();
+
+  if (!ImGui_ImplSDL3_InitForOpenGL(window_->sdl(), renderer_->gl_ctx()) ||
+      !ImGui_ImplOpenGL3_Init("#version 330 core")) {
+    return false;
+  }
+
+  ImGuiIO& io = ImGui::GetIO();
+  io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+  io.IniFilename = nullptr;
+
   return true;
+}
+
+void application::update(float dt) {
+  ImGui_ImplOpenGL3_NewFrame();
+  ImGui_ImplSDL3_NewFrame();
+  ImGui::NewFrame();
+}
+
+void application::draw() {
+  ImGui::Render();
+  ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+  ImGui::UpdatePlatformWindows();
+  ImGui::RenderPlatformWindowsDefault();
+  SDL_GL_MakeCurrent(window_->sdl(), renderer_->gl_ctx());
 }
 
 } // namespace aether

@@ -13,7 +13,6 @@ class runtime final : public application {
  protected:
   bool init() override;
   void update(float dt) override;
-  void draw() override;
 
   constexpr std::string_view window_title() const override { return "Aether Engine"; }
 
