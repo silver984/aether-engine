@@ -16,7 +16,7 @@ unique_ref<window> window::create(std::string_view title, vec2<std::uint32_t> si
     return nullptr;
   }
 
-  window* ptr = new window;
+  window* ptr = mem::alloc<window>();
 
   if (!ptr) {
     return nullptr;
@@ -25,7 +25,7 @@ unique_ref<window> window::create(std::string_view title, vec2<std::uint32_t> si
   unique_ref<window> out(ptr);
 
   if (!out) {
-    delete ptr;
+    mem::free(ptr);
     return nullptr;
   }
 

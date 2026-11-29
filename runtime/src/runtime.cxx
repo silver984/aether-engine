@@ -35,6 +35,14 @@ void runtime::update() {
 
   ImGui::NewFrame();
   ImGui::DockSpaceOverViewport(0, ImGui::GetMainViewport(), ImGuiDockNodeFlags_PassthruCentralNode);
+
+  ImGui::SetNextWindowPos(ImVec2{5.f, 5.f});
+  ImGui::Begin("##debug", nullptr,
+               ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize |
+                 ImGuiWindowFlags_NoMouseInputs | ImGuiWindowFlags_NoCollapse |
+                 ImGuiWindowFlags_NoTitleBar);
+  ImGui::Text("MEM: %zuB", mem::current_bytes());
+  ImGui::End();
 }
 
 void runtime::draw() {

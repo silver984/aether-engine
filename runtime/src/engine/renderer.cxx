@@ -12,7 +12,7 @@ renderer::~renderer() {
 }
 
 unique_ref<renderer> renderer::create(SDL_Window& sdl_window) {
-  renderer* ptr = new renderer;
+  renderer* ptr = mem::alloc<renderer>();
 
   if (!ptr) {
     return nullptr;
@@ -21,7 +21,7 @@ unique_ref<renderer> renderer::create(SDL_Window& sdl_window) {
   unique_ref<renderer> out(ptr);
 
   if (!out) {
-    delete ptr;
+    mem::free(ptr);
     return nullptr;
   }
 

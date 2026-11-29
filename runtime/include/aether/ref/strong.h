@@ -5,6 +5,7 @@
 #define AETHER_REF_STRONG_H_
 
 #include "../macros.h"
+#include "../mem.h"
 #include "block.h"
 
 #include <concepts>
@@ -33,7 +34,7 @@ class strong_ref final {
   /// @warning constructor may fail to allocate the block, check using the boolean operator
   explicit strong_ref(T* ptr) {
     AE_ASSERT_NULLPTR(ptr);
-    block_ = new shared_ref_block(ptr);
+    block_ = mem::alloc<shared_ref_block<T>>(ptr);
 
     if (!block_) {
       return;

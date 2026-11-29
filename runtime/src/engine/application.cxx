@@ -1,7 +1,6 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#include "aether/ref/unique.h"
 #include <aether/engine/application.h>
 
 #include <aether/macros.h>
@@ -41,7 +40,7 @@ application::~application() {
 }
 
 void application::run() {
-  frame_limiter* ptr = new frame_limiter(target_fps());
+  frame_limiter* ptr = mem::alloc<frame_limiter>(target_fps());
   AE_ASSERT_NULLPTR(ptr);
 
   frame_limiter_ = unique_ref<frame_limiter>(ptr);

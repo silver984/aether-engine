@@ -4,6 +4,8 @@
 #ifndef AETHER_REF_BLOCK_H_
 #define AETHER_REF_BLOCK_H_
 
+#include "../mem.h"
+
 #include <cstdint>
 
 namespace aether {
@@ -24,11 +26,11 @@ struct shared_ref_block final : counted_ref_block {
     : ptr(p) {}
 
   void release_ptr() override {
-    delete ptr;
+    mem::free(ptr);
     ptr = nullptr;
   }
 
-  void release_self() override { delete this; }
+  void release_self() override { mem::free(this); }
 
   T* ptr;
 };
@@ -39,11 +41,11 @@ struct unique_ref_block final : ref_block {
     : ptr(p) {}
 
   void release_ptr() override {
-    delete ptr;
+    mem::free(ptr);
     ptr = nullptr;
   }
 
-  void release_self() override { delete this; }
+  void release_self() override { mem::free(this); }
 
   T* ptr;
 };

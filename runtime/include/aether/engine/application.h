@@ -29,7 +29,7 @@ class application {
 
   template <std::derived_from<application> T, typename... Args>
   static unique_ref<T> create(Args&&... args) {
-    T* ptr = new T(std::forward<Args>(args)...);
+    T* ptr = mem::alloc<T>(std::forward<Args>(args)...);
 
     if (!ptr) {
       return nullptr;
@@ -41,7 +41,7 @@ class application {
       return out;
     }
 
-    delete ptr;
+    mem::free(ptr);
     return nullptr;
   }
 
