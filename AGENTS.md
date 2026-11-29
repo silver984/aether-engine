@@ -73,7 +73,4 @@ For `private` or `protected` class fields, don't prefix with `m_` but instead su
 
 ## Making Changes
 
-When making changes, make sure that it's focused on one feature/fix or refer to the prompt given to you. Make sure you are also writing these changes on a new branch from `dev` (name is up to you, there's no convention yet). Once you are done (this means you have formatted your code and have already tested that it builds), make a pull request. Make sure to include:
-- Title of the pull request
-- Description
-  > Detail what changed and explain why.
+When making changes, make sure that it's focused on one feature/fix or refer to the prompt given to you. Make sure you are also writing these changes on a new branch from `dev` (name is up to you, there's no convention yet). Once you are done (this means you have formatted your code and have already tested that it builds), make a pull request. Make sure to include a short explanation/description (no need for such depth, I'll still assess the code anyway).

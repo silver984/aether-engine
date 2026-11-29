@@ -23,7 +23,7 @@ void runtime::update(float dt) {
   application::update(dt);
 
   ImGuiViewport* vp = ImGui::GetMainViewport();
-  ImGui::SetNextWindowPos(ImVec2(vp->Pos.x + 5.f, vp->Pos.y + 5.f));
+  ImGui::SetNextWindowPos(ImVec2(vp->Pos.x + 5.f, vp->Pos.y + 5.f), ImGuiCond_FirstUseEver);
   ImGui::Begin("##debug", nullptr,
                ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove |
                  ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMouseInputs |
@@ -37,7 +37,7 @@ void runtime::update(float dt) {
     return;
   }
 
-  ImGui::SetNextWindowPos(ImVec2(300.f, 100.f), ImGuiCond_FirstUseEver);
+  ImGui::SetNextWindowPos(ImVec2(10.f, 10.f), ImGuiCond_FirstUseEver);
   ImGui::SetNextWindowSize(ImVec2(400.f, 300.f), ImGuiCond_FirstUseEver);
   ImGui::Begin("Aether Test Window", &show_test_window);
 
