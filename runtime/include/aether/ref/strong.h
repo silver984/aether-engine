@@ -46,7 +46,7 @@ class strong_ref final {
 
     constexpr bool is_self_ref = requires { typename T::aether_self_ref; };
     if constexpr (is_self_ref) {
-      ptr->init_self_reference(*this);
+      ptr->init_self_ref(*this);
     }
   }
 

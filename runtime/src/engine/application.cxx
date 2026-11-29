@@ -138,6 +138,7 @@ void application::update(float dt) {
   ImGui_ImplSDL3_NewFrame();
   ImGui::NewFrame();
   gui_manager_->draw();
+  ImGui::ShowDemoWindow();
 }
 
 void application::draw() {
