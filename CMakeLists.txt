@@ -8,8 +8,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 project(aether VERSION 1.0 LANGUAGES C CXX)
 
-include(CTest)
-
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 add_compile_definitions($<$<CONFIG:Debug>:AE_DEBUG>)

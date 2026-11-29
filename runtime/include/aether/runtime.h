@@ -12,7 +12,6 @@ namespace aether {
 class runtime final : public application {
  protected:
   bool init() override;
-  void update(float dt) override;
 
   constexpr std::string_view window_title() const override { return "Aether Engine"; }
 
@@ -23,7 +22,6 @@ class runtime final : public application {
   constexpr vec2<std::uint32_t> minimum_window_size() const override {
     return vec2<std::uint32_t>(640, 480);
   }
-
 };
 
 AE_DLL void runtime_launch();

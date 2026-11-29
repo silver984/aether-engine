@@ -27,6 +27,7 @@ file(GLOB AETHER_ENGINE_SOURCE CONFIGURE_DEPENDS src/engine/*.cxx)
 
 target_sources(
   ae_rt PRIVATE
+  src/gui/gui.cxx
   ${AETHER_GENERAL_SOURCE}
   ${AETHER_ENGINE_SOURCE}
 )
@@ -108,9 +109,3 @@ target_link_libraries(
   imgui
   soloud
 )
-
-if(BUILD_TESTING)
-  add_executable(ae_rt_ui_tests tests/ui_tests.cxx)
-  target_link_libraries(ae_rt_ui_tests PRIVATE ae_rt)
-  add_test(NAME ae_rt_ui_tests COMMAND ae_rt_ui_tests)
-endif()

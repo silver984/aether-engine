@@ -33,11 +33,11 @@ struct vec2 final {
     return std::forward_like<Self>(self);
   }
 
-  constexpr vec2 operator-() { return vec2(-x, -y); }
-  constexpr vec2 operator+(vec2 rhs) { return vec2(x + rhs.x, y + rhs.y); }
-  constexpr vec2 operator-(vec2 rhs) { return vec2(x - rhs.x, y - rhs.y); }
-  constexpr vec2 operator*(vec2 rhs) { return vec2(x * rhs.x, y * rhs.y); }
-  constexpr vec2 operator/(vec2 rhs) { return vec2(x / rhs.x, y / rhs.y); }
+  constexpr vec2 operator-() const { return vec2(-x, -y); }
+  constexpr vec2 operator+(vec2 rhs) const { return vec2(x + rhs.x, y + rhs.y); }
+  constexpr vec2 operator-(vec2 rhs) const { return vec2(x - rhs.x, y - rhs.y); }
+  constexpr vec2 operator*(vec2 rhs) const { return vec2(x * rhs.x, y * rhs.y); }
+  constexpr vec2 operator/(vec2 rhs) const { return vec2(x / rhs.x, y / rhs.y); }
 
   constexpr vec2& operator+=(vec2 rhs) {
     x += rhs.x;
@@ -62,6 +62,9 @@ struct vec2 final {
     y /= rhs.y;
     return *this;
   }
+
+  constexpr bool operator==(vec2 rhs) const { return x == rhs.x && y == rhs.y; }
+  constexpr bool operator!=(vec2 rhs) const { return !((*this) == rhs); }
 
   T x = T{0};
   T y = T{0};

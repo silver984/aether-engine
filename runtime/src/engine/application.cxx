@@ -59,6 +59,8 @@ void frame_limiter::delay() {
 }
 
 application::~application() {
+  gui_manager_.release();
+
   ImGui_ImplOpenGL3_Shutdown();
   ImGui_ImplSDL3_Shutdown();
   ImGui::DestroyPlatformWindows();
@@ -69,10 +71,7 @@ application::~application() {
 }
 
 void application::run() {
-  frame_limiter* ptr = mem::alloc<frame_limiter>(target_fps());
-  AE_ASSERT_NULLPTR(ptr);
-
-  frame_limiter_ = unique_ref<frame_limiter>(ptr);
+  frame_limiter_ = unique_ref<frame_limiter>(mem::alloc<frame_limiter>(target_fps()));
   AE_ASSERT_NULLPTR(frame_limiter_);
 
   delta_calculator dt;
@@ -87,7 +86,6 @@ void application::run() {
     }
 
     update(dt.get());
-    renderer_->clear();
     draw();
 
     window_->swap_buffers();
@@ -126,6 +124,12 @@ bool application::init() {
   io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
   io.IniFilename = nullptr;
 
+  gui_manager_ = unique_ref<gui_manager>(mem::alloc<gui_manager>());
+
+  if (!gui_manager_) {
+    return false;
+  }
+
   return true;
 }
 
@@ -133,9 +137,11 @@ void application::update(float dt) {
   ImGui_ImplOpenGL3_NewFrame();
   ImGui_ImplSDL3_NewFrame();
   ImGui::NewFrame();
+  gui_manager_->draw();
 }
 
 void application::draw() {
+  renderer_->clear();
   ImGui::Render();
   ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
   ImGui::UpdatePlatformWindows();
