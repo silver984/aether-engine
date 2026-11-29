@@ -29,7 +29,7 @@ cmake --build --preset <build-preset-name>
 
 ### Practices
 
-- Try to avoid STL smart pointers and simply just use the already written code for ref types (`strong_ref`, `weak_ref`, etc.).
+- Try to avoid STL smart pointers and simply just use the already written code for ref types (`strong_ref`, `weak_ref`, `unique_ref`).
   > Keep in mind that these types are single threaded and light weight compared to standard smart pointers. Still, prefer to use these as they most likely give less overhead overall.
 - When you want to allocate memory, use the wrapper class: `mem`, as it tracks own engine allocations.
   ```cxx
