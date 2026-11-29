@@ -5,7 +5,27 @@
 
 #include <aether/macros.h>
 
+#include <chrono>
+
 namespace aether {
+
+class delta_calculator final {
+ public:
+  delta_calculator() { last_ = std::chrono::steady_clock::now(); }
+
+  void sample() {
+    auto const                         now = std::chrono::steady_clock::now();
+    std::chrono::duration<float> const diff(now - last_);
+    val_  = diff.count();
+    last_ = now;
+  }
+
+  float get() { return val_; }
+
+ private:
+  std::chrono::time_point<std::chrono::steady_clock> last_;
+  float                                              val_{};
+};
 
 frame_limiter::frame_limiter(std::uint64_t target_fps) {
   next_frame_ns_ = SDL_GetTicksNS();
@@ -34,11 +54,6 @@ void frame_limiter::delay() {
   next_frame_ns_ = SDL_GetTicksNS();              // dont burst on restore
 }
 
-application::~application() {
-  renderer_.release();
-  window_.release();
-}
-
 void application::run() {
   frame_limiter* ptr = mem::alloc<frame_limiter>(target_fps());
   AE_ASSERT_NULLPTR(ptr);
@@ -46,7 +61,10 @@ void application::run() {
   frame_limiter_ = unique_ref<frame_limiter>(ptr);
   AE_ASSERT_NULLPTR(frame_limiter_);
 
+  delta_calculator dt;
+
   while (window_->is_running()) {
+    dt.sample();
     window_->poll_events();
 
     if (window_->is_minimized()) {
@@ -54,7 +72,7 @@ void application::run() {
       continue;
     }
 
-    update();
+    update(dt.get());
     renderer_->clear();
     draw();
 
@@ -63,6 +81,8 @@ void application::run() {
   }
 
   frame_limiter_.release();
+  renderer_.release();
+  window_.release();
 }
 
 bool application::init() {

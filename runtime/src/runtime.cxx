@@ -29,7 +29,7 @@ bool runtime::init() {
   return true;
 }
 
-void runtime::update() {
+void runtime::update(float dt) {
   ImGui_ImplOpenGL3_NewFrame();
   ImGui_ImplSDL3_NewFrame();
 
@@ -38,10 +38,10 @@ void runtime::update() {
 
   ImGui::SetNextWindowPos(ImVec2{5.f, 5.f});
   ImGui::Begin("##debug", nullptr,
-               ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize |
-                 ImGuiWindowFlags_NoMouseInputs | ImGuiWindowFlags_NoCollapse |
-                 ImGuiWindowFlags_NoTitleBar);
-  ImGui::Text("MEM: %zuB", mem::current_bytes());
+               ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove |
+                 ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMouseInputs |
+                 ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
+  ImGui::Text("FPS: %.0f (%.4fMS)\nMEM: %zuB", 1.f / dt, dt, mem::current_bytes());
   ImGui::End();
 }
 

@@ -25,7 +25,7 @@ class frame_limiter final {
 
 class application {
  public:
-  virtual ~application();
+  virtual ~application() = default;
 
   template <std::derived_from<application> T, typename... Args>
   static unique_ref<T> create(Args&&... args) {
@@ -52,7 +52,7 @@ class application {
 
  protected:
   virtual bool init();
-  virtual void update() {}
+  virtual void update(float dt) {}
   virtual void draw() {}
 
   virtual constexpr std::string_view    window_title() const        = 0;
