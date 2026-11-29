@@ -9,16 +9,39 @@
 
 namespace aether {
 
+class frame_limiter final {
+ public:
+  explicit frame_limiter(std::uint64_t target_fps);
+
+  void set(std::uint64_t val);
+  void sync();
+  void delay();
+
+ private:
+  std::uint64_t next_frame_ns_;
+  std::uint64_t frame_ns_;
+  std::uint32_t target_fps_;
+};
+
 class application {
  public:
   virtual ~application();
 
   template <std::derived_from<application> T, typename... Args>
   static unique_ref<T> create(Args&&... args) {
-    unique_ref<T> out(new T(std::forward<Args>(args)...));
+    T* ptr = new T(std::forward<Args>(args)...);
+
+    if (!ptr) {
+      return nullptr;
+    }
+
+    unique_ref<T> out(ptr);
+
     if (out && out->init_interface()) {
       return out;
     }
+
+    delete ptr;
     return nullptr;
   }
 
@@ -36,11 +59,22 @@ class application {
   virtual constexpr vec2<std::uint32_t> window_size() const         = 0;
   virtual constexpr vec2<std::uint32_t> minimum_window_size() const = 0;
 
+  std::uint32_t target_fps() const { return target_fps_; }
+  void          set_target_fps(std::uint32_t val) {
+    target_fps_ = val;
+    if (frame_limiter_) {
+      frame_limiter_->set(val);
+    }
+  }
+
  private:
   bool init_interface() { return init(); }
 
-  unique_ref<window>   window_;
-  unique_ref<renderer> renderer_;
+  unique_ref<window>        window_;
+  unique_ref<renderer>      renderer_;
+  unique_ref<frame_limiter> frame_limiter_;
+
+  std::uint32_t target_fps_ = 60;
 };
 
 } // namespace aether

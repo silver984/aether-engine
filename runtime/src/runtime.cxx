@@ -25,6 +25,7 @@ bool runtime::init() {
   io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
   io.IniFilename = nullptr;
 
+  this->set_target_fps(240);
   return true;
 }
 

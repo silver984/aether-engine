@@ -27,12 +27,12 @@ class unique_ref final {
   unique_ref(std::nullptr_t) {}
   unique_ref(unique_ref const&) = delete;
 
-  template <typename... Args>
-  explicit unique_ref(Args&&... args) {
-    construct(new T(std::forward<Args>(args)...));
+  /// @note caller is responsible for raw ptr allocation
+  /// @warning constructor may fail to allocate the block, check using the boolean operator
+  explicit unique_ref(T* ptr) {
+    AE_ASSERT_NULLPTR(ptr);
+    block_ = new unique_ref_block(ptr);
   }
-
-  explicit unique_ref(T* ptr) { construct(ptr); }
 
   unique_ref(unique_ref&& ref)
     : block_(std::exchange(ref.block_, nullptr)) {}
@@ -87,12 +87,6 @@ class unique_ref final {
   }
 
  private:
-  void construct(T* ptr) {
-    AE_ASSERT_NULLPTR(ptr);
-    block_ = new unique_ref_block(ptr);
-    AE_ASSERT_NULLPTR(block_);
-  }
-
   template <std::derived_from<T> U_>
   unique_ref& move(unique_ref<U_>& ref) {
     release();

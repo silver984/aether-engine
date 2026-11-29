@@ -16,7 +16,19 @@ unique_ref<window> window::create(std::string_view title, vec2<std::uint32_t> si
     return nullptr;
   }
 
-  unique_ref<window> out(new window);
+  window* ptr = new window;
+
+  if (!ptr) {
+    return nullptr;
+  }
+
+  unique_ref<window> out(ptr);
+
+  if (!out) {
+    delete ptr;
+    return nullptr;
+  }
+
   out->sdl_ =
     SDL_CreateWindow(title.data(), size.x, size.y, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
 
@@ -35,8 +47,16 @@ void window::set_minimum_size(vec2<std::uint32_t> val) const {
 void window::poll_events() {
   SDL_Event event;
   while (SDL_PollEvent(&event)) {
-    if (event.type == SDL_EVENT_QUIT) {
+    switch (event.type) {
+    case SDL_EVENT_QUIT:
       is_running_ = false;
+      break;
+    case SDL_EVENT_WINDOW_MINIMIZED:
+      is_minimized_ = true;
+      break;
+    case SDL_EVENT_WINDOW_RESTORED:
+      is_minimized_ = false;
+      break;
     }
   }
 }

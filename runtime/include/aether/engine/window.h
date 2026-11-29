@@ -15,9 +15,6 @@
 namespace aether {
 
 class window final {
- private:
-  window() = default;
-
  public:
   ~window();
 
@@ -25,15 +22,17 @@ class window final {
 
   void set_minimum_size(vec2<std::uint32_t> val) const;
 
-  bool        is_running() const { return is_running_; }
   SDL_Window* sdl() const { return sdl_; }
+  bool        is_running() const { return is_running_; }
+  bool        is_minimized() const { return is_minimized_; }
 
   void poll_events();
   void swap_buffers() const;
 
  private:
-  SDL_Window* sdl_        = nullptr;
-  bool        is_running_ = false;
+  SDL_Window* sdl_          = nullptr;
+  bool        is_running_   = false;
+  bool        is_minimized_ = false;
 };
 
 } // namespace aether

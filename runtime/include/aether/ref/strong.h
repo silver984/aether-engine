@@ -29,12 +29,25 @@ class strong_ref final {
   strong_ref() = default;
   strong_ref(std::nullptr_t) {}
 
-  template <typename... Args>
-  explicit strong_ref(Args&&... args) {
-    construct(new T(std::forward<Args>(args)...));
-  }
+  /// @note caller is responsible for raw ptr allocation
+  /// @warning constructor may fail to allocate the block, check using the boolean operator
+  explicit strong_ref(T* ptr) {
+    AE_ASSERT_NULLPTR(ptr);
+    block_ = new shared_ref_block(ptr);
 
-  explicit strong_ref(T* ptr) { construct(ptr); }
+    if (!block_) {
+      return;
+    }
+
+    ptr_                 = ptr;
+    block_->strong_count = 1;
+    block_->weak_count   = 1; // implicit count
+
+    constexpr bool is_self_ref = requires { typename T::aether_self_ref; };
+    if constexpr (is_self_ref) {
+      ptr->init_self_reference(*this);
+    }
+  }
 
   strong_ref(strong_ref const& ref)
     : ptr_(ref.ptr_)
@@ -126,22 +139,6 @@ class strong_ref final {
   }
 
  private:
-  void construct(T* ptr) {
-    AE_ASSERT_NULLPTR(ptr);
-
-    block_ = new shared_ref_block(ptr);
-    AE_ASSERT_NULLPTR(block_);
-
-    ptr_                 = ptr;
-    block_->strong_count = 1;
-    block_->weak_count   = 1; // implicit count
-
-    constexpr bool is_self_ref = requires { typename T::aether_self_ref; };
-    if constexpr (is_self_ref) {
-      ptr->init_self_reference(*this);
-    }
-  }
-
   void increment_strong_count() {
     if (block_) {
       ++block_->strong_count;

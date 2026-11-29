@@ -11,9 +11,6 @@
 namespace aether {
 
 class renderer final {
- private:
-  renderer() = default;
-
  public:
   ~renderer();
 
