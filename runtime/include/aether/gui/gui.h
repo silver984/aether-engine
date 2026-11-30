@@ -23,25 +23,21 @@ class gui_element {
   template <std::derived_from<gui_element> T, typename... Args>
   static unique_ref<T> create(Args&&... args) {
     T* ptr = mem::alloc<T>(std::forward<Args>(args)...);
-
     if (!ptr) {
       return nullptr;
     }
-
     unique_ref<T> out(ptr);
-
     if (!out) {
       mem::free(ptr);
     }
-
     return out;
   }
 
  protected:
-  virtual void draw() = 0;
+  virtual void update() = 0;
 
  private:
-  void call_draw() { draw(); }
+  void call_update() { update(); }
 };
 
 class gui_text : public gui_element {
@@ -51,14 +47,14 @@ class gui_text : public gui_element {
   void set(std::string_view str) { str_ = std::string(str); }
 
  protected:
-  void draw() override;
+  void update() override;
 
   std::string str_;
 };
 
 class gui_separator final : public gui_element {
  protected:
-  void draw() override;
+  void update() override;
 };
 
 class gui_button final : public gui_text {
@@ -68,7 +64,7 @@ class gui_button final : public gui_text {
   bool was_clicked() const { return was_clicked_; }
 
  protected:
-  void draw() override;
+  void update() override;
 
  private:
   bool was_clicked_ = false;
@@ -84,7 +80,7 @@ class gui_checkbox final : public gui_text {
   void set_value(bool val) { val_ = val; }
 
  protected:
-  void draw() override;
+  void update() override;
 
  private:
   bool val_;
@@ -98,7 +94,7 @@ class gui_slider_float final : public gui_text {
   void  set_value(float val);
 
  protected:
-  void draw() override;
+  void update() override;
 
  private:
   float val_;
@@ -106,7 +102,7 @@ class gui_slider_float final : public gui_text {
   float max_;
 };
 
-class gui_window final : self_ref<gui_window> {
+class gui_window final : public self_ref<gui_window> {
   friend class gui_manager;
 
  public:
@@ -143,11 +139,11 @@ class gui_window final : self_ref<gui_window> {
     return static_cast<T*>(ref.get());
   }
 
-  gui_window* push_child(strong_ref<gui_window> child);
+  strong_ref<gui_window> push_child(strong_ref<gui_window> child);
 
  private:
-  void draw();
-  void draw_contents();
+  void update();
+  void update_contents();
 
   bool is_ancestor(strong_ref<gui_window> const& other);
 
@@ -173,7 +169,7 @@ class gui_manager final {
   void push_window(strong_ref<gui_window> obj);
 
  private:
-  void draw();
+  void update();
 
   std::vector<strong_ref<gui_window>> windows_;
 };

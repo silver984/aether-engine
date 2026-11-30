@@ -14,12 +14,8 @@
 
 namespace aether {
 
-struct ref_factory;
-
 template <typename T>
 class strong_ref final {
-  friend class ref_factory;
-
   template <typename>
   friend class strong_ref;
 

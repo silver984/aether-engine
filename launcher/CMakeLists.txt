@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0
 
 add_executable(launcher)
+set_target_properties(launcher PROPERTIES OUTPUT_NAME "aether-launcher")
+
 target_sources(launcher PRIVATE main.cxx)
 target_link_libraries(launcher PRIVATE ae_rt)
 

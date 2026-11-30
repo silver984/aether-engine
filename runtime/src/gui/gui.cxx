@@ -10,19 +10,19 @@
 
 namespace aether {
 
-void gui_text::draw() {
+void gui_text::update() {
   ImGui::TextUnformatted(str_.c_str(), str_.data() + str_.size());
 }
 
-void gui_separator::draw() {
+void gui_separator::update() {
   ImGui::Separator();
 }
 
-void gui_button::draw() {
+void gui_button::update() {
   was_clicked_ = ImGui::Button(this->str_.c_str());
 }
 
-void gui_checkbox::draw() {
+void gui_checkbox::update() {
   ImGui::Checkbox(this->str_.c_str(), &val_);
 }
 
@@ -33,7 +33,7 @@ gui_slider_float::gui_slider_float(std::string_view str, float val, float min, f
   , max_(max) {
 }
 
-void gui_slider_float::draw() {
+void gui_slider_float::update() {
   ImGui::SliderFloat(this->str_.c_str(), &val_, min_, max_);
 }
 
@@ -43,31 +43,27 @@ void gui_slider_float::set_value(float val) {
 
 strong_ref<gui_window> gui_window::create(std::string_view title) {
   gui_window* ptr = mem::alloc<gui_window>(title);
-
   if (!ptr) {
     return nullptr;
   }
-
   strong_ref<gui_window> out(ptr);
-
   if (!out) {
     mem::free(ptr);
   }
-
   return out;
 }
 
-gui_window* gui_window::push_child(strong_ref<gui_window> child) {
+strong_ref<gui_window> gui_window::push_child(strong_ref<gui_window> child) {
   AE_ASSERT_NULLPTR(child);
-  AE_ASSERT(child.get() != this && !is_ancestor(child));
-  // child must have no parent. no functionality to remove child yet
-  AE_ASSERT(child->parent_.is_expired());
-  auto& ref    = children_.emplace_back(std::move(child));
-  ref->parent_ = this->strong_self();
-  return ref.get();
+  AE_ASSERT(child != this->strong_self());
+  AE_ASSERT(!child->is_ancestor(this->strong_self()));
+  AE_ASSERT(!std::ranges::contains(children_, child));
+  children_.push_back(child);
+  child->parent_ = this->strong_self();
+  return child;
 }
 
-void gui_window::draw() {
+void gui_window::update() {
   constexpr vec2<> empty_vec2;
 
   if (!parent_.is_expired()) {
@@ -77,7 +73,7 @@ void gui_window::draw() {
     }
 
     if (ImGui::BeginChild(title_.c_str(), ImVec2(size_.x, size_.y), ImGuiChildFlags_Borders)) {
-      draw_contents();
+      update_contents();
     }
 
     ImGui::EndChild();
@@ -99,18 +95,18 @@ void gui_window::draw() {
   }
 
   if (ImGui::Begin(title_.c_str(), &is_visible_)) {
-    draw_contents();
+    update_contents();
   }
 
   ImGui::End();
 }
 
-void gui_window::draw_contents() {
+void gui_window::update_contents() {
   for (unique_ref<gui_element>& element : elements_) {
-    element->call_draw();
+    element->call_update();
   }
   for (strong_ref<gui_window>& child : children_) {
-    child->draw();
+    child->update();
   }
 }
 
@@ -130,9 +126,9 @@ void gui_manager::push_window(strong_ref<gui_window> obj) {
   windows_.push_back(obj);
 }
 
-void gui_manager::draw() {
+void gui_manager::update() {
   for (strong_ref<gui_window>& obj : windows_) {
-    obj->draw();
+    obj->update();
   }
 }
 

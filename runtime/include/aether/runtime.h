@@ -10,6 +10,9 @@
 namespace aether {
 
 class runtime final : public application {
+ public:
+  AE_DLL static void launch();
+
  protected:
   bool init() override;
 
@@ -23,8 +26,6 @@ class runtime final : public application {
     return vec2<std::uint32_t>(640, 480);
   }
 };
-
-AE_DLL void runtime_launch();
 
 } // namespace aether
 

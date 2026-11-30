@@ -4,6 +4,6 @@
 #include <aether/runtime.h>
 
 int main() {
-  aether::runtime_launch();
+  aether::runtime::launch();
   return 0;
 }

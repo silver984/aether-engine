@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0
 
 add_library(ae_rt SHARED)
+set_target_properties(ae_rt PROPERTIES OUTPUT_NAME "aether-runtime")
 
 include(GenerateExportHeader)
 

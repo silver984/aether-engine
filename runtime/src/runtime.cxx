@@ -6,6 +6,12 @@
 
 namespace aether {
 
+void runtime::launch() {
+  unique_ref<runtime> rt = application::create<runtime>();
+  AE_ASSERT_NULLPTR(rt);
+  rt->run();
+}
+
 bool runtime::init() {
   if (!application::init()) {
     return false;
@@ -20,7 +26,7 @@ bool runtime::init() {
   menu->add_element<gui_text>("An object based ImGui wrapper");
   menu->add_element<gui_separator>();
   menu->add_element<gui_checkbox>("Enabled", true);
-  menu->add_element<gui_slider_float>("Amount", 0.5f, 0.0f, 1.0f);
+  menu->add_element<gui_slider_float>("Amount", 0.5f, 0.f, 1.f);
   menu->add_element<gui_button>("Apply");
 
   strong_ref<gui_window> child = gui_window::create("Child Menu");
@@ -38,12 +44,6 @@ bool runtime::init() {
   this->get_window()->set_vsync(true);
 
   return true;
-}
-
-void runtime_launch() {
-  unique_ref<runtime> rt = application::create<runtime>();
-  AE_ASSERT_NULLPTR(rt);
-  rt->run();
 }
 
 } // namespace aether
