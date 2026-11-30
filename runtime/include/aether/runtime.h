@@ -15,6 +15,8 @@ class runtime final : public application {
 
  protected:
   bool init() override;
+  void update(float dt) override;
+  void draw() override;
 
   constexpr std::string_view window_title() const override { return "Aether Engine"; }
 
@@ -25,6 +27,15 @@ class runtime final : public application {
   constexpr vec2<std::uint32_t> minimum_window_size() const override {
     return vec2<std::uint32_t>(640, 480);
   }
+
+ private:
+  strong_ref<gui_window> debug_gui_;
+  gui_text*              debug_gui_text_ = nullptr;
+
+  std::uint32_t frames_since_second_ = 0;
+  std::uint32_t running_fps_         = 0;
+
+  float elapsed_since_second_ = 0.f;
 };
 
 } // namespace aether

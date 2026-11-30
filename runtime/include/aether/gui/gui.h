@@ -42,6 +42,7 @@ class gui_element {
 
 class gui_text : public gui_element {
  public:
+  gui_text() = default;
   gui_text(std::string_view str) { set(str); }
 
   void set(std::string_view str) { str_ = std::string(str); }

@@ -6,6 +6,8 @@
 
 #include <imgui.h>
 
+#include <format>
+
 namespace aether {
 
 void runtime::launch() {
@@ -19,12 +21,13 @@ bool runtime::init() {
     return false;
   }
 
+  debug_gui_ = gui_window::create("##debug");
+  debug_gui_->set_imgui_flags(ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove |
+                              ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMouseInputs |
+                              ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
+  debug_gui_text_ = debug_gui_->add_element<gui_text>();
+
   strong_ref<gui_window> menu = gui_window::create("Example Menu");
-
-  if (!menu) {
-    return false;
-  }
-
   menu->add_element<gui_text>("An object based ImGui wrapper");
   menu->add_element<gui_separator>();
   menu->add_element<gui_checkbox>("Enabled", true);
@@ -32,21 +35,39 @@ bool runtime::init() {
   menu->add_element<gui_button>("Apply");
 
   strong_ref<gui_window> child = gui_window::create("Child Menu");
-
-  if (!child) {
-    return false;
-  }
-
   child->set_size(vec2<>(300.f, 150.f));
   child->add_element<gui_text>("Owned as a child of the example menu");
   child->set_imgui_flags_as_child(ImGuiChildFlags_Borders);
+
   menu->push_child(child);
 
+  this->get_gui_manager()->push_window(debug_gui_);
   this->get_gui_manager()->push_window(menu);
+
   this->set_target_fps(240);
-  this->get_window()->set_vsync(true);
+  // this->get_window()->set_vsync(true);
 
   return true;
+}
+
+void runtime::update(float dt) {
+  debug_gui_text_->set(std::format("FPS: {} ({:.4f}MS)\nMEM: {:.4f}MiB", running_fps_, dt,
+                                   mem::current_bytes() / 1024.f / 1024.f));
+
+  application::update(dt);
+
+  elapsed_since_second_ += dt;
+
+  while (elapsed_since_second_ >= 1.f) {
+    running_fps_         = frames_since_second_;
+    frames_since_second_ = 0;
+    elapsed_since_second_ -= 1.f;
+  }
+}
+
+void runtime::draw() {
+  application::draw();
+  ++frames_since_second_;
 }
 
 } // namespace aether
