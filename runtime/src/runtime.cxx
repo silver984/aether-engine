@@ -4,6 +4,8 @@
 #include <aether/macros.h>
 #include <aether/runtime.h>
 
+#include <imgui.h>
+
 namespace aether {
 
 void runtime::launch() {
@@ -37,6 +39,7 @@ bool runtime::init() {
 
   child->set_size(vec2<>(300.f, 150.f));
   child->add_element<gui_text>("Owned as a child of the example menu");
+  child->set_imgui_flags_as_child(ImGuiChildFlags_Borders);
   menu->push_child(child);
 
   this->get_gui_manager()->push_window(menu);

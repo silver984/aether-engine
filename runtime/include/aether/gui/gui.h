@@ -111,6 +111,9 @@ class gui_window final : public self_ref<gui_window> {
 
   static strong_ref<gui_window> create(std::string_view title);
 
+  void set_imgui_flags(int flags) { imgui_flags_ = flags; }
+  void set_imgui_flags_as_child(int flags) { imgui_flags_as_child_ = flags; }
+
   // vec2<> size() const { return size_; }
   void set_size(vec2<> size) { size_ = size; }
 
@@ -158,6 +161,9 @@ class gui_window final : public self_ref<gui_window> {
 
   vec2<> size_{400.f, 300.f};
   vec2<> pos_;
+
+  int imgui_flags_          = 0;
+  int imgui_flags_as_child_ = 0;
 
   bool is_visible_ = true;
 };

@@ -72,7 +72,7 @@ void gui_window::update() {
       pos_ = empty_vec2;
     }
 
-    if (ImGui::BeginChild(title_.c_str(), ImVec2(size_.x, size_.y), ImGuiChildFlags_Borders)) {
+    if (ImGui::BeginChild(title_.c_str(), ImVec2(size_.x, size_.y), imgui_flags_as_child_)) {
       update_contents();
     }
 
@@ -94,7 +94,7 @@ void gui_window::update() {
     size_ = empty_vec2;
   }
 
-  if (ImGui::Begin(title_.c_str(), &is_visible_)) {
+  if (ImGui::Begin(title_.c_str(), &is_visible_, imgui_flags_)) {
     update_contents();
   }
 
