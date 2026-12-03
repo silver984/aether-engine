@@ -6,7 +6,7 @@
 
 #include "renderer.h"
 #include "window.h"
-#include <aether/gui/gui.h>
+#include <aether/imgui/imgui.h>
 
 namespace aether {
 
@@ -48,9 +48,9 @@ class application {
 
   void run();
 
-  window*      get_window() { return window_.get(); }
-  renderer*    get_renderer() { return renderer_.get(); }
-  gui_manager* get_gui_manager() { return gui_manager_.get(); }
+  window*        get_window() { return window_.get(); }
+  renderer*      get_renderer() { return renderer_.get(); }
+  imgui_manager* get_imgui_manager() { return imgui_manager_.get(); }
 
  protected:
   virtual bool init();
@@ -75,7 +75,7 @@ class application {
   unique_ref<window>        window_;
   unique_ref<renderer>      renderer_;
   unique_ref<frame_limiter> frame_limiter_;
-  unique_ref<gui_manager>   gui_manager_;
+  unique_ref<imgui_manager> imgui_manager_;
 
   std::uint32_t target_fps_ = 60;
 };

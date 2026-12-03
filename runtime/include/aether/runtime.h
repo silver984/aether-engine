@@ -29,8 +29,8 @@ class runtime final : public application {
   }
 
  private:
-  strong_ref<gui_window> debug_gui_;
-  gui_text*              debug_gui_text_ = nullptr;
+  strong_ref<imgui_window> debug_imgui_;
+  imgui_text*              debug_imgui_text_ = nullptr;
 
   std::uint32_t frames_since_second_ = 0;
   std::uint32_t running_fps_         = 0;

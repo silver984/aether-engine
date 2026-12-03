@@ -1,8 +1,8 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_GUI_GUI_H_
-#define AETHER_GUI_GUI_H_
+#ifndef AETHER_IMGUI_IMGUI_H_
+#define AETHER_IMGUI_IMGUI_H_
 
 #include <aether/math/vec2.h>
 #include <aether/ref.h>
@@ -14,13 +14,13 @@
 
 namespace aether {
 
-class gui_element {
-  friend class gui_window;
+class imgui_element {
+  friend class imgui_window;
 
  public:
-  virtual ~gui_element() = default;
+  virtual ~imgui_element() = default;
 
-  template <std::derived_from<gui_element> T, typename... Args>
+  template <std::derived_from<imgui_element> T, typename... Args>
   static unique_ref<T> create(Args&&... args) {
     T* ptr = mem::alloc<T>(std::forward<Args>(args)...);
     if (!ptr) {
@@ -40,10 +40,10 @@ class gui_element {
   void call_update() { update(); }
 };
 
-class gui_text : public gui_element {
+class imgui_text : public imgui_element {
  public:
-  gui_text() = default;
-  gui_text(std::string_view str) { set(str); }
+  imgui_text() = default;
+  imgui_text(std::string_view str) { set(str); }
 
   void set(std::string_view str) { str_ = std::string(str); }
 
@@ -53,14 +53,14 @@ class gui_text : public gui_element {
   std::string str_;
 };
 
-class gui_separator final : public gui_element {
+class imgui_separator final : public imgui_element {
  protected:
   void update() override;
 };
 
-class gui_button final : public gui_text {
+class imgui_button final : public imgui_text {
  public:
-  using gui_text::gui_text;
+  using imgui_text::imgui_text;
 
   bool was_clicked() const { return was_clicked_; }
 
@@ -71,10 +71,10 @@ class gui_button final : public gui_text {
   bool was_clicked_ = false;
 };
 
-class gui_checkbox final : public gui_text {
+class imgui_checkbox final : public imgui_text {
  public:
-  gui_checkbox(std::string_view str, bool def_val = false)
-    : gui_text(str)
+  imgui_checkbox(std::string_view str, bool def_val = false)
+    : imgui_text(str)
     , val_(def_val) {}
 
   bool value() const { return val_; }
@@ -87,9 +87,9 @@ class gui_checkbox final : public gui_text {
   bool val_;
 };
 
-class gui_slider_float final : public gui_text {
+class imgui_slider_float final : public imgui_text {
  public:
-  gui_slider_float(std::string_view str, float val, float min, float max);
+  imgui_slider_float(std::string_view str, float val, float min, float max);
 
   float value() const { return val_; }
   void  set_value(float val);
@@ -103,17 +103,17 @@ class gui_slider_float final : public gui_text {
   float max_;
 };
 
-class gui_window final : public self_ref<gui_window> {
-  friend class gui_manager;
+class imgui_window final : public self_ref<imgui_window> {
+  friend class imgui_manager;
 
  public:
-  gui_window(std::string_view title)
+  imgui_window(std::string_view title)
     : title_(title) {}
 
-  static strong_ref<gui_window> create(std::string_view title);
+  static strong_ref<imgui_window> create(std::string_view title);
 
-  void set_imgui_flags(int flags) { imgui_flags_ = flags; }
-  void set_imgui_flags_as_child(int flags) { imgui_flags_as_child_ = flags; }
+  void set_flags(int flags) { imimgui_flags_ = flags; }
+  void set_flags_as_child(int flags) { imimgui_flags_as_child_ = flags; }
 
   // vec2<> size() const { return size_; }
   void set_size(vec2<> size) { size_ = size; }
@@ -124,7 +124,7 @@ class gui_window final : public self_ref<gui_window> {
   bool is_visible() const { return is_visible_; }
   void set_visible(bool val) { is_visible_ = val; }
 
-  template <std::derived_from<gui_element> T, typename... Args>
+  template <std::derived_from<imgui_element> T, typename... Args>
   T* add_element(Args&&... args) {
     T* ptr = mem::alloc<T>(std::forward<Args>(args)...);
 
@@ -143,48 +143,48 @@ class gui_window final : public self_ref<gui_window> {
     return static_cast<T*>(ref.get());
   }
 
-  bool remove_element(gui_element* ptr);
+  bool remove_element(imgui_element* ptr);
 
-  strong_ref<gui_window> push_child(strong_ref<gui_window> child);
+  strong_ref<imgui_window> push_child(strong_ref<imgui_window> child);
 
  private:
   void update();
   void update_contents();
 
-  bool is_ancestor(strong_ref<gui_window> const& other);
+  bool is_ancestor(strong_ref<imgui_window> const& other);
 
-  strong_ref<gui_window> parent() { return parent_.construct(); }
+  strong_ref<imgui_window> parent() { return parent_.construct(); }
 
-  std::vector<unique_ref<gui_element>> elements_;
-  std::vector<strong_ref<gui_window>>  children_;
+  std::vector<unique_ref<imgui_element>> elements_;
+  std::vector<strong_ref<imgui_window>>  children_;
 
-  weak_ref<gui_window> parent_;
+  weak_ref<imgui_window> parent_;
 
   std::string title_;
 
   vec2<> size_{400.f, 300.f};
   vec2<> pos_;
 
-  int imgui_flags_          = 0;
-  int imgui_flags_as_child_ = 0;
+  int imimgui_flags_          = 0;
+  int imimgui_flags_as_child_ = 0;
 
   bool is_visible_ = true;
 };
 
-class gui_manager final {
+class imgui_manager final {
   friend class application;
 
  public:
-  static unique_ref<gui_manager> create();
+  static unique_ref<imgui_manager> create();
 
-  void push_window(strong_ref<gui_window> obj);
+  void push_window(strong_ref<imgui_window> obj);
 
  private:
   void update();
 
-  std::vector<strong_ref<gui_window>> windows_;
+  std::vector<strong_ref<imgui_window>> windows_;
 };
 
 } // namespace aether
 
-#endif // AETHER_GUI_GUI_H_
+#endif // AETHER_IMGUI_IMGUI_H_

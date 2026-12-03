@@ -59,7 +59,7 @@ void frame_limiter::delay() {
 }
 
 application::~application() {
-  gui_manager_.release();
+  imgui_manager_.release();
 
   ImGui_ImplOpenGL3_Shutdown();
   ImGui_ImplSDL3_Shutdown();
@@ -124,9 +124,9 @@ bool application::init() {
   io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
   io.IniFilename = nullptr;
 
-  gui_manager_ = gui_manager::create();
+  imgui_manager_ = imgui_manager::create();
 
-  if (!gui_manager_) {
+  if (!imgui_manager_) {
     return false;
   }
 
@@ -137,7 +137,7 @@ void application::update(float dt) {
   ImGui_ImplOpenGL3_NewFrame();
   ImGui_ImplSDL3_NewFrame();
   ImGui::NewFrame();
-  gui_manager_->update();
+  imgui_manager_->update();
   ImGui::ShowDemoWindow();
 }
 

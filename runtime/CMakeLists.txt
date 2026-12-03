@@ -28,7 +28,7 @@ file(GLOB AETHER_ENGINE_SOURCE CONFIGURE_DEPENDS src/engine/*.cxx)
 
 target_sources(
   ae_rt PRIVATE
-  src/gui/gui.cxx
+  src/imgui/imgui.cxx
   ${AETHER_GENERAL_SOURCE}
   ${AETHER_ENGINE_SOURCE}
 )
