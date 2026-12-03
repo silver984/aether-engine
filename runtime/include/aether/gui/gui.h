@@ -143,6 +143,8 @@ class gui_window final : public self_ref<gui_window> {
     return static_cast<T*>(ref.get());
   }
 
+  bool remove_element(gui_element* ptr);
+
   strong_ref<gui_window> push_child(strong_ref<gui_window> child);
 
  private:
@@ -173,6 +175,8 @@ class gui_manager final {
   friend class application;
 
  public:
+  static unique_ref<gui_manager> create();
+
   void push_window(strong_ref<gui_window> obj);
 
  private:

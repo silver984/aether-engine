@@ -45,7 +45,7 @@ bool runtime::init() {
   this->get_gui_manager()->push_window(menu);
 
   this->set_target_fps(240);
-  this->get_window()->set_vsync(true);
+  // this->get_window()->set_vsync(true);
 
   return true;
 }

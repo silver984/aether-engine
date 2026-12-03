@@ -124,7 +124,7 @@ bool application::init() {
   io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
   io.IniFilename = nullptr;
 
-  gui_manager_ = unique_ref<gui_manager>(mem::alloc<gui_manager>());
+  gui_manager_ = gui_manager::create();
 
   if (!gui_manager_) {
     return false;

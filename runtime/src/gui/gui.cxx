@@ -53,6 +53,17 @@ strong_ref<gui_window> gui_window::create(std::string_view title) {
   return out;
 }
 
+bool gui_window::remove_element(gui_element* ptr) {
+  auto it = std::ranges::find_if(elements_, [ptr](unique_ref<gui_element>& element) -> bool {
+    return element.get() == ptr;
+  });
+  if (it == elements_.end()) {
+    return false;
+  }
+  elements_.erase(it);
+  return true;
+}
+
 strong_ref<gui_window> gui_window::push_child(strong_ref<gui_window> child) {
   AE_ASSERT_NULLPTR(child);
   AE_ASSERT(child != this->strong_self());
@@ -85,12 +96,12 @@ void gui_window::update() {
   }
 
   if (pos_ != empty_vec2) {
-    ImGui::SetNextWindowPos(ImVec2(pos_.x, pos_.y), ImGuiCond_Once);
+    ImGui::SetNextWindowPos(ImVec2(pos_.x, pos_.y), ImGuiCond_Always);
     pos_ = empty_vec2;
   }
 
   if (size_ != empty_vec2) {
-    ImGui::SetNextWindowSize(ImVec2(size_.x, size_.y), ImGuiCond_Once);
+    ImGui::SetNextWindowSize(ImVec2(size_.x, size_.y), ImGuiCond_Always);
     size_ = empty_vec2;
   }
 
@@ -119,6 +130,18 @@ bool gui_window::is_ancestor(strong_ref<gui_window> const& other) {
     p = p->parent();
   }
   return false;
+}
+
+unique_ref<gui_manager> gui_manager::create() {
+  gui_manager* ptr = mem::alloc<gui_manager>();
+  if (!ptr) {
+    return nullptr;
+  }
+  unique_ref<gui_manager> out(ptr);
+  if (!out) {
+    mem::free(ptr);
+  }
+  return out;
 }
 
 void gui_manager::push_window(strong_ref<gui_window> obj) {
