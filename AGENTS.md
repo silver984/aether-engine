@@ -33,6 +33,7 @@ cmake --build --preset <build-preset-name>
   > Keep in mind that these types are single threaded and light weight compared to standard smart pointers. Still, prefer to use these as they most likely give less overhead overall.
 - When you want to allocate memory, use the wrapper class: `mem`, as it tracks own engine allocations.
   ```cxx
+  // example
   char* ptr = mem::alloc<char>();
   mem::free(ptr);
   ```
@@ -46,12 +47,25 @@ cmake --build --preset <build-preset-name>
 - Forward declare only to avoid circular header include.
 - Separate header includes into blocks. Aether headers always go first, STL headers always go last.
 - Don't throw exceptions. You can use modern STL types (ex: `std::expected` for detailed errors), or simply return booleans or status enums.
-  > The runtime is already disables exceptions also.
+  > The runtime already disables exceptions.
 - When using the STL's filesystem library, use non-throwing function overloads (ones that use `std::error_code`).
 - Use assertions using the already made `AE_ASSERT` macro.
   > Remember to use assertions pragmatically.
 - In any case you want to vendor or introduce third party libraries, update [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and include their licenses inside the [licenses/](licenses/) directory.
-- You may use C-style cast between arithmetic types. Anything else, use explicit casts like `static_cast`.
+- You may use C-style cast between arithmetic types. Anything else, use explicit C++ casts.
+- Arrange class fields from highest byte alignment to lowest (up to bottom).
+  ```cxx
+  // example
+  double field_0_; // 8 bytes
+  float field_1_;  // 4 bytes
+  bool field_2_;   // 1 byte
+  ```
+- Always use `<>` instead of `"` for includes. Additionally, do not write relative file paths.
+  ```cxx
+  // example
+  #include <aether/foo/bar.h> // yes
+  #include "../bar.h"         // no
+  ```
 
 ### Naming convention
 
