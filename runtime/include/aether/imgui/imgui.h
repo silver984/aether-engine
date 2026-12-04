@@ -112,8 +112,8 @@ class imgui_window final : public self_ref<imgui_window> {
 
   static strong_ref<imgui_window> create(std::string_view title);
 
-  void set_flags(int flags) { imimgui_flags_ = flags; }
-  void set_flags_as_child(int flags) { imimgui_flags_as_child_ = flags; }
+  void set_flags(int flags) { flags_ = flags; }
+  void set_flags_as_child(int flags) { flags_as_child_ = flags; }
 
   // vec2<> size() const { return size_; }
   void set_size(vec2<> size) { size_ = size; }
@@ -132,15 +132,15 @@ class imgui_window final : public self_ref<imgui_window> {
       return nullptr;
     }
 
-    unique_ref<T> element(ptr);
+    unique_ref<T> ref(ptr);
 
-    if (!element) {
+    if (!ref) {
       mem::free(ptr);
       return nullptr;
     }
 
-    auto& ref = elements_.emplace_back(std::move(element));
-    return static_cast<T*>(ref.get());
+    elements_.emplace_back(std::move(ref));
+    return ptr;
   }
 
   bool remove_element(imgui_element* ptr);
@@ -165,8 +165,8 @@ class imgui_window final : public self_ref<imgui_window> {
   vec2<> size_{400.f, 300.f};
   vec2<> pos_;
 
-  int imimgui_flags_          = 0;
-  int imimgui_flags_as_child_ = 0;
+  int flags_          = 0;
+  int flags_as_child_ = 0;
 
   bool is_visible_ = true;
 };
@@ -175,14 +175,14 @@ class imgui_manager final {
   friend class application;
 
  public:
-  static unique_ref<imgui_manager> create();
-
-  void push_window(strong_ref<imgui_window> obj);
+  imgui_window* create_window(std::string_view title);
+  // void push_window(strong_ref<imgui_window> obj);
 
  private:
-  void update();
+  static unique_ref<imgui_manager> create();
+  void                             update();
 
-  std::vector<strong_ref<imgui_window>> windows_;
+  std::vector<unique_ref<imgui_window>> windows_;
 };
 
 } // namespace aether

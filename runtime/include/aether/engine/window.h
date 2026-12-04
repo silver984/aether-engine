@@ -4,8 +4,8 @@
 #ifndef AETHER_ENGINE_WINDOW_H_
 #define AETHER_ENGINE_WINDOW_H_
 
-#include "../math/vec2.h"
-#include "../ref.h"
+#include <aether/math/vec2.h>
+#include <aether/ref.h>
 
 #include <SDL3/SDL.h>
 
