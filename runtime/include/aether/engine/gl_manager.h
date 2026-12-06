@@ -1,0 +1,35 @@
+// Copyright (c) 2026 silver984 (https://github.com/silver984)
+// SPDX-License-Identifier: GPL-3.0
+
+#ifndef AETHER_ENGINE_GL_MANAGER_H_
+#define AETHER_ENGINE_GL_MANAGER_H_
+
+#include <SDL3/SDL.h>
+
+namespace aether {
+
+class gl_manager final {
+  friend class basic_application;
+
+ public:
+  ~gl_manager();
+
+ private:
+  static void init();
+  static void shutdown();
+
+ public:
+  static gl_manager* get();
+
+  SDL_GLContext ctx() const { return ctx_; }
+
+ private:
+  void clear();
+  void make_current_ctx();
+
+  SDL_GLContext ctx_ = nullptr;
+};
+
+} // namespace aether
+
+#endif // AETHER_ENGINE_GL_MANAGER_H_

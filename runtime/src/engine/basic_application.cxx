@@ -1,0 +1,74 @@
+// Copyright (c) 2026 silver984 (https://github.com/silver984)
+// SPDX-License-Identifier: GPL-3.0
+
+#include <aether/engine/basic_application.h>
+#include <aether/engine/gl_manager.h>
+#include <aether/engine/window_manager.h>
+#include <aether/imgui/imgui.h>
+#include <aether/macros.h>
+
+#include <chrono>
+
+namespace aether {
+
+class delta_calculator final {
+ public:
+  delta_calculator() { last_ = std::chrono::steady_clock::now(); }
+
+  void sample() {
+    auto const                         now = std::chrono::steady_clock::now();
+    std::chrono::duration<float> const diff(now - last_);
+    val_  = diff.count();
+    last_ = now;
+  }
+
+  float get() { return val_; }
+
+ private:
+  std::chrono::time_point<std::chrono::steady_clock> last_;
+  float                                              val_{};
+};
+
+basic_application::~basic_application() {
+  imgui_manager::shutdown();
+  gl_manager::shutdown();
+  window_manager::shutdown();
+}
+
+void basic_application::run() {
+  delta_calculator dt;
+
+  window_manager* window = window_manager::get();
+  gl_manager*     gl     = gl_manager::get();
+  imgui_manager*  imgui  = imgui_manager::get();
+
+  while (window->is_running()) {
+    dt.sample();
+    window->poll_events();
+
+    if (window->is_minimized()) {
+      window->nap();
+      continue;
+    }
+
+    imgui->update();
+    update(dt.get());
+
+    gl->clear();
+
+    draw();
+    imgui->draw();
+
+    gl->make_current_ctx();
+    window->swap_buffers();
+  }
+}
+
+void basic_application::init() {
+  window_manager::init(window_title(), window_size(), window_fps());
+  window_manager::get()->set_minimum_size(minimum_window_size());
+  gl_manager::init();
+  imgui_manager::init();
+}
+
+} // namespace aether

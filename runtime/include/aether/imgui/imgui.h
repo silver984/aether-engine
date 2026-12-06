@@ -4,8 +4,11 @@
 #ifndef AETHER_IMGUI_IMGUI_H_
 #define AETHER_IMGUI_IMGUI_H_
 
+#include "SDL3/SDL_events.h"
 #include <aether/math/vec2.h>
 #include <aether/ref.h>
+
+#include <SDL3/SDL.h>
 
 #include <string>
 #include <string_view>
@@ -103,14 +106,14 @@ class imgui_slider_float final : public imgui_text {
   float max_;
 };
 
-class imgui_window final : public self_ref<imgui_window> {
+class imgui_window final {
   friend class imgui_manager;
 
  public:
   imgui_window(std::string_view title)
     : title_(title) {}
 
-  static strong_ref<imgui_window> create(std::string_view title);
+  static unique_ref<imgui_window> create(std::string_view title);
 
   void set_flags(int flags) { flags_ = flags; }
   void set_flags_as_child(int flags) { flags_as_child_ = flags; }
@@ -143,22 +146,19 @@ class imgui_window final : public self_ref<imgui_window> {
     return ptr;
   }
 
-  bool remove_element(imgui_element* ptr);
-
-  strong_ref<imgui_window> push_child(strong_ref<imgui_window> child);
+  unique_ref<imgui_element> remove_element(imgui_element* element);
+  imgui_window*             push_child(unique_ref<imgui_window> child);
 
  private:
   void update();
   void update_contents();
 
-  bool is_ancestor(strong_ref<imgui_window> const& other);
-
-  strong_ref<imgui_window> parent() { return parent_.construct(); }
+  bool is_ancestor(imgui_window* other);
 
   std::vector<unique_ref<imgui_element>> elements_;
-  std::vector<strong_ref<imgui_window>>  children_;
+  std::vector<unique_ref<imgui_window>>  children_;
 
-  weak_ref<imgui_window> parent_;
+  imgui_window* parent_ = nullptr;
 
   std::string title_;
 
@@ -172,15 +172,23 @@ class imgui_window final : public self_ref<imgui_window> {
 };
 
 class imgui_manager final {
-  friend class application;
-
- public:
-  imgui_window* create_window(std::string_view title);
-  // void push_window(strong_ref<imgui_window> obj);
+  friend class basic_application;
+  friend class window_manager;
 
  private:
-  static unique_ref<imgui_manager> create();
-  void                             update();
+  static void init();
+  static void shutdown();
+
+ public:
+  static imgui_manager* get();
+
+  imgui_window* push_window(unique_ref<imgui_window> window);
+
+ private:
+  void update();
+  void draw();
+
+  void process_event(SDL_Event const& event);
 
   std::vector<unique_ref<imgui_window>> windows_;
 };
