@@ -144,8 +144,8 @@ strong_ref<gui_window> gui_window::pop_child(strong_ref<gui_window> const& child
 /// @private
 void gui_window::update() {
   if (!parent_.is_expired()) {
-    ImVec2 const cursor_pos = ImGui::GetCursorPos();
-    ImGui::SetCursorPos(ImVec2(cursor_pos.x + pos_.x, cursor_pos.y + pos_.y));
+    ImVec2 const relative_pos = is_abs_pos_ ? ImVec2(0.f, 0.f) : ImGui::GetCursorPos();
+    ImGui::SetCursorPos(ImVec2(relative_pos.x + pos_.x, relative_pos.y + pos_.y));
 
     if (ImGui::BeginChild(title_.c_str(), ImVec2(size_.x, size_.y), flags_as_child_)) {
       update_contents();
@@ -160,8 +160,9 @@ void gui_window::update() {
   }
 
   if (pos_dirty_) {
-    ImVec2 const vp_pos = ImGui::GetMainViewport()->Pos;
-    ImGui::SetNextWindowPos(ImVec2(vp_pos.x + pos_.x, vp_pos.y + pos_.y), ImGuiCond_Always);
+    ImVec2 const relative_pos = is_abs_pos_ ? ImVec2(0.f, 0.f) : ImGui::GetMainViewport()->Pos;
+    ImGui::SetNextWindowPos(ImVec2(relative_pos.x + pos_.x, relative_pos.y + pos_.y),
+                            ImGuiCond_Always);
     pos_dirty_ = false;
   }
 

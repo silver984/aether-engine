@@ -124,7 +124,10 @@ class gui_window final : public self_ref<gui_window> {
   void   set_position(vec2<> pos);
 
   bool is_visible() const { return is_visible_; }
-  void set_visible(bool val) { is_visible_ = val; }
+  void toggle_visible(bool val) { is_visible_ = val; }
+
+  bool is_absolute_position() const { return is_abs_pos_; }
+  void toggle_absolute_position(bool val) { is_abs_pos_ = val; }
 
   template <std::derived_from<gui_element> T, typename... Args>
   strong_ref<T> add_element(Args&&... args) {
@@ -170,6 +173,7 @@ class gui_window final : public self_ref<gui_window> {
   int flags_as_child_ = 0;
 
   bool is_visible_ = true;
+  bool is_abs_pos_ = false;
   bool pos_dirty_  = true;
   bool size_dirty_ = true;
 };
