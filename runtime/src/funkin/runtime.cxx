@@ -33,26 +33,7 @@ void funkin_runtime::init() {
   debug_gui_text_ = debug_gui_->add_element<gui_text>();
   AE_ASSERT_NULLPTR(debug_gui_text_);
 
-  strong_ref<gui_window> menu = gui_window::create("Example Menu");
-  AE_ASSERT_NULLPTR(menu);
-
-  menu->add_element<gui_text>("An object based ImGui wrapper");
-  menu->add_element<gui_separator>();
-  menu->add_element<gui_checkbox>("Enabled", true);
-  menu->add_element<gui_slider_float>("Amount", 0.5f, 0.f, 1.f);
-  menu->add_element<gui_button>("Apply");
-
-  strong_ref<gui_window> child = gui_window::create("Child Menu");
-  AE_ASSERT_NULLPTR(child);
-
-  child->set_size(vec2<>(300.f, 150.f));
-  child->add_element<gui_text>("Owned as a child of the example menu");
-  child->set_flags_as_child(ImGuiChildFlags_Borders);
-
-  menu->push_child(child);
-
   gui_manager::get()->push_window(debug_gui_);
-  gui_manager::get()->push_window(menu);
 
   frame_limiter* fl = window_manager::get()->get_frame_limiter();
   fl->set(240);
@@ -65,7 +46,7 @@ void funkin_runtime::update(float dt) {
   float const heap_usage       = mem::heap_size() / 1024.f / 1024.f;
   float const total_heap_usage = mem::total_heap_size() / 1024.f / 1024.f;
 
-  std::string const deb_txt = std::format("FPS: {} ({:.4f}MS)\nMEM: {:.4f}MiB / {:.4f}MiB",
+  std::string const deb_txt = std::format("FPS: {} ({:.4f}MS)\nMEM: {:.2f}MiB / {:.2f}MiB",
                                           running_fps_, dt, heap_usage, total_heap_usage);
 
   debug_gui_text_->set(deb_txt);
