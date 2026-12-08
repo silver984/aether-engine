@@ -4,7 +4,7 @@
 #ifndef AETHER_ENGINE_REF_STRONG_H_
 #define AETHER_ENGINE_REF_STRONG_H_
 
-#include <aether/engine/alloc.h>
+#include <aether/engine/mem.h>
 #include <aether/engine/ref/block.h>
 #include <aether/macros.h>
 

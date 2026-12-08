@@ -62,9 +62,11 @@ void funkin_runtime::init() {
 
 /// @protected
 void funkin_runtime::update(float dt) {
-  float const       mem_usage = mem::collective_byte_count() / 1024.f / 1024.f;
-  std::string const deb_txt =
-    std::format("FPS: {} ({:.4f}MS)\nMEM: {:.4f}MiB", running_fps_, dt, mem_usage);
+  float const heap_usage       = mem::heap_size() / 1024.f / 1024.f;
+  float const total_heap_usage = mem::total_heap_size() / 1024.f / 1024.f;
+
+  std::string const deb_txt = std::format("FPS: {} ({:.4f}MS)\nMEM: {:.4f}MiB / {:.4f}MiB",
+                                          running_fps_, dt, heap_usage, total_heap_usage);
 
   debug_gui_text_->set(deb_txt);
   elapsed_since_second_ += dt;

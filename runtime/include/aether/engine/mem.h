@@ -1,8 +1,8 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_ENGINE_ALLOC_
-#define AETHER_ENGINE_ALLOC_
+#ifndef AETHER_ENGINE_MEM_H_
+#define AETHER_ENGINE_MEM_H_
 
 #include <cstddef>
 #include <utility>
@@ -18,7 +18,9 @@ class mem final {
   static T* alloc(Args&&... args) {
     T* out = new T(std::forward<Args>(args)...);
     if (out) {
-      collective_byte_count_ += sizeof(T);
+      std::size_t size = sizeof(T);
+      heap_size_ += size;
+      total_heap_size_ += size;
       return out;
     }
     return nullptr;
@@ -30,15 +32,17 @@ class mem final {
       return;
     }
     delete ptr;
-    collective_byte_count_ -= sizeof(T);
+    heap_size_ -= sizeof(T);
   }
 
-  static std::size_t collective_byte_count() { return collective_byte_count_; }
+  static std::size_t heap_size() { return heap_size_; }
+  static std::size_t total_heap_size() { return total_heap_size_; }
 
  private:
-  static inline std::size_t collective_byte_count_;
+  static inline std::size_t heap_size_;
+  static inline std::size_t total_heap_size_;
 };
 
 } // namespace aether
 
-#endif // AETHER_ENGINE_ALLOC_
+#endif // AETHER_ENGINE_MEM_H_

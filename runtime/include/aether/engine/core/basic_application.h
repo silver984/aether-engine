@@ -4,9 +4,8 @@
 #ifndef AETHER_ENGINE_CORE_BASIC_APPLICATION_H_
 #define AETHER_ENGINE_CORE_BASIC_APPLICATION_H_
 
-#include <aether/engine/alloc.h>
 #include <aether/engine/math/vec2.h>
-
+#include <aether/engine/mem.h>
 
 #include <cstdint>
 #include <string_view>

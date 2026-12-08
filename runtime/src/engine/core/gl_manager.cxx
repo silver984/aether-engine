@@ -1,9 +1,9 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#include <aether/engine/alloc.h>
 #include <aether/engine/core/gl_manager.h>
 #include <aether/engine/core/window_manager.h>
+#include <aether/engine/mem.h>
 #include <aether/macros.h>
 
 #include <glad/glad.h>

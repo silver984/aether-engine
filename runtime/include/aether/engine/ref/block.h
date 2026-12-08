@@ -4,7 +4,7 @@
 #ifndef AETHER_ENGINE_REF_BLOCK_H_
 #define AETHER_ENGINE_REF_BLOCK_H_
 
-#include <aether/engine/alloc.h>
+#include <aether/engine/mem.h>
 
 #include <cstdint>
 
