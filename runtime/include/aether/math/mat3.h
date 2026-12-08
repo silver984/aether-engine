@@ -4,7 +4,7 @@
 #ifndef AETHER_MATH_MAT3_H_
 #define AETHER_MATH_MAT3_H_
 
-#include "vec2.h"
+#include <aether/math/vec2.h>
 
 #include <cmath>
 #include <ranges>

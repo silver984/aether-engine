@@ -4,7 +4,7 @@
 #ifndef AETHER_REF_BLOCK_H_
 #define AETHER_REF_BLOCK_H_
 
-#include "../mem.h"
+#include <aether/mem.h>
 
 #include <cstdint>
 

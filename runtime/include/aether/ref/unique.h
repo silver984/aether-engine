@@ -4,9 +4,9 @@
 #ifndef AETHER_REF_UNIQUE_H_
 #define AETHER_REF_UNIQUE_H_
 
-#include "../macros.h"
-#include "../mem.h"
-#include "block.h"
+#include <aether/macros.h>
+#include <aether/mem.h>
+#include <aether/ref/block.h>
 
 #include <concepts>
 #include <cstddef>

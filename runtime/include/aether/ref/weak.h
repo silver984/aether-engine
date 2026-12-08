@@ -4,8 +4,8 @@
 #ifndef AETHER_REF_WEAK_H_
 #define AETHER_REF_WEAK_H_
 
-#include "block.h"
-#include "strong.h"
+#include <aether/ref/block.h>
+#include <aether/ref/strong.h>
 
 #include <utility>
 

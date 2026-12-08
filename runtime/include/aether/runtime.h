@@ -4,9 +4,9 @@
 #ifndef AETHER_RUNTIME_H_
 #define AETHER_RUNTIME_H_
 
-#include "engine/basic_application.h"
-#include "gui/gui.h"
-#include "macros.h"
+#include <aether/engine/basic_application.h>
+#include <aether/gui/gui.h>
+#include <aether/macros.h>
 
 namespace aether {
 

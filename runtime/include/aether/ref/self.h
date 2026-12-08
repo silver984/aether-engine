@@ -4,7 +4,7 @@
 #ifndef AETHER_REF_SELF_H_
 #define AETHER_REF_SELF_H_
 
-#include "weak.h"
+#include <aether/ref/weak.h>
 
 namespace aether {
 

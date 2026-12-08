@@ -7,7 +7,7 @@
 // IWYU pragma: begin_exports
 
 #ifdef AE_DEBUG
-  #include "debug.h"
+  #include <aether/debug.h>
 #endif // AE_DEBUG
 
 #include <aether/export.h>
