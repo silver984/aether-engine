@@ -21,8 +21,8 @@ struct counted_ref_block : ref_block {
 };
 
 template <typename T>
-struct shared_ref_block final : counted_ref_block {
-  explicit shared_ref_block(T* p)
+struct strong_ref_block final : counted_ref_block {
+  explicit strong_ref_block(T* p)
     : ptr(p) {}
 
   void release_ptr() override {

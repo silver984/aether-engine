@@ -6,6 +6,7 @@
 
 // IWYU pragma: begin_exports
 
+#include <aether/ref/cast.h>
 #include <aether/ref/self.h>
 #include <aether/ref/strong.h>
 #include <aether/ref/unique.h>

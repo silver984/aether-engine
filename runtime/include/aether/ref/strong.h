@@ -22,6 +22,8 @@ class strong_ref final {
   template <typename>
   friend class weak_ref;
 
+  friend class ref_cast;
+
  public:
   strong_ref() = default;
   strong_ref(std::nullptr_t) {}
@@ -30,7 +32,7 @@ class strong_ref final {
   /// @warning constructor may fail to allocate the block, check using the boolean operator
   explicit strong_ref(T* ptr) {
     AE_ASSERT_NULLPTR(ptr);
-    block_ = mem::alloc<shared_ref_block<T>>(ptr);
+    block_ = mem::alloc<strong_ref_block<T>>(ptr);
 
     if (!block_) {
       return;
@@ -75,8 +77,8 @@ class strong_ref final {
       return;
     }
 
-    counted_ref_block* old_block = std::exchange(block_, nullptr);
     ptr_                         = nullptr;
+    counted_ref_block* old_block = std::exchange(block_, nullptr);
 
     if (--old_block->strong_count != 0) {
       return;

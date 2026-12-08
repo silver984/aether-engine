@@ -29,8 +29,8 @@ class runtime final : public basic_application {
   constexpr std::uint32_t window_fps() const override { return 240; }
 
  private:
-  gui_window* debug_gui_      = nullptr;
-  gui_text*   debug_gui_text_ = nullptr;
+  strong_ref<gui_window> debug_gui_;
+  strong_ref<gui_text>   debug_gui_text_;
 
   std::uint32_t frames_since_second_ = 0;
   std::uint32_t running_fps_         = 0;

@@ -19,6 +19,8 @@ class unique_ref final {
   template <typename>
   friend class unique_ref;
 
+  friend class ref_cast;
+
  public:
   unique_ref() = default;
   unique_ref(std::nullptr_t) {}
@@ -29,14 +31,19 @@ class unique_ref final {
   explicit unique_ref(T* ptr) {
     AE_ASSERT_NULLPTR(ptr);
     block_ = mem::alloc<unique_ref_block<T>>(ptr);
+    if (block_) {
+      ptr_ = ptr;
+    }
   }
 
   unique_ref(unique_ref&& ref)
-    : block_(std::exchange(ref.block_, nullptr)) {}
+    : ptr_(std::exchange(ref.ptr_, nullptr))
+    , block_(std::exchange(ref.block_, nullptr)) {}
 
   template <std::derived_from<T> U>
   unique_ref(unique_ref<U>&& ref)
-    : block_(std::exchange(ref.block_, nullptr)) {}
+    : ptr_(static_cast<T*>(std::exchange(ref.ptr_, nullptr)))
+    , block_(std::exchange(ref.block_, nullptr)) {}
 
   ~unique_ref() { release(); }
 
@@ -44,13 +51,15 @@ class unique_ref final {
     if (!block_) {
       return;
     }
-    block_->release_ptr();
-    block_->release_self();
-    block_ = nullptr;
+
+    ptr_                 = nullptr;
+    ref_block* old_block = std::exchange(block_, nullptr);
+
+    old_block->release_ptr();
+    old_block->release_self();
   }
 
-  T* get() const { return block_ ? static_cast<unique_ref_block<T>*>(block_)->ptr : nullptr; }
-
+  T* get() const { return ptr_; }
   T* operator->() const { return get(); }
   T& operator*() const { return *get(); }
 
@@ -87,10 +96,12 @@ class unique_ref final {
   template <std::derived_from<T> U_>
   unique_ref& move(unique_ref<U_>& ref) {
     release();
+    ptr_   = static_cast<T*>(std::exchange(ref.ptr_, nullptr));
     block_ = std::exchange(ref.block_, nullptr);
     return *this;
   }
 
+  T*         ptr_   = nullptr;
   ref_block* block_ = nullptr;
 };
 

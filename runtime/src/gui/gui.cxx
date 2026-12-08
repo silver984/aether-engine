@@ -60,12 +60,12 @@ void gui_slider_float::update() {
 
 /// @note static
 /// @public
-unique_ref<gui_window> gui_window::create(std::string_view title) {
+strong_ref<gui_window> gui_window::create(std::string_view title) {
   gui_window* ptr = mem::alloc<gui_window>(title);
   if (!ptr) {
     return nullptr;
   }
-  unique_ref<gui_window> ref(ptr);
+  strong_ref<gui_window> ref(ptr);
   if (!ref) {
     mem::free(ptr);
   }
@@ -89,55 +89,61 @@ void gui_window::set_position(vec2<> pos) {
 }
 
 /// @public
-unique_ref<gui_element> gui_window::remove_element(gui_element* element) {
+strong_ref<gui_element> gui_window::remove_element(strong_ref<gui_element> const& element) {
   AE_ASSERT_NULLPTR(element);
-  auto it = std::ranges::find_if(elements_, [element](unique_ref<gui_element>& owned_element) {
-    return owned_element.get() == element;
-  });
+
+  auto const it =
+    std::ranges::find_if(elements_, [&element](strong_ref<gui_element> const& owned_element) {
+      return owned_element == element;
+    });
+
   if (it == elements_.end()) {
     return nullptr;
   }
-  unique_ref<gui_element> ref = std::move(*it);
+
   elements_.erase(it);
-  return ref;
+  return element;
 }
 
 /// @public
-gui_window* gui_window::push_child(unique_ref<gui_window> child) {
+strong_ref<gui_window> gui_window::push_child(strong_ref<gui_window> const& child) {
   AE_ASSERT_NULLPTR(child);
-  AE_ASSERT(child.get() != this);
-  AE_ASSERT(child->parent_ == nullptr);
-  AE_ASSERT(!child->is_ancestor(this));
+  AE_ASSERT(child != strong_self());
+  AE_ASSERT(child->parent_.is_expired());
+  AE_ASSERT(!child->is_ancestor(strong_self()));
 
   if (std::ranges::contains(children_, child)) {
     return nullptr;
   }
 
-  gui_window* ptr = child.get();
-  children_.emplace_back(std::move(child));
-  ptr->parent_ = this;
-
-  return ptr;
+  children_.push_back(child);
+  child->parent_ = strong_self();
+  return child;
 }
 
 /// @public
-unique_ref<gui_window> gui_window::pop_child(gui_window* child) {
+strong_ref<gui_window> gui_window::pop_child(strong_ref<gui_window> const& child) {
   AE_ASSERT_NULLPTR(child);
-  auto it = std::ranges::find_if(children_, [child](unique_ref<gui_window>& owned_child) {
-    return owned_child.get() == child;
-  });
+
+  strong_ref<gui_window> const self = strong_self();
+
+  auto const it =
+    std::ranges::find_if(children_, [&self, &child](strong_ref<gui_window> const& owned_child) {
+      return owned_child == self;
+    });
+
   if (it == children_.end()) {
     return nullptr;
   }
-  unique_ref<gui_window> ref = std::move(*it);
+
   children_.erase(it);
-  ref->parent_ = nullptr;
-  return ref;
+  child->parent_.detach();
+  return child;
 }
 
 /// @private
 void gui_window::update() {
-  if (parent_) {
+  if (!parent_.is_expired()) {
     ImVec2 const cursor_pos = ImGui::GetCursorPos();
     ImGui::SetCursorPos(ImVec2(cursor_pos.x + pos_.x, cursor_pos.y + pos_.y));
 
@@ -177,23 +183,23 @@ void gui_window::update() {
 
 /// @private
 void gui_window::update_contents() {
-  for (unique_ref<gui_element>& element : elements_) {
+  for (strong_ref<gui_element> const& element : elements_) {
     element->call_update();
   }
-  for (unique_ref<gui_window>& child : children_) {
+  for (strong_ref<gui_window> const& child : children_) {
     child->update();
   }
 }
 
 /// @private
-bool gui_window::is_ancestor(gui_window* other) {
+bool gui_window::is_ancestor(strong_ref<gui_window> const& other) {
   AE_ASSERT_NULLPTR(other);
-  gui_window* p = parent_;
+  strong_ref<gui_window> p = parent_.construct();
   while (p) {
     if (p == other) {
       return true;
     }
-    p = p->parent_;
+    p = p->parent_.construct();
   }
   return false;
 }
@@ -241,11 +247,10 @@ gui_manager* gui_manager::get() {
 }
 
 /// @public
-gui_window* gui_manager::push_window(unique_ref<gui_window> window) {
+strong_ref<gui_window> gui_manager::push_window(strong_ref<gui_window> const& window) {
   AE_ASSERT_NULLPTR(window);
-  gui_window* ptr = window.get();
-  windows_.emplace_back(std::move(window));
-  return ptr;
+  windows_.push_back(window);
+  return window;
 }
 
 /// @private
@@ -255,7 +260,7 @@ void gui_manager::update() {
 
   ImGui::NewFrame();
 
-  for (unique_ref<gui_window>& window : windows_) {
+  for (strong_ref<gui_window> const& window : windows_) {
     window->update();
   }
 

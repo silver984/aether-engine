@@ -18,7 +18,7 @@ class mem final {
   static T* alloc(Args&&... args) {
     T* out = new T(std::forward<Args>(args)...);
     if (out) {
-      current_bytes_ += sizeof(T);
+      collective_byte_count_ += sizeof(T);
       return out;
     }
     return nullptr;
@@ -30,13 +30,13 @@ class mem final {
       return;
     }
     delete ptr;
-    current_bytes_ -= sizeof(T);
+    collective_byte_count_ -= sizeof(T);
   }
 
-  static std::size_t current_bytes() { return current_bytes_; }
+  static std::size_t collective_byte_count() { return collective_byte_count_; }
 
  private:
-  static inline std::size_t current_bytes_;
+  static inline std::size_t collective_byte_count_;
 };
 
 } // namespace aether

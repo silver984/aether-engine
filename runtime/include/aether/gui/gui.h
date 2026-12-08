@@ -105,61 +105,61 @@ class gui_slider_float final : public gui_text {
   float max_;
 };
 
-class gui_window final {
+class gui_window final : public self_ref<gui_window> {
   friend class gui_manager;
 
  public:
   gui_window(std::string_view title)
     : title_(title) {}
 
-  static unique_ref<gui_window> create(std::string_view title);
+  static strong_ref<gui_window> create(std::string_view title);
 
   void set_flags(int flags) { flags_ = flags; }
   void set_flags_as_child(int flags) { flags_as_child_ = flags; }
 
-  // vec2<> size() const { return size_; }
-  void set_size(vec2<> size);
+  vec2<> size() const { return size_; }
+  void   set_size(vec2<> size);
 
-  // vec2<> position() const { return position_; }
-  void set_position(vec2<> pos);
+  vec2<> position() const { return pos_; }
+  void   set_position(vec2<> pos);
 
   bool is_visible() const { return is_visible_; }
   void set_visible(bool val) { is_visible_ = val; }
 
   template <std::derived_from<gui_element> T, typename... Args>
-  T* add_element(Args&&... args) {
+  strong_ref<T> add_element(Args&&... args) {
     T* ptr = mem::alloc<T>(std::forward<Args>(args)...);
 
     if (!ptr) {
       return nullptr;
     }
 
-    unique_ref<T> ref(ptr);
+    strong_ref<T> ref(ptr);
 
     if (!ref) {
       mem::free(ptr);
       return nullptr;
     }
 
-    elements_.emplace_back(std::move(ref));
-    return ptr;
+    elements_.push_back(ref);
+    return ref;
   }
 
-  unique_ref<gui_element> remove_element(gui_element* element);
+  strong_ref<gui_element> remove_element(strong_ref<gui_element> const& element);
 
-  gui_window*            push_child(unique_ref<gui_window> child);
-  unique_ref<gui_window> pop_child(gui_window* child);
+  strong_ref<gui_window> push_child(strong_ref<gui_window> const& child);
+  strong_ref<gui_window> pop_child(strong_ref<gui_window> const& child);
 
  private:
   void update();
   void update_contents();
 
-  bool is_ancestor(gui_window* other);
+  bool is_ancestor(strong_ref<gui_window> const& other);
 
-  std::vector<unique_ref<gui_element>> elements_;
-  std::vector<unique_ref<gui_window>>  children_;
+  std::vector<strong_ref<gui_element>> elements_;
+  std::vector<strong_ref<gui_window>>  children_;
 
-  gui_window* parent_ = nullptr;
+  weak_ref<gui_window> parent_ = nullptr;
 
   std::string title_;
 
@@ -185,7 +185,7 @@ class gui_manager final {
  public:
   static gui_manager* get();
 
-  gui_window* push_window(unique_ref<gui_window> window);
+  strong_ref<gui_window> push_window(strong_ref<gui_window> const& window);
 
  private:
   void update();
@@ -193,7 +193,7 @@ class gui_manager final {
 
   void process_event(SDL_Event const& event);
 
-  std::vector<unique_ref<gui_window>> windows_;
+  std::vector<strong_ref<gui_window>> windows_;
 };
 
 } // namespace aether
