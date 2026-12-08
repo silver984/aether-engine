@@ -118,10 +118,10 @@ class gui_window final {
   void set_flags_as_child(int flags) { flags_as_child_ = flags; }
 
   // vec2<> size() const { return size_; }
-  void set_size(vec2<> size) { size_ = size; }
+  void set_size(vec2<> size);
 
   // vec2<> position() const { return position_; }
-  void set_position(vec2<> val) { pos_ = val; }
+  void set_position(vec2<> pos);
 
   bool is_visible() const { return is_visible_; }
   void set_visible(bool val) { is_visible_ = val; }
@@ -170,6 +170,8 @@ class gui_window final {
   int flags_as_child_ = 0;
 
   bool is_visible_ = true;
+  bool pos_dirty_  = true;
+  bool size_dirty_ = true;
 };
 
 class gui_manager final {

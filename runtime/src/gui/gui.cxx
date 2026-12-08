@@ -72,6 +72,22 @@ unique_ref<gui_window> gui_window::create(std::string_view title) {
   return ref;
 }
 
+void gui_window::set_size(vec2<> size) {
+  if (size_ == size) {
+    return;
+  }
+  size_       = size;
+  size_dirty_ = true;
+}
+
+void gui_window::set_position(vec2<> pos) {
+  if (pos_ == pos) {
+    return;
+  }
+  pos_       = pos;
+  pos_dirty_ = true;
+}
+
 /// @public
 unique_ref<gui_element> gui_window::remove_element(gui_element* element) {
   AE_ASSERT_NULLPTR(element);
@@ -121,13 +137,14 @@ unique_ref<gui_window> gui_window::pop_child(gui_window* child) {
 
 /// @private
 void gui_window::update() {
-  constexpr vec2<> empty_vec2;
-
   if (parent_) {
-    ImGui::SetCursorPos(ImVec2(pos_.x, pos_.y));
+    ImVec2 const cursor_pos = ImGui::GetCursorPos();
+    ImGui::SetCursorPos(ImVec2(cursor_pos.x + pos_.x, cursor_pos.y + pos_.y));
+
     if (ImGui::BeginChild(title_.c_str(), ImVec2(size_.x, size_.y), flags_as_child_)) {
       update_contents();
     }
+
     ImGui::EndChild();
     return;
   }
@@ -136,14 +153,25 @@ void gui_window::update() {
     return;
   }
 
-  ImGui::SetNextWindowPos(ImVec2(pos_.x, pos_.y), ImGuiCond_Always);
-  bool const is_auto_resize = flags_ & ImGuiWindowFlags_AlwaysAutoResize;
-  if (!is_auto_resize) {
-    ImGui::SetNextWindowSize(ImVec2(size_.x, size_.y), ImGuiCond_Always);
+  if (pos_dirty_) {
+    ImVec2 const vp_pos = ImGui::GetMainViewport()->Pos;
+    ImGui::SetNextWindowPos(ImVec2(vp_pos.x + pos_.x, vp_pos.y + pos_.y), ImGuiCond_Always);
+    pos_dirty_ = false;
   }
+
+  bool const is_auto_resize = flags_ & ImGuiWindowFlags_AlwaysAutoResize;
+
+  if (!is_auto_resize) {
+    if (size_dirty_) {
+      ImGui::SetNextWindowSize(ImVec2(size_.x, size_.y), ImGuiCond_Always);
+      size_dirty_ = false;
+    }
+  }
+
   if (ImGui::Begin(title_.c_str(), &is_visible_, flags_)) {
     update_contents();
   }
+
   ImGui::End();
 }
 

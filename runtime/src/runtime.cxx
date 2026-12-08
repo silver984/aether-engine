@@ -26,6 +26,7 @@ void runtime::init() {
   AE_ASSERT_NULLPTR(debug_gui_ref);
 
   debug_gui_ = debug_gui_ref.get();
+  debug_gui_->set_position(vec2<>(5.f, 5.f));
   debug_gui_->set_flags(ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove |
                         ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMouseInputs |
                         ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
