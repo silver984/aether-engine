@@ -1,10 +1,10 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_REF_BLOCK_H_
-#define AETHER_REF_BLOCK_H_
+#ifndef AETHER_ENGINE_REF_BLOCK_H_
+#define AETHER_ENGINE_REF_BLOCK_H_
 
-#include <aether/mem.h>
+#include <aether/engine/alloc.h>
 
 #include <cstdint>
 
@@ -52,4 +52,4 @@ struct unique_ref_block final : ref_block {
 
 } // namespace aether
 
-#endif // AETHER_REF_BLOCK_H_
+#endif // AETHER_ENGINE_REF_BLOCK_H_

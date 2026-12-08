@@ -1,12 +1,12 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_REF_UNIQUE_H_
-#define AETHER_REF_UNIQUE_H_
+#ifndef AETHER_ENGINE_REF_UNIQUE_H_
+#define AETHER_ENGINE_REF_UNIQUE_H_
 
+#include <aether/engine/alloc.h>
+#include <aether/engine/ref/block.h>
 #include <aether/macros.h>
-#include <aether/mem.h>
-#include <aether/ref/block.h>
 
 #include <concepts>
 #include <cstddef>
@@ -107,4 +107,4 @@ class unique_ref final {
 
 } // namespace aether
 
-#endif // AETHER_REF_UNIQUE_H_
+#endif // AETHER_ENGINE_REF_UNIQUE_H_

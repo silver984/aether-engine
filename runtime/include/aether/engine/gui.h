@@ -4,8 +4,8 @@
 #ifndef AETHER_IMGUI_IMGUI_H_
 #define AETHER_IMGUI_IMGUI_H_
 
-#include <aether/math/vec2.h>
-#include <aether/ref.h>
+#include <aether/engine/math/vec2.h>
+#include <aether/engine/ref.h>
 
 #include <SDL3/SDL.h>
 

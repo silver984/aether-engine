@@ -24,11 +24,11 @@ if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
   list(REMOVE_ITEM SOURCES src/debug.cxx)
 endif()
 
-file(GLOB AETHER_ENGINE_SOURCE CONFIGURE_DEPENDS src/engine/*.cxx)
+file(GLOB_RECURSE AETHER_ENGINE_SOURCE CONFIGURE_DEPENDS src/engine/*.cxx)
 
 target_sources(
   ae_rt PRIVATE
-  src/gui/gui.cxx
+  src/funkin/runtime.cxx
   ${AETHER_GENERAL_SOURCE}
   ${AETHER_ENGINE_SOURCE}
 )

@@ -1,11 +1,12 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_ENGINE_BASIC_APPLICATION_H_
-#define AETHER_ENGINE_BASIC_APPLICATION_H_
+#ifndef AETHER_ENGINE_CORE_BASIC_APPLICATION_H_
+#define AETHER_ENGINE_CORE_BASIC_APPLICATION_H_
 
-#include <aether/math/vec2.h>
-#include <aether/ref.h>
+#include <aether/engine/alloc.h>
+#include <aether/engine/math/vec2.h>
+
 
 #include <cstdint>
 #include <string_view>
@@ -43,4 +44,4 @@ class basic_application {
 
 } // namespace aether
 
-#endif // AETHER_ENGINE_BASIC_APPLICATION_H_
+#endif // AETHER_ENGINE_CORE_BASIC_APPLICATION_H_

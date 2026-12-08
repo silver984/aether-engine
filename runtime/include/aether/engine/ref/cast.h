@@ -1,14 +1,11 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_REF_CAST_H_
-#define AETHER_REF_CAST_H_
+#ifndef AETHER_ENGINE_REF_CAST_H_
+#define AETHER_ENGINE_REF_CAST_H_
 
-#include <aether/ref/strong.h>
-#include <aether/ref/unique.h>
-
-#include <concepts>
-#include <utility>
+#include <aether/engine/ref/strong.h>
+#include <aether/engine/ref/unique.h>
 
 namespace aether {
 
@@ -90,4 +87,4 @@ static unique_ref<To> dynamic_unique_cast(unique_ref<From> ref) {
 
 } // namespace aether
 
-#endif // AETHER_REF_CAST_H_
+#endif // AETHER_ENGINE_REF_CAST_H_

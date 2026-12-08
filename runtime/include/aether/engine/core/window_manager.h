@@ -1,11 +1,11 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_ENGINE_WINDOW_MANAGER_H_
-#define AETHER_ENGINE_WINDOW_MANAGER_H_
+#ifndef AETHER_ENGINE_CORE_WINDOW_MANAGER_H_
+#define AETHER_ENGINE_CORE_WINDOW_MANAGER_H_
 
-#include <aether/math/vec2.h>
-#include <aether/ref.h>
+#include <aether/engine/math/vec2.h>
+#include <aether/engine/ref.h>
 
 #include <SDL3/SDL.h>
 
@@ -69,4 +69,4 @@ class window_manager final {
 
 } // namespace aether
 
-#endif // AETHER_ENGINE_WINDOW_MANAGER_H_
+#endif // AETHER_ENGINE_CORE_WINDOW_MANAGER_H_

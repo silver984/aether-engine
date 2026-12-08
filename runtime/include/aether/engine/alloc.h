@@ -1,8 +1,8 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_MEM_H_
-#define AETHER_MEM_H_
+#ifndef AETHER_ENGINE_ALLOC_
+#define AETHER_ENGINE_ALLOC_
 
 #include <cstddef>
 #include <utility>
@@ -41,4 +41,4 @@ class mem final {
 
 } // namespace aether
 
-#endif // AETHER_MEM_H_
+#endif // AETHER_ENGINE_ALLOC_

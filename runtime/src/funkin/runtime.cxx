@@ -1,9 +1,9 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#include <aether/engine/window_manager.h>
+#include <aether/engine/core/window_manager.h>
+#include <aether/funkin/runtime.h>
 #include <aether/macros.h>
-#include <aether/runtime.h>
 
 #include <imgui.h>
 
@@ -13,13 +13,13 @@ namespace aether {
 
 /// @note static
 /// @public
-void runtime::launch() {
-  runtime rt = basic_application::create<runtime>();
+void funkin_runtime::launch() {
+  funkin_runtime rt = basic_application::create<funkin_runtime>();
   rt.run();
 }
 
 /// @protected
-void runtime::init() {
+void funkin_runtime::init() {
   basic_application::init();
 
   debug_gui_ = gui_window::create("##debug");
@@ -61,7 +61,7 @@ void runtime::init() {
 }
 
 /// @protected
-void runtime::update(float dt) {
+void funkin_runtime::update(float dt) {
   float const       mem_usage = mem::collective_byte_count() / 1024.f / 1024.f;
   std::string const deb_txt =
     std::format("FPS: {} ({:.4f}MS)\nMEM: {:.4f}MiB", running_fps_, dt, mem_usage);
@@ -77,7 +77,7 @@ void runtime::update(float dt) {
 }
 
 /// @protected
-void runtime::draw() {
+void funkin_runtime::draw() {
   ++frames_since_second_;
 }
 

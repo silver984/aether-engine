@@ -1,8 +1,8 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_MATH_VEC2_H_
-#define AETHER_MATH_VEC2_H_
+#ifndef AETHER_ENGINE_MATH_VEC2_H_
+#define AETHER_ENGINE_MATH_VEC2_H_
 
 #include <type_traits>
 #include <utility>

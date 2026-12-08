@@ -1,16 +1,16 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_RUNTIME_H_
-#define AETHER_RUNTIME_H_
+#ifndef AETHER_FUNKIN_RUNTIME_H_
+#define AETHER_FUNKIN_RUNTIME_H_
 
-#include <aether/engine/basic_application.h>
-#include <aether/gui/gui.h>
+#include <aether/engine/core/basic_application.h>
+#include <aether/engine/gui.h>
 #include <aether/macros.h>
 
 namespace aether {
 
-class runtime final : public basic_application {
+class funkin_runtime final : public basic_application {
  public:
   AE_DLL static void launch();
 
@@ -40,4 +40,4 @@ class runtime final : public basic_application {
 
 } // namespace aether
 
-#endif // AETHER_RUNTIME_H_
+#endif // AETHER_FUNKIN_RUNTIME_H_

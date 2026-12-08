@@ -1,10 +1,10 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#include <aether/engine/basic_application.h>
-#include <aether/engine/gl_manager.h>
-#include <aether/engine/window_manager.h>
-#include <aether/gui/gui.h>
+#include <aether/engine/core/basic_application.h>
+#include <aether/engine/core/gl_manager.h>
+#include <aether/engine/core/window_manager.h>
+#include <aether/engine/gui.h>
 #include <aether/macros.h>
 
 #include <chrono>
@@ -55,10 +55,8 @@ void basic_application::run() {
     update(dt.get());
 
     gl->clear();
-
     draw();
     imgui->draw();
-
     gl->make_current_ctx();
     window->swap_buffers();
   }
