@@ -4,7 +4,6 @@
 #ifndef AETHER_IMGUI_IMGUI_H_
 #define AETHER_IMGUI_IMGUI_H_
 
-#include "SDL3/SDL_events.h"
 #include <aether/math/vec2.h>
 #include <aether/ref.h>
 
@@ -147,7 +146,9 @@ class imgui_window final {
   }
 
   unique_ref<imgui_element> remove_element(imgui_element* element);
-  imgui_window*             push_child(unique_ref<imgui_window> child);
+
+  imgui_window*            push_child(unique_ref<imgui_window> child);
+  unique_ref<imgui_window> pop_child(imgui_window* child);
 
  private:
   void update();

@@ -90,12 +90,33 @@ unique_ref<imgui_element> imgui_window::remove_element(imgui_element* element) {
 imgui_window* imgui_window::push_child(unique_ref<imgui_window> child) {
   AE_ASSERT_NULLPTR(child);
   AE_ASSERT(child.get() != this);
+  AE_ASSERT(child->parent_ == nullptr);
   AE_ASSERT(!child->is_ancestor(this));
-  AE_ASSERT(!std::ranges::contains(children_, child));
+
+  if (std::ranges::contains(children_, child)) {
+    return nullptr;
+  }
+
   imgui_window* ptr = child.get();
   children_.emplace_back(std::move(child));
   ptr->parent_ = this;
+
   return ptr;
+}
+
+/// @public
+unique_ref<imgui_window> imgui_window::pop_child(imgui_window* child) {
+  AE_ASSERT_NULLPTR(child);
+  auto it = std::ranges::find_if(children_, [child](unique_ref<imgui_window>& owned_child) {
+    return owned_child.get() == child;
+  });
+  if (it == children_.end()) {
+    return nullptr;
+  }
+  unique_ref<imgui_window> ref = std::move(*it);
+  children_.erase(it);
+  ref->parent_ = nullptr;
+  return ref;
 }
 
 /// @private

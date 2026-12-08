@@ -15,3 +15,5 @@
 # todo
 /runtime/include/aether/todo/
 /runtime/src/todo/
+
+/.tmp/
