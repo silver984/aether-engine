@@ -4,7 +4,7 @@
 #include <aether/engine/basic_application.h>
 #include <aether/engine/gl_manager.h>
 #include <aether/engine/window_manager.h>
-#include <aether/imgui/imgui.h>
+#include <aether/gui/gui.h>
 #include <aether/macros.h>
 
 #include <chrono>
@@ -30,7 +30,7 @@ class delta_calculator final {
 };
 
 basic_application::~basic_application() {
-  imgui_manager::shutdown();
+  gui_manager::shutdown();
   gl_manager::shutdown();
   window_manager::shutdown();
 }
@@ -40,7 +40,7 @@ void basic_application::run() {
 
   window_manager* window = window_manager::get();
   gl_manager*     gl     = gl_manager::get();
-  imgui_manager*  imgui  = imgui_manager::get();
+  gui_manager*    imgui  = gui_manager::get();
 
   while (window->is_running()) {
     dt.sample();
@@ -68,7 +68,7 @@ void basic_application::init() {
   window_manager::init(window_title(), window_size(), window_fps());
   window_manager::get()->set_minimum_size(minimum_window_size());
   gl_manager::init();
-  imgui_manager::init();
+  gui_manager::init();
 }
 
 } // namespace aether

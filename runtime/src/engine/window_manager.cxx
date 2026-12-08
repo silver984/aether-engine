@@ -3,7 +3,7 @@
 
 #include <aether/engine/gl_manager.h>
 #include <aether/engine/window_manager.h>
-#include <aether/imgui/imgui.h>
+#include <aether/gui/gui.h>
 #include <aether/macros.h>
 
 #include <imgui_impl_sdl3.h>
@@ -115,7 +115,7 @@ void window_manager::poll_events() {
   SDL_Event e;
 
   while (SDL_PollEvent(&e)) {
-    imgui_manager::get()->process_event(e);
+    gui_manager::get()->process_event(e);
 
     switch (e.type) {
     case SDL_EVENT_WINDOW_CLOSE_REQUESTED: {

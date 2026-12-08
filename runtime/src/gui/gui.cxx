@@ -3,7 +3,7 @@
 
 #include <aether/engine/gl_manager.h>
 #include <aether/engine/window_manager.h>
-#include <aether/imgui/imgui.h>
+#include <aether/gui/gui.h>
 #include <aether/macros.h>
 
 #include <imgui.h>
@@ -14,58 +14,58 @@
 
 namespace {
 
-aether::imgui_manager* imgui_manager_instance = nullptr;
+aether::gui_manager* gui_manager_instance = nullptr;
 
 }
 
 namespace aether {
 
 /// @protected
-void imgui_text::update() {
+void gui_text::update() {
   ImGui::TextUnformatted(str_.c_str(), str_.data() + str_.size());
 }
 
 /// @protected
-void imgui_separator::update() {
+void gui_separator::update() {
   ImGui::Separator();
 }
 
 /// @protected
-void imgui_button::update() {
+void gui_button::update() {
   was_clicked_ = ImGui::Button(this->str_.c_str());
 }
 
 /// @protected
-void imgui_checkbox::update() {
+void gui_checkbox::update() {
   ImGui::Checkbox(this->str_.c_str(), &val_);
 }
 
 /// @public
-imgui_slider_float::imgui_slider_float(std::string_view str, float val, float min, float max)
-  : imgui_text(str)
+gui_slider_float::gui_slider_float(std::string_view str, float val, float min, float max)
+  : gui_text(str)
   , val_(std::clamp(val, min, max))
   , min_(min)
   , max_(max) {
 }
 
 /// @public
-void imgui_slider_float::set_value(float val) {
+void gui_slider_float::set_value(float val) {
   val_ = std::clamp(val, min_, max_);
 }
 
 /// @protected
-void imgui_slider_float::update() {
+void gui_slider_float::update() {
   ImGui::SliderFloat(this->str_.c_str(), &val_, min_, max_);
 }
 
 /// @note static
 /// @public
-unique_ref<imgui_window> imgui_window::create(std::string_view title) {
-  imgui_window* ptr = mem::alloc<imgui_window>(title);
+unique_ref<gui_window> gui_window::create(std::string_view title) {
+  gui_window* ptr = mem::alloc<gui_window>(title);
   if (!ptr) {
     return nullptr;
   }
-  unique_ref<imgui_window> ref(ptr);
+  unique_ref<gui_window> ref(ptr);
   if (!ref) {
     mem::free(ptr);
   }
@@ -73,21 +73,21 @@ unique_ref<imgui_window> imgui_window::create(std::string_view title) {
 }
 
 /// @public
-unique_ref<imgui_element> imgui_window::remove_element(imgui_element* element) {
+unique_ref<gui_element> gui_window::remove_element(gui_element* element) {
   AE_ASSERT_NULLPTR(element);
-  auto it = std::ranges::find_if(elements_, [element](unique_ref<imgui_element>& owned_element) {
+  auto it = std::ranges::find_if(elements_, [element](unique_ref<gui_element>& owned_element) {
     return owned_element.get() == element;
   });
   if (it == elements_.end()) {
     return nullptr;
   }
-  unique_ref<imgui_element> ref = std::move(*it);
+  unique_ref<gui_element> ref = std::move(*it);
   elements_.erase(it);
   return ref;
 }
 
 /// @public
-imgui_window* imgui_window::push_child(unique_ref<imgui_window> child) {
+gui_window* gui_window::push_child(unique_ref<gui_window> child) {
   AE_ASSERT_NULLPTR(child);
   AE_ASSERT(child.get() != this);
   AE_ASSERT(child->parent_ == nullptr);
@@ -97,7 +97,7 @@ imgui_window* imgui_window::push_child(unique_ref<imgui_window> child) {
     return nullptr;
   }
 
-  imgui_window* ptr = child.get();
+  gui_window* ptr = child.get();
   children_.emplace_back(std::move(child));
   ptr->parent_ = this;
 
@@ -105,22 +105,22 @@ imgui_window* imgui_window::push_child(unique_ref<imgui_window> child) {
 }
 
 /// @public
-unique_ref<imgui_window> imgui_window::pop_child(imgui_window* child) {
+unique_ref<gui_window> gui_window::pop_child(gui_window* child) {
   AE_ASSERT_NULLPTR(child);
-  auto it = std::ranges::find_if(children_, [child](unique_ref<imgui_window>& owned_child) {
+  auto it = std::ranges::find_if(children_, [child](unique_ref<gui_window>& owned_child) {
     return owned_child.get() == child;
   });
   if (it == children_.end()) {
     return nullptr;
   }
-  unique_ref<imgui_window> ref = std::move(*it);
+  unique_ref<gui_window> ref = std::move(*it);
   children_.erase(it);
   ref->parent_ = nullptr;
   return ref;
 }
 
 /// @private
-void imgui_window::update() {
+void gui_window::update() {
   constexpr vec2<> empty_vec2;
 
   if (parent_) {
@@ -148,19 +148,19 @@ void imgui_window::update() {
 }
 
 /// @private
-void imgui_window::update_contents() {
-  for (unique_ref<imgui_element>& element : elements_) {
+void gui_window::update_contents() {
+  for (unique_ref<gui_element>& element : elements_) {
     element->call_update();
   }
-  for (unique_ref<imgui_window>& child : children_) {
+  for (unique_ref<gui_window>& child : children_) {
     child->update();
   }
 }
 
 /// @private
-bool imgui_window::is_ancestor(imgui_window* other) {
+bool gui_window::is_ancestor(gui_window* other) {
   AE_ASSERT_NULLPTR(other);
-  imgui_window* p = parent_;
+  gui_window* p = parent_;
   while (p) {
     if (p == other) {
       return true;
@@ -172,9 +172,9 @@ bool imgui_window::is_ancestor(imgui_window* other) {
 
 /// @private
 /// @note static
-void imgui_manager::init() {
-  imgui_manager_instance = mem::alloc<imgui_manager>();
-  AE_ASSERT_NULLPTR(imgui_manager_instance);
+void gui_manager::init() {
+  gui_manager_instance = mem::alloc<gui_manager>();
+  AE_ASSERT_NULLPTR(gui_manager_instance);
 
   {
     ImGuiContext* res = ImGui::CreateContext();
@@ -195,9 +195,9 @@ void imgui_manager::init() {
 
 /// @private
 /// @note static
-void imgui_manager::shutdown() {
-  mem::free(imgui_manager_instance);
-  imgui_manager_instance = nullptr;
+void gui_manager::shutdown() {
+  mem::free(gui_manager_instance);
+  gui_manager_instance = nullptr;
 
   ImGui_ImplOpenGL3_Shutdown();
   ImGui_ImplSDL3_Shutdown();
@@ -207,27 +207,27 @@ void imgui_manager::shutdown() {
 }
 
 /// @note static
-imgui_manager* imgui_manager::get() {
-  AE_ASSERT_NULLPTR(imgui_manager_instance);
-  return imgui_manager_instance;
+gui_manager* gui_manager::get() {
+  AE_ASSERT_NULLPTR(gui_manager_instance);
+  return gui_manager_instance;
 }
 
 /// @public
-imgui_window* imgui_manager::push_window(unique_ref<imgui_window> window) {
+gui_window* gui_manager::push_window(unique_ref<gui_window> window) {
   AE_ASSERT_NULLPTR(window);
-  imgui_window* ptr = window.get();
+  gui_window* ptr = window.get();
   windows_.emplace_back(std::move(window));
   return ptr;
 }
 
 /// @private
-void imgui_manager::update() {
+void gui_manager::update() {
   ImGui_ImplOpenGL3_NewFrame();
   ImGui_ImplSDL3_NewFrame();
 
   ImGui::NewFrame();
 
-  for (unique_ref<imgui_window>& window : windows_) {
+  for (unique_ref<gui_window>& window : windows_) {
     window->update();
   }
 
@@ -235,7 +235,7 @@ void imgui_manager::update() {
 }
 
 /// @private
-void imgui_manager::draw() {
+void gui_manager::draw() {
   ImGui::Render();
 
   ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -245,7 +245,7 @@ void imgui_manager::draw() {
 }
 
 /// @private
-void imgui_manager::process_event(SDL_Event const& event) {
+void gui_manager::process_event(SDL_Event const& event) {
   ImGui_ImplSDL3_ProcessEvent(&event);
 }
 

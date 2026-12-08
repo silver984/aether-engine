@@ -5,7 +5,7 @@
 #define AETHER_RUNTIME_H_
 
 #include "engine/basic_application.h"
-#include "imgui/imgui.h"
+#include "gui/gui.h"
 #include "macros.h"
 
 namespace aether {
@@ -29,8 +29,8 @@ class runtime final : public basic_application {
   constexpr std::uint32_t window_fps() const override { return 240; }
 
  private:
-  imgui_window* debug_imgui_      = nullptr;
-  imgui_text*   debug_imgui_text_ = nullptr;
+  gui_window* debug_gui_      = nullptr;
+  gui_text*   debug_gui_text_ = nullptr;
 
   std::uint32_t frames_since_second_ = 0;
   std::uint32_t running_fps_         = 0;
