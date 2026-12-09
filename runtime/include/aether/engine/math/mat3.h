@@ -15,9 +15,9 @@ class mat3 final {
  public:
   constexpr mat3() = default;
 
-  template <typename Self>
-  constexpr decltype(auto) operator[](this Self&& self, std::size_t row, std::size_t col) {
-    return std::forward_like<Self>(self.m_[row * 3 + col]);
+  template <typename self_t>
+  constexpr decltype(auto) operator[](this self_t&& self, std::size_t row, std::size_t col) {
+    return std::forward_like<self_t>(self.m_[row * 3 + col]);
   }
 
   static mat3 rotation(float rad) {
@@ -60,7 +60,7 @@ class mat3 final {
 
   constexpr vec2<> translation() const { return vec2<>((*this)[0, 2], (*this)[1, 2]); }
 
-  constexpr mat3 operator()(mat3 const& other) const {
+  constexpr mat3 operator*(mat3 const& other) const {
     mat3           out;
     constexpr auto range = std::views::iota(0, 3);
 

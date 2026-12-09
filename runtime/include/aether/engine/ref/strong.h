@@ -14,7 +14,7 @@
 
 namespace aether {
 
-template <typename T>
+template <typename val_t>
 class strong_ref final {
   template <typename>
   friend class strong_ref;
@@ -30,9 +30,9 @@ class strong_ref final {
 
   /// @note caller is responsible for raw ptr allocation
   /// @warning constructor may fail to allocate the block, check using the boolean operator
-  explicit strong_ref(T* ptr) {
+  explicit strong_ref(val_t* ptr) {
     AE_ASSERT_NULLPTR(ptr);
-    block_ = mem::alloc<strong_ref_block<T>>(ptr);
+    block_ = mem::alloc<strong_ref_block<val_t>>(ptr);
 
     if (!block_) {
       return;
@@ -42,9 +42,8 @@ class strong_ref final {
     block_->strong_count = 1;
     block_->weak_count   = 1; // implicit count
 
-    constexpr bool is_self_ref = requires { typename T::aether_self_ref; };
-    if constexpr (is_self_ref) {
-      ptr->init_self_ref(*this);
+    if constexpr (requires { typename val_t::aether_self_ref_t; }) {
+      ptr->set_weak_self_ref(*this);
     }
   }
 
@@ -54,9 +53,9 @@ class strong_ref final {
     increment_strong_count();
   }
 
-  template <std::derived_from<T> U>
-  strong_ref(strong_ref<U> const& ref)
-    : ptr_(static_cast<T*>(ref.ptr_))
+  template <std::derived_from<val_t> derived_val_t>
+  strong_ref(strong_ref<derived_val_t> const& ref)
+    : ptr_(static_cast<val_t*>(ref.ptr_))
     , block_(ref.block_) {
     increment_strong_count();
   }
@@ -65,9 +64,9 @@ class strong_ref final {
     : ptr_(std::exchange(ref.ptr_, nullptr))
     , block_(std::exchange(ref.block_, nullptr)) {}
 
-  template <std::derived_from<T> U>
-  strong_ref(strong_ref<U>&& ref)
-    : ptr_(static_cast<T*>(std::exchange(ref.ptr_, nullptr)))
+  template <std::derived_from<val_t> derived_val_t>
+  strong_ref(strong_ref<derived_val_t>&& ref)
+    : ptr_(static_cast<val_t*>(std::exchange(ref.ptr_, nullptr)))
     , block_(std::exchange(ref.block_, nullptr)) {}
 
   ~strong_ref() { release(); }
@@ -91,9 +90,9 @@ class strong_ref final {
     }
   }
 
-  T* get() const { return ptr_; }
-  T* operator->() const { return get(); }
-  T& operator*() const { return *get(); }
+  val_t* get() const { return ptr_; }
+  val_t* operator->() const { return get(); }
+  val_t& operator*() const { return *get(); }
 
   std::uint32_t strong_count() const { return block_ ? block_->strong_count : 0; }
   std::uint32_t weak_count() const { return block_ ? (block_->weak_count - 1) : 0; }
@@ -107,8 +106,8 @@ class strong_ref final {
     return *this;
   }
 
-  template <std::derived_from<T> U>
-  strong_ref& operator=(strong_ref<U> const& ref) {
+  template <std::derived_from<val_t> derived_val_t>
+  strong_ref& operator=(strong_ref<derived_val_t> const& ref) {
     return copy(ref);
   }
 
@@ -119,21 +118,21 @@ class strong_ref final {
     return *this;
   }
 
-  template <std::derived_from<T> U>
-  strong_ref& operator=(strong_ref<U>&& ref) {
+  template <std::derived_from<val_t> derived_val_t>
+  strong_ref& operator=(strong_ref<derived_val_t>&& ref) {
     return move(ref);
   }
 
   bool operator==(std::nullptr_t) const { return get() == nullptr; }
   bool operator!=(std::nullptr_t) const { return !(*this == nullptr); }
 
-  template <std::derived_from<T> U>
-  bool operator==(strong_ref<U> const& ref) const {
+  template <std::derived_from<val_t> derived_val_t>
+  bool operator==(strong_ref<derived_val_t> const& ref) const {
     return get() == ref.get();
   }
 
-  template <std::derived_from<T> U>
-  bool operator!=(strong_ref<U> const& ref) const {
+  template <std::derived_from<val_t> derived_val_t>
+  bool operator!=(strong_ref<derived_val_t> const& ref) const {
     return !(*this == ref);
   }
 
@@ -144,24 +143,24 @@ class strong_ref final {
     }
   }
 
-  template <std::derived_from<T> U>
-  strong_ref& copy(strong_ref<U> const& ref) {
+  template <std::derived_from<val_t> derived_val_t>
+  strong_ref& copy(strong_ref<derived_val_t> const& ref) {
     release();
-    ptr_   = static_cast<T*>(ref.ptr_);
+    ptr_   = static_cast<val_t*>(ref.ptr_);
     block_ = ref.block_;
     increment_strong_count();
     return *this;
   }
 
-  template <std::derived_from<T> U>
-  strong_ref& move(strong_ref<U>& ref) {
+  template <std::derived_from<val_t> derived_val_t>
+  strong_ref& move(strong_ref<derived_val_t>& ref) {
     release();
-    ptr_   = static_cast<T*>(std::exchange(ref.ptr_, nullptr));
+    ptr_   = static_cast<val_t*>(std::exchange(ref.ptr_, nullptr));
     block_ = std::exchange(ref.block_, nullptr);
     return *this;
   }
 
-  T*                 ptr_   = nullptr;
+  val_t*             ptr_   = nullptr;
   counted_ref_block* block_ = nullptr;
 };
 

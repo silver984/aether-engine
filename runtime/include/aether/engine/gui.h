@@ -22,16 +22,20 @@ class gui_element {
  public:
   virtual ~gui_element() = default;
 
-  template <std::derived_from<gui_element> T, typename... Args>
-  static unique_ref<T> create(Args&&... args) {
-    T* ptr = mem::alloc<T>(std::forward<Args>(args)...);
+  template <std::derived_from<gui_element> derived_elem_t, typename... args_t>
+  static strong_ref<derived_elem_t> create(args_t&&... args) {
+    derived_elem_t* ptr = mem::alloc<derived_elem_t>(std::forward<args_t>(args)...);
+
     if (!ptr) {
       return nullptr;
     }
-    unique_ref<T> out(ptr);
+
+    strong_ref<derived_elem_t> out(ptr);
+
     if (!out) {
       mem::free(ptr);
     }
+
     return out;
   }
 
@@ -129,25 +133,7 @@ class gui_window final : public self_ref<gui_window> {
   bool is_absolute_position() const { return is_abs_pos_; }
   void toggle_absolute_position(bool val) { is_abs_pos_ = val; }
 
-  template <std::derived_from<gui_element> T, typename... Args>
-  strong_ref<T> add_element(Args&&... args) {
-    T* ptr = mem::alloc<T>(std::forward<Args>(args)...);
-
-    if (!ptr) {
-      return nullptr;
-    }
-
-    strong_ref<T> ref(ptr);
-
-    if (!ref) {
-      mem::free(ptr);
-      return nullptr;
-    }
-
-    elements_.push_back(ref);
-    return ref;
-  }
-
+  strong_ref<gui_element> add_element(strong_ref<gui_element> const& element);
   strong_ref<gui_element> remove_element(strong_ref<gui_element> const& element);
 
   strong_ref<gui_window> push_child(strong_ref<gui_window> const& child);

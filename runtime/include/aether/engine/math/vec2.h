@@ -4,70 +4,36 @@
 #ifndef AETHER_ENGINE_MATH_VEC2_H_
 #define AETHER_ENGINE_MATH_VEC2_H_
 
-#include <type_traits>
-#include <utility>
+#include <aether/engine/math/vecx.h>
 
 namespace aether {
 
-template <typename T = float>
-  requires std::is_arithmetic_v<T>
-struct vec2 final {
+template <typename val_t = float>
+  requires std::is_arithmetic_v<val_t>
+struct vec2 final : public vecx<vec2, val_t, 2> {
   constexpr vec2() = default;
 
-  constexpr vec2(T v)
+  constexpr vec2(val_t v)
     : x(v)
     , y(v) {}
 
-  constexpr vec2(T xv, T yv)
+  constexpr vec2(val_t xv, val_t yv)
     : x(xv)
     , y(yv) {}
 
-  template <typename U>
-    requires std::is_arithmetic_v<U>
-  static constexpr vec2 convert(vec2<U> other) {
-    return vec2((U) other.x, (U) other.y);
+  template <typename self_t>
+  constexpr decltype(auto) operator[](this self_t&& self, std::size_t i) {
+    decltype(auto) ret_self = std::forward_like<self_t>(self);
+
+    if (i == 0) {
+      return ret_self.x;
+    }
+
+    return ret_self.y;
   }
 
-  template <typename Self>
-  constexpr decltype(auto) operator+(this Self&& self) {
-    return std::forward_like<Self>(self);
-  }
-
-  constexpr vec2 operator-() const { return vec2(-x, -y); }
-  constexpr vec2 operator+(vec2 rhs) const { return vec2(x + rhs.x, y + rhs.y); }
-  constexpr vec2 operator-(vec2 rhs) const { return vec2(x - rhs.x, y - rhs.y); }
-  constexpr vec2 operator*(vec2 rhs) const { return vec2(x * rhs.x, y * rhs.y); }
-  constexpr vec2 operator/(vec2 rhs) const { return vec2(x / rhs.x, y / rhs.y); }
-
-  constexpr vec2& operator+=(vec2 rhs) {
-    x += rhs.x;
-    y += rhs.y;
-    return *this;
-  }
-
-  constexpr vec2& operator-=(vec2 rhs) {
-    x -= rhs.x;
-    y -= rhs.y;
-    return *this;
-  }
-
-  constexpr vec2& operator*=(vec2 rhs) {
-    x *= rhs.x;
-    y *= rhs.y;
-    return *this;
-  }
-
-  constexpr vec2& operator/=(vec2 rhs) {
-    x /= rhs.x;
-    y /= rhs.y;
-    return *this;
-  }
-
-  constexpr bool operator==(vec2 rhs) const { return x == rhs.x && y == rhs.y; }
-  constexpr bool operator!=(vec2 rhs) const { return !((*this) == rhs); }
-
-  T x = T{0};
-  T y = T{0};
+  val_t x = val_t{};
+  val_t y = val_t{};
 };
 
 } // namespace aether

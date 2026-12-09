@@ -30,14 +30,13 @@ void funkin_runtime::init() {
                         ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMouseInputs |
                         ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
 
-  debug_gui_text_ = debug_gui_->add_element<gui_text>();
+  debug_gui_text_ = gui_element::create<gui_text>();
   AE_ASSERT_NULLPTR(debug_gui_text_);
 
+  debug_gui_->add_element(debug_gui_text_);
+
   gui_manager::get()->push_window(debug_gui_);
-
-  frame_limiter* fl = window_manager::get()->get_frame_limiter();
-  fl->set(240);
-
+  window_manager::get()->get_frame_limiter()->set(240);
   window_manager::get()->set_vsync(true);
 }
 

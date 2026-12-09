@@ -16,9 +16,9 @@ class basic_application {
  public:
   virtual ~basic_application();
 
-  template <std::derived_from<basic_application> T, typename... Args>
-  static T create(Args&&... args) {
-    T out(std::forward<Args>(args)...);
+  template <std::derived_from<basic_application> derived_app_t, typename... args_t>
+  static derived_app_t create(args_t&&... args) {
+    derived_app_t out(std::forward<args_t>(args)...);
     out.call_init();
     return out;
   }

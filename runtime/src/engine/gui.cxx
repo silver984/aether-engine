@@ -91,6 +91,13 @@ void gui_window::set_position(vec2<> pos) {
 }
 
 /// @public
+strong_ref<gui_element> gui_window::add_element(strong_ref<gui_element> const& element) {
+  AE_ASSERT_NULLPTR(element);
+  elements_.push_back(element);
+  return element;
+}
+
+/// @public
 strong_ref<gui_element> gui_window::remove_element(strong_ref<gui_element> const& element) {
   AE_ASSERT_NULLPTR(element);
 

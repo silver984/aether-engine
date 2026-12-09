@@ -11,7 +11,7 @@
 
 namespace aether {
 
-template <typename T>
+template <typename val_t>
 class weak_ref final {
   template <typename>
   friend class self_ref;
@@ -31,15 +31,15 @@ class weak_ref final {
     block_ = std::exchange(ref.block_, nullptr);
   }
 
-  weak_ref(strong_ref<T> const& ref)
+  weak_ref(strong_ref<val_t> const& ref)
     : ptr_(ref.ptr_)
     , block_(ref.block_) {
     increment_weak_count();
   }
 
-  template <std::derived_from<T> U>
-  weak_ref(strong_ref<U> const& ref)
-    : ptr_(static_cast<T*>(ref.ptr_))
+  template <std::derived_from<val_t> derived_val_t>
+  weak_ref(strong_ref<derived_val_t> const& ref)
+    : ptr_(static_cast<val_t*>(ref.ptr_))
     , block_(ref.block_) {
     increment_weak_count();
   }
@@ -59,11 +59,11 @@ class weak_ref final {
     }
   }
 
-  strong_ref<T> construct() const {
+  strong_ref<val_t> construct() const {
     if (is_expired()) {
       return nullptr;
     }
-    strong_ref<T> out;
+    strong_ref<val_t> out;
     out.ptr_   = ptr_;
     out.block_ = block_;
     out.increment_strong_count();
@@ -90,15 +90,15 @@ class weak_ref final {
     return *this;
   }
 
-  weak_ref& operator=(strong_ref<T> const& ref) {
+  weak_ref& operator=(strong_ref<val_t> const& ref) {
     detach();
     return copy(ref.ptr_, ref.block_);
   }
 
-  template <std::derived_from<T> U>
-  weak_ref& operator=(strong_ref<U> const& ref) {
+  template <std::derived_from<val_t> derived_val_t>
+  weak_ref& operator=(strong_ref<derived_val_t> const& ref) {
     detach();
-    return copy(static_cast<T*>(ref.ptr_), ref.block_);
+    return copy(static_cast<val_t*>(ref.ptr_), ref.block_);
   }
 
  private:
@@ -108,14 +108,14 @@ class weak_ref final {
     }
   }
 
-  weak_ref& copy(T* p, counted_ref_block* b) {
+  weak_ref& copy(val_t* p, counted_ref_block* b) {
     ptr_   = p;
     block_ = b;
     increment_weak_count();
     return *this;
   }
 
-  T*                 ptr_   = nullptr;
+  val_t*             ptr_   = nullptr;
   counted_ref_block* block_ = nullptr;
 };
 

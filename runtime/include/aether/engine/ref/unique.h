@@ -14,7 +14,7 @@
 
 namespace aether {
 
-template <typename T>
+template <typename val_t>
 class unique_ref final {
   template <typename>
   friend class unique_ref;
@@ -28,9 +28,9 @@ class unique_ref final {
 
   /// @note caller is responsible for raw ptr allocation
   /// @warning constructor may fail to allocate the block, check using the boolean operator
-  explicit unique_ref(T* ptr) {
+  explicit unique_ref(val_t* ptr) {
     AE_ASSERT_NULLPTR(ptr);
-    block_ = mem::alloc<unique_ref_block<T>>(ptr);
+    block_ = mem::alloc<unique_ref_block<val_t>>(ptr);
     if (block_) {
       ptr_ = ptr;
     }
@@ -40,9 +40,9 @@ class unique_ref final {
     : ptr_(std::exchange(ref.ptr_, nullptr))
     , block_(std::exchange(ref.block_, nullptr)) {}
 
-  template <std::derived_from<T> U>
-  unique_ref(unique_ref<U>&& ref)
-    : ptr_(static_cast<T*>(std::exchange(ref.ptr_, nullptr)))
+  template <std::derived_from<val_t> derived_val_t>
+  unique_ref(unique_ref<derived_val_t>&& ref)
+    : ptr_(static_cast<val_t*>(std::exchange(ref.ptr_, nullptr)))
     , block_(std::exchange(ref.block_, nullptr)) {}
 
   ~unique_ref() { release(); }
@@ -59,9 +59,9 @@ class unique_ref final {
     old_block->release_self();
   }
 
-  T* get() const { return ptr_; }
-  T* operator->() const { return get(); }
-  T& operator*() const { return *get(); }
+  val_t* get() const { return ptr_; }
+  val_t* operator->() const { return get(); }
+  val_t& operator*() const { return *get(); }
 
   explicit operator bool() const { return get() != nullptr; }
 
@@ -74,34 +74,34 @@ class unique_ref final {
     return *this;
   }
 
-  template <std::derived_from<T> U>
-  unique_ref& operator=(unique_ref<U>&& ref) {
+  template <std::derived_from<val_t> derived_val_t>
+  unique_ref& operator=(unique_ref<derived_val_t>&& ref) {
     return move(ref);
   }
 
   bool operator==(std::nullptr_t) const { return get() == nullptr; }
   bool operator!=(std::nullptr_t) const { return !(*this == nullptr); }
 
-  template <std::derived_from<T> U>
-  bool operator==(unique_ref<U> const& ref) const {
+  template <std::derived_from<val_t> derived_val_t>
+  bool operator==(unique_ref<derived_val_t> const& ref) const {
     return get() == ref.get();
   }
 
-  template <std::derived_from<T> U>
-  bool operator!=(unique_ref<U> const& ref) const {
+  template <std::derived_from<val_t> derived_val_t>
+  bool operator!=(unique_ref<derived_val_t> const& ref) const {
     return !(*this == ref);
   }
 
  private:
-  template <std::derived_from<T> U_>
-  unique_ref& move(unique_ref<U_>& ref) {
+  template <std::derived_from<val_t> derived_val_t>
+  unique_ref& move(unique_ref<derived_val_t>& ref) {
     release();
-    ptr_   = static_cast<T*>(std::exchange(ref.ptr_, nullptr));
+    ptr_   = static_cast<val_t*>(std::exchange(ref.ptr_, nullptr));
     block_ = std::exchange(ref.block_, nullptr);
     return *this;
   }
 
-  T*         ptr_   = nullptr;
+  val_t*     ptr_   = nullptr;
   ref_block* block_ = nullptr;
 };
 
