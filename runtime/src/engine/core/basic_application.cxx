@@ -35,6 +35,7 @@ basic_application::~basic_application() {
   window_manager::shutdown();
 }
 
+/// @public
 void basic_application::run() {
   delta_calculator dt;
 
@@ -44,24 +45,35 @@ void basic_application::run() {
 
   while (window->is_running()) {
     dt.sample();
-    window->poll_events();
+    float const dt_val = dt.get();
 
-    if (window->is_minimized()) {
-      window->nap();
+    window->poll_events();
+    bool const window_minimized = window->is_minimized();
+
+    if (window_minimized) {
+      imgui->update(dt_val);
+      imgui->draw(window_minimized);
+
+      if (imgui->viewport_count() == 1) {
+        window->nap();
+      }
+
       continue;
     }
 
-    imgui->update();
-    update(dt.get());
+    imgui->update(dt_val);
+    update(dt_val);
 
     gl->clear();
     draw();
-    imgui->draw();
+    imgui->draw(window_minimized);
     gl->make_current_ctx();
     window->swap_buffers();
   }
 }
 
+/// @protected
+/// @note virtual
 void basic_application::init() {
   window_manager::init(window_title(), window_size(), window_fps());
   window_manager::get()->set_minimum_size(minimum_window_size());

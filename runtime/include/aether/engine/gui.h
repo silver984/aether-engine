@@ -190,10 +190,11 @@ class gui_manager final {
   static gui_manager* get();
 
   strong_ref<gui_window> push_window(strong_ref<gui_window> const& window);
+  int                    viewport_count() const;
 
  private:
-  void update();
-  void draw();
+  void update(float dt);
+  void draw(bool is_main_viewport_minimized);
 
   void process_event(SDL_Event const& event);
 

@@ -72,6 +72,7 @@ strong_ref<gui_window> gui_window::create(std::string_view title) {
   return ref;
 }
 
+/// @public
 void gui_window::set_size(vec2<> size) {
   if (size_ == size) {
     return;
@@ -80,6 +81,7 @@ void gui_window::set_size(vec2<> size) {
   size_dirty_ = true;
 }
 
+/// @public
 void gui_window::set_position(vec2<> pos) {
   if (pos_ == pos) {
     return;
@@ -254,25 +256,33 @@ strong_ref<gui_window> gui_manager::push_window(strong_ref<gui_window> const& wi
   return window;
 }
 
+/// @public
+int gui_manager::viewport_count() const {
+  return ImGui::GetPlatformIO().Viewports.Size;
+}
+
 /// @private
-void gui_manager::update() {
+void gui_manager::update(float dt) {
   ImGui_ImplOpenGL3_NewFrame();
   ImGui_ImplSDL3_NewFrame();
 
+  ImGui::GetIO().DeltaTime = dt;
   ImGui::NewFrame();
 
   for (strong_ref<gui_window> const& window : windows_) {
     window->update();
   }
 
-  // ImGui::ShowDemoWindow();
+  ImGui::ShowDemoWindow();
 }
 
 /// @private
-void gui_manager::draw() {
+void gui_manager::draw(bool is_main_viewport_minimized) {
   ImGui::Render();
 
-  ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+  if (!is_main_viewport_minimized) {
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+  }
 
   ImGui::UpdatePlatformWindows();
   ImGui::RenderPlatformWindowsDefault();
