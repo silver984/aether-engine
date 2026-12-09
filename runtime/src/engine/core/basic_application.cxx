@@ -53,6 +53,7 @@ void basic_application::run() {
     if (window_minimized) {
       imgui->update(dt_val);
       imgui->draw(window_minimized);
+      gl->make_current_ctx();
 
       if (imgui->viewport_count() == 1) {
         window->nap();
