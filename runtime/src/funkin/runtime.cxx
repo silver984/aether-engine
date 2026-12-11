@@ -29,10 +29,10 @@ void funkin_runtime::update(float dt) {
   ImGui::SetNextWindowPos(window_pos);
 
   {
-    imgui_scoped::window const dbg("##debug", nullptr,
-                                   ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove |
-                                     ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMouseInputs |
-                                     ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
+    ImGuiWindowFlags const flags = ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove |
+                                   ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMouseInputs |
+                                   ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar;
+    ImGui::Window const    dbg("##debug", nullptr, flags);
     if (dbg) {
       std::string const dbg_txt = std::format("FPS: {} ({:.4f}MS)\nMEM: {:.2f}MiB / {:.2f}MiB",
                                               running_fps_, dt, heap_usage, total_heap_usage);

@@ -9,12 +9,12 @@
 
 #include <string_view>
 
-namespace aether::imgui_scoped {
+namespace ImGui {
 
-class window final {
+class Window final {
  public:
-  explicit window(std::string_view title, bool* open_state = nullptr, ImGuiWindowFlags flags = 0);
-  ~window();
+  explicit Window(std::string_view title, bool* p_open = nullptr, ImGuiWindowFlags flags = 0);
+  ~Window();
 
   explicit operator bool() const { return ok_; }
 
@@ -22,6 +22,6 @@ class window final {
   bool ok_ = false;
 };
 
-} // namespace aether::imgui_scoped
+} // namespace ImGui
 
 #endif // __AETHER_ENGINE_IMGUI_WINDOW_H__

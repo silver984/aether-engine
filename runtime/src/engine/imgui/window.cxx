@@ -3,14 +3,14 @@
 
 #include <aether/engine/imgui/window.h>
 
-namespace aether::imgui_scoped {
+namespace ImGui {
 
-window::window(std::string_view title, bool* open_state, ImGuiWindowFlags flags) {
-  ok_ = ImGui::Begin(title.data(), open_state, flags);
+Window::Window(std::string_view title, bool* p_open, ImGuiWindowFlags flags) {
+  ok_ = ImGui::Begin(title.data(), p_open, flags);
 }
 
-window::~window() {
+Window::~Window() {
   ImGui::End();
 }
 
-} // namespace aether::imgui_scoped
+} // namespace ImGui
