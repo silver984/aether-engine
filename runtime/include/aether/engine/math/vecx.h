@@ -1,8 +1,8 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_ENGINE_MATH_VECX_H_
-#define AETHER_ENGINE_MATH_VECX_H_
+#ifndef __AETHER_ENGINE_MATH_VECX_H__
+#define __AETHER_ENGINE_MATH_VECX_H__
 
 #include <aether/engine/math/op.h>
 
@@ -147,4 +147,4 @@ class vecx {
 
 } // namespace aether
 
-#endif // AETHER_ENGINE_MATH_VECX_H_
+#endif // __AETHER_ENGINE_MATH_VECX_H__

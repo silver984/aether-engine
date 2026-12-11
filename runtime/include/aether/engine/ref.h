@@ -1,8 +1,8 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_ENGINE_REF_H_
-#define AETHER_ENGINE_REF_H_
+#ifndef __AETHER_ENGINE_REF_H__
+#define __AETHER_ENGINE_REF_H__
 
 // IWYU pragma: begin_exports
 
@@ -14,4 +14,4 @@
 
 // IWYU pragma: end_exports
 
-#endif // AETHER_ENGINE_REF_H_
+#endif // __AETHER_ENGINE_REF_H__

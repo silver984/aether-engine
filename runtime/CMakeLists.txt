@@ -8,7 +8,7 @@ include(GenerateExportHeader)
 
 generate_export_header(
   ae_rt
-  BASE_NAME        AETHER
+  BASE_NAME        AETH
   EXPORT_FILE_NAME ${CMAKE_CURRENT_BINARY_DIR}/generated/aether/export.h
 )
 
@@ -19,11 +19,6 @@ target_include_directories(
 )
 
 file(GLOB AETHER_GENERAL_SOURCE CONFIGURE_DEPENDS src/*.cxx)
-
-if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
-  list(REMOVE_ITEM SOURCES src/debug.cxx)
-endif()
-
 file(GLOB_RECURSE AETHER_ENGINE_SOURCE CONFIGURE_DEPENDS src/engine/*.cxx)
 
 target_sources(

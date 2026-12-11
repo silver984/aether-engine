@@ -1,14 +1,14 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_ENGINE_MATH_VEC4_H_
-#define AETHER_ENGINE_MATH_VEC4_H_
+#ifndef __AETHER_ENGINE_MATH_VEC4_H__
+#define __AETHER_ENGINE_MATH_VEC4_H__
 
 #include <aether/engine/math/vecx.h>
 
 namespace aether {
 
-template <typename val_t>
+template <typename val_t = float>
 struct vec4 : public vecx<vec4, val_t, 4> {
   constexpr vec4() = default;
 
@@ -26,30 +26,28 @@ struct vec4 : public vecx<vec4, val_t, 4> {
 
   template <typename self_t>
   constexpr decltype(auto) operator[](this self_t&& self, std::size_t i) {
-    decltype(auto) ret_self = std::forward_like<self_t>(self);
-
     switch (i) {
     case 0: {
-      return ret_self.w;
+      return std::forward_like<self_t>(self.w);
     }
     case 1: {
-      return ret_self.x;
+      return std::forward_like<self_t>(self.x);
     }
     case 2: {
-      return ret_self.y;
+      return std::forward_like<self_t>(self.y);
     }
     default: {
-      return ret_self.z;
+      return std::forward_like<self_t>(self.z);
     }
     }
   }
 
-  val_t w = val_t{};
-  val_t x = val_t{};
-  val_t y = val_t{};
-  val_t z = val_t{};
+  val_t w{};
+  val_t x{};
+  val_t y{};
+  val_t z{};
 };
 
 } // namespace aether
 
-#endif // AETHER_ENGINE_MATH_VEC4_H_
+#endif // __AETHER_ENGINE_MATH_VEC4_H__

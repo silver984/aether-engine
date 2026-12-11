@@ -1,18 +1,17 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_FUNKIN_RUNTIME_H_
-#define AETHER_FUNKIN_RUNTIME_H_
+#ifndef __AETHER_FUNKIN_RUNTIME_H__
+#define __AETHER_FUNKIN_RUNTIME_H__
 
 #include <aether/engine/core/basic_application.h>
-#include <aether/engine/gui.h>
 #include <aether/macros.h>
 
 namespace aether {
 
 class funkin_runtime final : public basic_application {
  public:
-  AE_DLL static void launch();
+  AETH_EXPORT static void launch();
 
  protected:
   void init() override;
@@ -29,9 +28,6 @@ class funkin_runtime final : public basic_application {
   constexpr std::uint32_t window_fps() const override { return 240; }
 
  private:
-  strong_ref<gui_window> debug_gui_;
-  strong_ref<gui_text>   debug_gui_text_;
-
   std::uint32_t frames_since_second_ = 0;
   std::uint32_t running_fps_         = 0;
 
@@ -40,4 +36,4 @@ class funkin_runtime final : public basic_application {
 
 } // namespace aether
 
-#endif // AETHER_FUNKIN_RUNTIME_H_
+#endif // __AETHER_FUNKIN_RUNTIME_H__

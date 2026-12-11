@@ -1,8 +1,8 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_ENGINE_REF_WEAK_H_
-#define AETHER_ENGINE_REF_WEAK_H_
+#ifndef __AETHER_ENGINE_REF_WEAK_H__
+#define __AETHER_ENGINE_REF_WEAK_H__
 
 #include <aether/engine/ref/block.h>
 #include <aether/engine/ref/strong.h>
@@ -121,4 +121,4 @@ class weak_ref final {
 
 } // namespace aether
 
-#endif // AETHER_ENGINE_REF_WEAK_H_
+#endif // __AETHER_ENGINE_REF_WEAK_H__

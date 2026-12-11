@@ -20,42 +20,32 @@ gl_manager::~gl_manager() {
   SDL_GL_DestroyContext(ctx_);
 }
 
-/// @private
-/// @note static
 void gl_manager::init() {
   gl_manager_instance = mem::alloc<gl_manager>();
-  AE_ASSERT_NULLPTR(gl_manager_instance);
+  AETH_ASSERT_NULL(gl_manager_instance);
 
   gl_manager_instance->ctx_ = SDL_GL_CreateContext(window_manager::get()->sdl_handle());
-  AE_ASSERT_NULLPTR(gl_manager_instance->ctx_);
+  AETH_ASSERT_NULL(gl_manager_instance->ctx_);
 
-  {
-    int res = gladLoadGLLoader(reinterpret_cast<GLADloadproc>(SDL_GL_GetProcAddress));
-    AE_ASSERT(res == 1);
-  }
+  AETH_ASSERT(gladLoadGLLoader(reinterpret_cast<GLADloadproc>(SDL_GL_GetProcAddress)));
 
   gl_manager_instance->make_current_ctx();
 }
 
-/// @private
-/// @note static
 void gl_manager::shutdown() {
   mem::free(gl_manager_instance);
   gl_manager_instance = nullptr;
 }
 
-/// @note static
 gl_manager* gl_manager::get() {
-  AE_ASSERT_NULLPTR(gl_manager_instance);
+  AETH_ASSERT_NULL(gl_manager_instance);
   return gl_manager_instance;
 }
 
-/// @private
 void gl_manager::clear() {
   glClear(GL_COLOR_BUFFER_BIT);
 }
 
-/// @private
 void gl_manager::make_current_ctx() {
   SDL_GL_MakeCurrent(window_manager::get()->sdl_handle(), ctx_);
 }

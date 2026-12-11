@@ -1,8 +1,8 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_ENGINE_REF_STRONG_H_
-#define AETHER_ENGINE_REF_STRONG_H_
+#ifndef __AETHER_ENGINE_REF_STRONG_H__
+#define __AETHER_ENGINE_REF_STRONG_H__
 
 #include <aether/engine/mem.h>
 #include <aether/engine/ref/block.h>
@@ -31,7 +31,7 @@ class strong_ref final {
   /// @note caller is responsible for raw ptr allocation
   /// @warning constructor may fail to allocate the block, check using the boolean operator
   explicit strong_ref(val_t* ptr) {
-    AE_ASSERT_NULLPTR(ptr);
+    AETH_ASSERT_NULL(ptr);
     block_ = mem::alloc<strong_ref_block<val_t>>(ptr);
 
     if (!block_) {
@@ -166,4 +166,4 @@ class strong_ref final {
 
 } // namespace aether
 
-#endif // AETHER_ENGINE_REF_STRONG_H_
+#endif // __AETHER_ENGINE_REF_STRONG_H__

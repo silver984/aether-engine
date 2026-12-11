@@ -1,8 +1,8 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_ENGINE_CORE_BASIC_APPLICATION_H_
-#define AETHER_ENGINE_CORE_BASIC_APPLICATION_H_
+#ifndef __AETHER_ENGINE_CORE_BASIC_APPLICATION_H__
+#define __AETHER_ENGINE_CORE_BASIC_APPLICATION_H__
 
 #include <aether/engine/math/vec2.h>
 #include <aether/engine/mem.h>
@@ -19,7 +19,7 @@ class basic_application {
   template <std::derived_from<basic_application> derived_app_t, typename... args_t>
   static derived_app_t create(args_t&&... args) {
     derived_app_t out(std::forward<args_t>(args)...);
-    out.call_init();
+    out.dispatch_init();
     return out;
   }
 
@@ -36,11 +36,9 @@ class basic_application {
   virtual constexpr std::uint32_t       window_fps() const          = 0;
 
  private:
-  /// @brief this bypasses C++ access since `init` from a subclass may be `protected` or `private`
-  /// @note thanks to virtual dispatch
-  void call_init() { init(); }
+  void dispatch_init() { init(); }
 };
 
 } // namespace aether
 
-#endif // AETHER_ENGINE_CORE_BASIC_APPLICATION_H_
+#endif // __AETHER_ENGINE_CORE_BASIC_APPLICATION_H__

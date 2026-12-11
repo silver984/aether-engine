@@ -1,14 +1,14 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_MACROS_H_
-#define AETHER_MACROS_H_
+#ifndef __AETHER_MACROS_H__
+#define __AETHER_MACROS_H__
 
 // IWYU pragma: begin_exports
 
-#ifdef AE_DEBUG
+#ifdef AETH_DBG
   #include <aether/debug.h>
-#endif // AE_DEBUG
+#endif // AETH_DBG
 
 #include <aether/export.h>
 
@@ -16,15 +16,15 @@
 
 #include <cassert>
 
-// shorter name
-#define AE_DLL AETHER_EXPORT
-
-#ifdef AE_DEBUG
-  #define AE_ASSERT(__EXPR__)        ((__EXPR__) ? (void) 0 : aether::assertion_failure(#__EXPR__))
-  #define AE_ASSERT_NULLPTR(__PTR__) AE_ASSERT((__PTR__) != nullptr)
+#ifdef AETH_DBG
+  #define AETH_ASSERT_MSG(__EXPR__, __MSG__)                                                       \
+    ((__EXPR__) ? (void) 0 : aether::assertion_failure(#__EXPR__, __MSG__))
+  #define AETH_ASSERT(__EXPR__)     AETH_ASSERT_MSG(__EXPR__, nullptr)
+  #define AETH_ASSERT_NULL(__PTR__) AETH_ASSERT((__PTR__) != nullptr)
 #else
-  #define AE_ASSERT(...)         ((void) 0)
-  #define AE_ASSERT_NULLPTR(...) ((void) 0)
+  #define AETH_ASSERT_MSG(__EXPR__, ...) (__EXPR__)
+  #define AETH_ASSERT(__EXPR__, ...)     (__EXPR__)
+  #define AETH_ASSERT_NULL(...)          ((void) 0)
 #endif
 
-#endif // AETHER_MACROS_H_
+#endif // __AETHER_MACROS_H__

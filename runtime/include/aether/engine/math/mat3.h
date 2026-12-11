@@ -1,8 +1,8 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef AETHER_ENGINE_MATH_MAT3_H_
-#define AETHER_ENGINE_MATH_MAT3_H_
+#ifndef __AETHER_ENGINE_MATH_MAT3_H__
+#define __AETHER_ENGINE_MATH_MAT3_H__
 
 #include <aether/engine/math/vec2.h>
 
