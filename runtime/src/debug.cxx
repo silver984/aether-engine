@@ -11,19 +11,18 @@
 namespace aether {
 
 void assertion_failure(char const* expr, char const* msg, std::source_location loc) {
-  constexpr char const* str_fmt_no_msg = R"([Aether] Assertion failed!
-expr: {}
-from: "{}" at {}:{})";
+  constexpr char const* fmt_no_msg = R"([Aether] Assertion failed!
+Expression: {}
+From: "{}" at line #{})";
 
-  constexpr char const* str_fmt_w_msg = R"([Aether] Assertion failed!
-expr: {} ("{}")
-from: "{}" at {}:{})";
+  constexpr char const* fmt_msg = R"([Aether] Assertion failed!
+Expression: {} ("{}")
+From: "{}" at line #{})";
 
   if (!msg) {
-    std::println(stderr, str_fmt_no_msg, expr, loc.file_name(), loc.function_name(), loc.line());
+    std::println(stderr, fmt_no_msg, expr, loc.file_name(), loc.line());
   } else {
-    std::println(stderr, str_fmt_w_msg, expr, msg, loc.file_name(), loc.function_name(),
-                 loc.line());
+    std::println(stderr, fmt_msg, expr, msg, loc.file_name(), loc.line());
   }
 
   std::abort();
