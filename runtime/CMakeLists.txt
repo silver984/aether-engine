@@ -20,12 +20,13 @@ target_include_directories(
 
 file(GLOB AETHER_GENERAL_SOURCE CONFIGURE_DEPENDS src/*.cxx)
 file(GLOB_RECURSE AETHER_ENGINE_SOURCE CONFIGURE_DEPENDS src/engine/*.cxx)
+file(GLOB_RECURSE AETHER_FUNKIN_SOURCE CONFIGURE_DEPENDS src/funkin/*.cxx)
 
 target_sources(
   ae_rt PRIVATE
-  src/funkin/runtime.cxx
   ${AETHER_GENERAL_SOURCE}
   ${AETHER_ENGINE_SOURCE}
+  ${AETHER_FUNKIN_SOURCE}
 )
 
 if(MSVC)

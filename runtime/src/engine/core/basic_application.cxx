@@ -4,6 +4,7 @@
 #include <aether/engine/core/basic_application.h>
 #include <aether/engine/core/gl_manager.h>
 #include <aether/engine/core/window_manager.h>
+#include <aether/engine/imgui/manager.h>
 #include <aether/macros.h>
 
 #include <chrono>
@@ -29,6 +30,7 @@ class delta_calculator final {
 };
 
 basic_application::~basic_application() {
+  imgui_manager::shutdown();
   gl_manager::shutdown();
   window_manager::shutdown();
 }
@@ -44,22 +46,19 @@ void basic_application::run() {
     float const dt_val = dt.get();
 
     window->poll_events();
-    bool const window_minimized = window->is_minimized();
 
-    if (window_minimized) {
-      // imgui->update(dt_val);
-      // imgui->draw(window_minimized);
-      // gl->make_current_ctx();
+    if (window->is_minimized()) {
       window->nap();
       continue;
     }
 
-    // imgui->update(dt_val);
+    imgui_manager::update(dt_val);
     update(dt_val);
 
     gl->clear();
     draw();
-    // imgui->draw(window_minimized);
+    imgui_manager::draw();
+
     gl->make_current_ctx();
     window->swap_buffers();
   }
@@ -69,6 +68,7 @@ void basic_application::init() {
   window_manager::init(window_title(), window_size(), window_fps());
   window_manager::get()->set_minimum_size(minimum_window_size());
   gl_manager::init();
+  imgui_manager::init();
 }
 
 } // namespace aether
