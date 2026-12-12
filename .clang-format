@@ -11,7 +11,7 @@ IndentPPDirectives: BeforeHash
 ColumnLimit: 0
 MaxEmptyLinesToKeep: 1
 
-InsertBraces: true
+InsertBraces: false
 BreakBeforeBraces: Attach
 
 ReflowComments: Always
@@ -20,9 +20,9 @@ AlignAfterOpenBracket: Align
 AlignOperands: AlignAfterOperator
 
 AllowShortFunctionsOnASingleLine: InlineOnly
-AllowShortIfStatementsOnASingleLine: Never
+AllowShortIfStatementsOnASingleLine: Always
 AllowShortLoopsOnASingleLine: false
-AllowShortBlocksOnASingleLine: Empty
+AllowShortBlocksOnASingleLine: Always
 AllowShortCaseLabelsOnASingleLine: false
 AllowShortLambdasOnASingleLine: Empty
 AllowShortEnumsOnASingleLine: false

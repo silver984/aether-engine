@@ -7,6 +7,8 @@
 
 #include <SDL3/SDL.h>
 
+#include <cstdint>
+
 namespace aether {
 
 class application final {
@@ -17,12 +19,17 @@ class application final {
   void run();
 
  private:
+  static SDL_HitTestResult _hit_test_callback(SDL_Window* window, SDL_Point const* area, void*);
+
   void _init();
   void _shutdown();
 
   void _poll_events();
   void _update(float dt);
   void _draw(frame_pacer& fp);
+
+  static constexpr uint32_t _titlebar_size_px = 32;
+  static constexpr uint32_t _border_size_px   = 8;
 
   SDL_Window*   _sdl_window;
   SDL_GLContext _sdl_gl_ctx;

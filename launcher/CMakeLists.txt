@@ -20,38 +20,3 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU")
   target_link_options(aether_launcher PRIVATE -mwindows)
 endif()
-
-# todo: probably just put all of this functionality in a python script
-
-# find_package(Python COMPONENTS Interpreter REQUIRED)
-# add_custom_command(
-#   TARGET aether_launcher POST_BUILD
-#   COMMAND ${Python_EXECUTABLE} scripts/resource_packer.py resources ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/aether
-#   VERBATIM
-# )
-
-if(IS_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/licenses)
-  add_custom_command(
-    TARGET aether_launcher POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E rm -rf ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/licenses
-    VERBATIM
-  )
-endif()
-
-add_custom_command(
-  TARGET aether_launcher POST_BUILD
-  COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/licenses ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/licenses
-  VERBATIM
-)
-
-add_custom_command(
-  TARGET aether_launcher POST_BUILD
-  COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/LICENSE.md ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/LICENSE.md
-  VERBATIM
-)
-
-add_custom_command(
-  TARGET aether_launcher POST_BUILD
-  COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/THIRD-PARTY-NOTICES.md ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/THIRD-PARTY-NOTICES.md
-  VERBATIM
-)

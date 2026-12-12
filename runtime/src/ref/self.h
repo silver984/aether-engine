@@ -27,13 +27,13 @@ class self_ref {
   self_ref()          = default;
   virtual ~self_ref() = default;
 
-  strong_ref<val_t> _strong_self() const { return weak_.construct(); }
-  weak_ref<val_t>   _weak_self() const { return weak_; }
+  strong_ref<val_t> _strong_self() const { return _weak.construct(); }
+  weak_ref<val_t>   _weak_self() const { return _weak; }
 
  private:
-  void _init_self_ref(strong_ref<val_t> const& val) { weak_ = val; }
+  void _init_self_ref(strong_ref<val_t> const& val) { _weak = val; }
 
-  weak_ref<val_t> mutable weak_;
+  weak_ref<val_t> mutable _weak;
 };
 
 } // namespace aether

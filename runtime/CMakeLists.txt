@@ -99,3 +99,11 @@ target_link_libraries(
   imgui
   soloud
 )
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+add_custom_command(
+  TARGET aether_runtime POST_BUILD
+  COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/scripts/runtime_post_build.py --source ${CMAKE_SOURCE_DIR} --output ${AETHER_OUTPUT_DIRECTORY}
+  VERBATIM
+)

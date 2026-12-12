@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+
+# Copyright (c) 2026 silver984 (https://github.com/silver984)
+# SPDX-License-Identifier: GPL-3.0
+
 """
 Format (or check) C/C++/ObjC/etc. source files with clang-format.
 
