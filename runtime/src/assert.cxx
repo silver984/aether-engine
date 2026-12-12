@@ -4,7 +4,6 @@
 #include "assert.h"
 
 #ifdef AETH_DBG
-
   #include <cstdlib>
   #include <print>
 
@@ -19,15 +18,12 @@ From: "{}" at line #{})";
 Expression: {} ("{}")
 From: "{}" at line #{})";
 
-  if (!msg) {
-    std::println(stderr, fmt_no_msg, expr, loc.file_name(), loc.line());
-  } else {
+  if (!msg) std::println(stderr, fmt_no_msg, expr, loc.file_name(), loc.line());
+  else
     std::println(stderr, fmt_msg, expr, msg, loc.file_name(), loc.line());
-  }
 
   std::abort();
 }
 
 } // namespace aether
-
 #endif // AETH_DBG

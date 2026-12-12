@@ -4,7 +4,6 @@
 #pragma once
 
 #ifdef AETH_DBG
-
   #include <source_location>
 
 namespace aether {

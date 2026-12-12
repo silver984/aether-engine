@@ -8,6 +8,10 @@
 #include <SDL3/SDL.h>
 #include <glad/glad.h>
 
+#include <imgui.h>
+#include <imgui_impl_opengl3.h>
+#include <imgui_impl_sdl3.h>
+
 namespace aether {
 
 application::application() {
@@ -75,19 +79,39 @@ void application::_init() {
   gladLoadGLLoader((GLADloadproc) SDL_GL_GetProcAddress);
   SDL_GL_MakeCurrent(_sdl_window, _sdl_gl_ctx);
 
+  ImGui::CreateContext();
+
+  ImGui_ImplSDL3_InitForOpenGL(_sdl_window, _sdl_gl_ctx);
+  ImGui_ImplOpenGL3_Init("#version 330 core");
+
+  ImGuiIO& io = ImGui::GetIO();
+  io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+  io.IniFilename = nullptr;
+
   _is_running   = true;
   _is_minimized = false;
 }
 
 void application::_shutdown() {
+  ImGui_ImplOpenGL3_Shutdown();
+  ImGui_ImplSDL3_Shutdown();
+
+  ImGui::DestroyPlatformWindows();
+  ImGui::DestroyContext();
+
   SDL_GL_DestroyContext(_sdl_gl_ctx);
+
   SDL_DestroyWindow(_sdl_window);
+
   SDL_Quit();
 }
 
 void application::_poll_events() {
   SDL_Event e;
+
   while (SDL_PollEvent(&e)) {
+    ImGui_ImplSDL3_ProcessEvent(&e);
+
     switch (e.type) {
     case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
       if (e.window.windowID == SDL_GetWindowID(_sdl_window)) _is_running = false;
@@ -106,10 +130,45 @@ void application::_poll_events() {
 }
 
 void application::_update(float dt) {
+  ImGui_ImplOpenGL3_NewFrame();
+  ImGui_ImplSDL3_NewFrame();
+
+  ImGui::NewFrame();
+
+  ImGuiViewport* vp = ImGui::GetMainViewport();
+
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2((float) _titlebar_size_px, (float) _titlebar_size_px));
+
+  ImGui::SetNextWindowPos(vp->Pos);
+  ImGui::SetNextWindowSize(ImVec2(vp->Size.x, (float) _titlebar_size_px), ImGuiCond_Always);
+  ImGui::SetNextWindowViewport(vp->ID);
+
+  ImGuiWindowFlags const flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove |
+                                 ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoSavedSettings;
+
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.f);
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 1.f);
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(5.f, 5.f));
+
+  if (ImGui::Begin("##menu-bar", nullptr, flags)) {
+    ImGui::Text("%s", SDL_GetWindowTitle(_sdl_window));
+  }
+
+  ImGui::End();
+  ImGui::PopStyleVar(4);
+
+  ImGui::ShowDemoWindow();
 }
 
 void application::_draw(frame_pacer& fp) {
   glClear(GL_COLOR_BUFFER_BIT);
+
+  ImGui::Render();
+
+  ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+  ImGui::UpdatePlatformWindows();
+  ImGui::RenderPlatformWindowsDefault();
 
   SDL_GL_MakeCurrent(_sdl_window, _sdl_gl_ctx);
   SDL_GL_SwapWindow(_sdl_window);

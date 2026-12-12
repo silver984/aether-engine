@@ -28,7 +28,7 @@ class application final {
   void _update(float dt);
   void _draw(frame_pacer& fp);
 
-  static constexpr uint32_t _titlebar_size_px = 32;
+  static constexpr uint32_t _titlebar_size_px = 24;
   static constexpr uint32_t _border_size_px   = 8;
 
   SDL_Window*   _sdl_window;
