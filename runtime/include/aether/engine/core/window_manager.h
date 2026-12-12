@@ -33,7 +33,7 @@ class window_manager final {
   friend class basic_application;
 
  public:
-  window_manager(std::uint64_t fps)
+  window_manager(std::uint32_t fps)
     : frame_limiter_(fps) {}
 
   ~window_manager();

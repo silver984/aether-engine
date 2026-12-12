@@ -4,12 +4,12 @@
 #ifndef __AETHER_ENGINE_MATH_VEC4_H__
 #define __AETHER_ENGINE_MATH_VEC4_H__
 
-#include <aether/engine/math/vecx.h>
+#include <aether/engine/math/vec.h>
 
 namespace aether {
 
 template <typename val_t = float>
-struct vec4 : public vecx<vec4, val_t, 4> {
+struct vec4 : public vec<vec4, val_t, 4> {
   constexpr vec4() = default;
 
   constexpr vec4(val_t v)

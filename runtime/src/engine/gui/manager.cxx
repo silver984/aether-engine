@@ -3,15 +3,13 @@
 
 #include <aether/engine/core/gl_manager.h>
 #include <aether/engine/core/window_manager.h>
-#include <aether/engine/imgui/manager.h>
+#include <aether/engine/gui.h>
+#include <aether/engine/gui/manager.h>
 #include <aether/macros.h>
-
-#include <imgui_impl_opengl3.h>
-#include <imgui_impl_sdl3.h>
 
 namespace aether {
 
-void imgui_manager::init() {
+void gui_manager::init() {
   AETH_ASSERT_NULL(ImGui::CreateContext());
   AETH_ASSERT(ImGui_ImplSDL3_InitForOpenGL(window_manager::get()->sdl_handle(),
                                            reinterpret_cast<void*>(gl_manager::get()->ctx())));
@@ -21,7 +19,7 @@ void imgui_manager::init() {
   io.IniFilename = nullptr;
 }
 
-void imgui_manager::shutdown() {
+void gui_manager::shutdown() {
   ImGui_ImplOpenGL3_Shutdown();
   ImGui_ImplSDL3_Shutdown();
 
@@ -29,7 +27,7 @@ void imgui_manager::shutdown() {
   ImGui::DestroyContext();
 }
 
-void imgui_manager::update(float dt) {
+void gui_manager::update(float dt) {
   ImGui_ImplOpenGL3_NewFrame();
   ImGui_ImplSDL3_NewFrame();
 
@@ -37,7 +35,7 @@ void imgui_manager::update(float dt) {
   ImGui::NewFrame();
 }
 
-void imgui_manager::draw() {
+void gui_manager::draw() {
   ImGui::Render();
 
   ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -46,7 +44,7 @@ void imgui_manager::draw() {
   ImGui::RenderPlatformWindowsDefault();
 }
 
-void imgui_manager::process_event(SDL_Event const& e) {
+void gui_manager::process_event(SDL_Event const& e) {
   ImGui_ImplSDL3_ProcessEvent(&e);
 }
 

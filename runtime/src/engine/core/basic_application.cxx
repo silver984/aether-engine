@@ -4,7 +4,7 @@
 #include <aether/engine/core/basic_application.h>
 #include <aether/engine/core/gl_manager.h>
 #include <aether/engine/core/window_manager.h>
-#include <aether/engine/imgui/manager.h>
+#include <aether/engine/gui/manager.h>
 #include <aether/macros.h>
 
 #include <chrono>
@@ -30,7 +30,7 @@ class delta_calculator final {
 };
 
 basic_application::~basic_application() {
-  imgui_manager::shutdown();
+  gui_manager::shutdown();
   gl_manager::shutdown();
   window_manager::shutdown();
 }
@@ -52,12 +52,12 @@ void basic_application::run() {
       continue;
     }
 
-    imgui_manager::update(dt_val);
+    gui_manager::update(dt_val);
     update(dt_val);
 
     gl->clear();
     draw();
-    imgui_manager::draw();
+    gui_manager::draw();
 
     gl->make_current_ctx();
     window->swap_buffers();

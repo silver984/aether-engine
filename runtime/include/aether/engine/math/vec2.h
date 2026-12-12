@@ -4,13 +4,13 @@
 #ifndef __AETHER_ENGINE_MATH_VEC2_H__
 #define __AETHER_ENGINE_MATH_VEC2_H__
 
-#include <aether/engine/math/vecx.h>
+#include <aether/engine/math/vec.h>
 
 namespace aether {
 
 template <typename val_t = float>
   requires std::is_arithmetic_v<val_t>
-struct vec2 final : public vecx<vec2, val_t, 2> {
+struct vec2 final : public vec<vec2, val_t, 2> {
   constexpr vec2() = default;
 
   constexpr vec2(val_t v)
