@@ -1,9 +1,9 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#include <aether/funkin/runtime.h>
+#include <aether/runtime_launch.h>
 
 int main() {
-  aether::funkin_runtime::launch();
+  aether::runtime_launch();
   return 0;
 }

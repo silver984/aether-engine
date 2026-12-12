@@ -1,4 +1,4 @@
-# Copyright (c) 2026 silver984
+# Copyright (c) 2026 silver984 (https://github.com/silver984)
 # SPDX-License-Identifier: GPL-3.0
 
 cmake_minimum_required(VERSION 3.31...4.4)

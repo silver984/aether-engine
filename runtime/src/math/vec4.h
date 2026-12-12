@@ -1,14 +1,16 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef __AETHER_ENGINE_MATH_VEC4_H__
-#define __AETHER_ENGINE_MATH_VEC4_H__
+#pragma once
 
-#include <aether/engine/math/vec.h>
+#include "vec.h"
+
+#include <type_traits>
 
 namespace aether {
 
 template <typename val_t = float>
+  requires std::is_arithmetic_v<val_t>
 struct vec4 : public vec<vec4, val_t, 4> {
   constexpr vec4() = default;
 
@@ -25,7 +27,7 @@ struct vec4 : public vec<vec4, val_t, 4> {
     , z(zv) {}
 
   template <typename self_t>
-  constexpr decltype(auto) operator[](this self_t&& self, std::size_t i) {
+  constexpr decltype(auto) operator[](this self_t&& self, size_t i) {
     switch (i) {
     case 0: {
       return std::forward_like<self_t>(self.w);
@@ -49,5 +51,3 @@ struct vec4 : public vec<vec4, val_t, 4> {
 };
 
 } // namespace aether
-
-#endif // __AETHER_ENGINE_MATH_VEC4_H__

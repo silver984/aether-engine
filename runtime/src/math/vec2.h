@@ -1,10 +1,11 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef __AETHER_ENGINE_MATH_VEC2_H__
-#define __AETHER_ENGINE_MATH_VEC2_H__
+#pragma once
 
-#include <aether/engine/math/vec.h>
+#include "vec.h"
+
+#include <type_traits>
 
 namespace aether {
 
@@ -22,7 +23,7 @@ struct vec2 final : public vec<vec2, val_t, 2> {
     , y(yv) {}
 
   template <typename self_t>
-  constexpr decltype(auto) operator[](this self_t&& self, std::size_t i) {
+  constexpr decltype(auto) operator[](this self_t&& self, size_t i) {
     if (i == 0) {
       return std::forward_like<self_t>(self.x);
     }
@@ -35,5 +36,3 @@ struct vec2 final : public vec<vec2, val_t, 2> {
 };
 
 } // namespace aether
-
-#endif // AETHER_MATH_VEC2_H_

@@ -1,10 +1,9 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef __AETHER_ENGINE_REF_SELF_H__
-#define __AETHER_ENGINE_REF_SELF_H__
+#pragma once
 
-#include <aether/engine/ref/weak.h>
+#include "weak.h"
 
 namespace aether {
 
@@ -28,15 +27,13 @@ class self_ref {
   self_ref()          = default;
   virtual ~self_ref() = default;
 
-  strong_ref<val_t> strong_self() const { return weak_.construct(); }
-  weak_ref<val_t>   weak_self() const { return weak_; }
+  strong_ref<val_t> _strong_self() const { return weak_.construct(); }
+  weak_ref<val_t>   _weak_self() const { return weak_; }
 
  private:
-  void set_weak_self_ref(strong_ref<val_t> const& val) { weak_ = val; }
+  void _init_self_ref(strong_ref<val_t> const& val) { weak_ = val; }
 
   weak_ref<val_t> mutable weak_;
 };
 
 } // namespace aether
-
-#endif // __AETHER_ENGINE_REF_SELF_H__

@@ -1,12 +1,11 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef __AETHER_ENGINE_REF_UNIQUE_H__
-#define __AETHER_ENGINE_REF_UNIQUE_H__
+#pragma once
 
-#include <aether/engine/mem.h>
-#include <aether/engine/ref/block.h>
-#include <aether/macros.h>
+#include "../assert.h"
+#include "../mem.h"
+#include "block.h"
 
 #include <concepts>
 #include <cstddef>
@@ -30,36 +29,36 @@ class unique_ref final {
   /// @warning constructor may fail to allocate the block, check using the boolean operator
   explicit unique_ref(val_t* ptr) {
     AETH_ASSERT_NULL(ptr);
-    block_ = mem::alloc<unique_ref_block<val_t>>(ptr);
-    if (block_) {
-      ptr_ = ptr;
+    _block = mem::alloc<unique_ref_block<val_t>>(ptr);
+    if (_block) {
+      _ptr = ptr;
     }
   }
 
   unique_ref(unique_ref&& ref)
-    : ptr_(std::exchange(ref.ptr_, nullptr))
-    , block_(std::exchange(ref.block_, nullptr)) {}
+    : _ptr(std::exchange(ref._ptr, nullptr))
+    , _block(std::exchange(ref._block, nullptr)) {}
 
   template <std::derived_from<val_t> derived_val_t>
   unique_ref(unique_ref<derived_val_t>&& ref)
-    : ptr_(static_cast<val_t*>(std::exchange(ref.ptr_, nullptr)))
-    , block_(std::exchange(ref.block_, nullptr)) {}
+    : _ptr(static_cast<val_t*>(std::exchange(ref._ptr, nullptr)))
+    , _block(std::exchange(ref._block, nullptr)) {}
 
   ~unique_ref() { release(); }
 
   void release() {
-    if (!block_) {
+    if (!_block) {
       return;
     }
 
-    ptr_                 = nullptr;
-    ref_block* old_block = std::exchange(block_, nullptr);
+    _ptr                 = nullptr;
+    ref_block* old_block = std::exchange(_block, nullptr);
 
     old_block->release_ptr();
     old_block->release_self();
   }
 
-  val_t* get() const { return ptr_; }
+  val_t* get() const { return _ptr; }
   val_t* operator->() const { return get(); }
   val_t& operator*() const { return *get(); }
 
@@ -69,14 +68,14 @@ class unique_ref final {
 
   unique_ref& operator=(unique_ref&& ref) {
     if (this != &ref) {
-      return move(ref);
+      return _move(ref);
     }
     return *this;
   }
 
   template <std::derived_from<val_t> derived_val_t>
   unique_ref& operator=(unique_ref<derived_val_t>&& ref) {
-    return move(ref);
+    return _move(ref);
   }
 
   bool operator==(std::nullptr_t) const { return get() == nullptr; }
@@ -94,17 +93,15 @@ class unique_ref final {
 
  private:
   template <std::derived_from<val_t> derived_val_t>
-  unique_ref& move(unique_ref<derived_val_t>& ref) {
+  unique_ref& _move(unique_ref<derived_val_t>& ref) {
     release();
-    ptr_   = static_cast<val_t*>(std::exchange(ref.ptr_, nullptr));
-    block_ = std::exchange(ref.block_, nullptr);
+    _ptr   = static_cast<val_t*>(std::exchange(ref._ptr, nullptr));
+    _block = std::exchange(ref._block, nullptr);
     return *this;
   }
 
-  val_t*     ptr_   = nullptr;
-  ref_block* block_ = nullptr;
+  val_t*     _ptr   = nullptr;
+  ref_block* _block = nullptr;
 };
 
 } // namespace aether
-
-#endif // __AETHER_ENGINE_REF_UNIQUE_H__

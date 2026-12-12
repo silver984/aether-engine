@@ -1,8 +1,7 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef __AETHER_ENGINE_MATH_OP_H__
-#define __AETHER_ENGINE_MATH_OP_H__
+#pragma once
 
 namespace aether {
 
@@ -63,5 +62,3 @@ struct div_assign_t final {
 };
 
 } // namespace aether
-
-#endif // __AETHER_ENGINE_MATH_OP_H__

@@ -8,7 +8,7 @@ AccessModifierOffset: -1
 NamespaceIndentation: None
 IndentPPDirectives: BeforeHash
 
-ColumnLimit: 100
+ColumnLimit: 0
 MaxEmptyLinesToKeep: 1
 
 InsertBraces: true

@@ -1,38 +1,30 @@
-# Copyright (c) 2026 silver984
+# Copyright (c) 2026 silver984 (https://github.com/silver984)
 # SPDX-License-Identifier: GPL-3.0
 
-add_library(ae_rt SHARED)
-set_target_properties(ae_rt PROPERTIES OUTPUT_NAME "aether-runtime")
+add_library(aether_runtime SHARED)
+set_target_properties(aether_runtime PROPERTIES OUTPUT_NAME "runtime")
 
 include(GenerateExportHeader)
 
 generate_export_header(
-  ae_rt
+  aether_runtime
   BASE_NAME        AETH
   EXPORT_FILE_NAME ${CMAKE_CURRENT_BINARY_DIR}/generated/aether/export.h
 )
 
 target_include_directories(
-  ae_rt PUBLIC
+  aether_runtime PUBLIC
   include
   ${CMAKE_CURRENT_BINARY_DIR}/generated
 )
 
-file(GLOB AETHER_GENERAL_SOURCE CONFIGURE_DEPENDS src/*.cxx)
-file(GLOB_RECURSE AETHER_ENGINE_SOURCE CONFIGURE_DEPENDS src/engine/*.cxx)
-file(GLOB_RECURSE AETHER_FUNKIN_SOURCE CONFIGURE_DEPENDS src/funkin/*.cxx)
-
-target_sources(
-  ae_rt PRIVATE
-  ${AETHER_GENERAL_SOURCE}
-  ${AETHER_ENGINE_SOURCE}
-  ${AETHER_FUNKIN_SOURCE}
-)
+file(GLOB AETHER_SOURCE CONFIGURE_DEPENDS src/*.cxx)
+target_sources(aether_runtime PRIVATE ${AETHER_SOURCE})
 
 if(MSVC)
-  target_compile_options(ae_rt PRIVATE /EHs-c-)
+  target_compile_options(aether_runtime PRIVATE /EHs-c-)
 else()
-  target_compile_options(ae_rt PRIVATE -fno-exceptions)
+  target_compile_options(aether_runtime PRIVATE -fno-exceptions)
 endif()
 
 include(${CMAKE_SOURCE_DIR}/cmake/CPM.cmake)
@@ -101,7 +93,7 @@ target_sources(
 )
 
 target_link_libraries(
-  ae_rt PUBLIC
+  aether_runtime PUBLIC
   SDL3::SDL3
   glad
   imgui

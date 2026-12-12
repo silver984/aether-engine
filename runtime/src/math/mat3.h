@@ -1,13 +1,13 @@
 // Copyright (c) 2026 silver984 (https://github.com/silver984)
 // SPDX-License-Identifier: GPL-3.0
 
-#ifndef __AETHER_ENGINE_MATH_MAT3_H__
-#define __AETHER_ENGINE_MATH_MAT3_H__
+#pragma once
 
-#include <aether/engine/math/vec2.h>
+#include "vec2.h"
 
 #include <cmath>
 #include <ranges>
+#include <utility>
 
 namespace aether {
 
@@ -16,7 +16,7 @@ class mat3 final {
   constexpr mat3() = default;
 
   template <typename self_t>
-  constexpr decltype(auto) operator[](this self_t&& self, std::size_t row, std::size_t col) {
+  constexpr decltype(auto) operator[](this self_t&& self, size_t row, size_t col) {
     return std::forward_like<self_t>(self.m_[row * 3 + col]);
   }
 
@@ -64,11 +64,11 @@ class mat3 final {
     mat3           out;
     constexpr auto range = std::views::iota(0, 3);
 
-    for (std::size_t row : range) {
-      for (std::size_t col : range) {
+    for (size_t row : range) {
+      for (size_t col : range) {
         float sum{};
 
-        for (std::size_t i : range) {
+        for (size_t i : range) {
           sum += (*this)[row, i] * other[i, col];
         }
 
@@ -80,13 +80,15 @@ class mat3 final {
   }
 
  private:
+  // clang-format off
+
   float m_[9] = {
-    1.f, 0.f, 0.f, //
-    0.f, 1.f, 0.f, //
-    0.f, 0.f, 1.f,
+    1.f, 0.f, 0.f,
+    0.f, 1.f, 0.f,
+    0.f, 0.f, 1.f
   };
+
+  // clang-format on
 };
 
 } // namespace aether
-
-#endif // AETHER_MATH_MAT3_H_
