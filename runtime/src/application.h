@@ -21,15 +21,16 @@ class application final {
  private:
   static SDL_HitTestResult _hit_test_callback(SDL_Window* window, SDL_Point const* area, void*);
 
+  static constexpr uint32_t _font_size_px     = 13;
+  static constexpr uint32_t _titlebar_size_px = 24;
+  static constexpr uint32_t _border_size_px   = 8;
+
   void _init();
   void _shutdown();
 
   void _poll_events();
   void _update(float dt);
   void _draw(frame_pacer& fp);
-
-  static constexpr uint32_t _titlebar_size_px = 24;
-  static constexpr uint32_t _border_size_px   = 8;
 
   SDL_Window*   _sdl_window;
   SDL_GLContext _sdl_gl_ctx;

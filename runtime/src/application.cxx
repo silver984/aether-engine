@@ -5,10 +5,12 @@
 #include "delta_time_helper.h"
 #include "frame_pacer.h"
 
-#include <SDL3/SDL.h>
-#include <glad/glad.h>
+#include <aether/embed/no_name_37_Light_otf.h>
+#include <aether/embed/no_name_37_Regular_otf.h>
 
+#include <glad/glad.h>
 #include <imgui.h>
+
 #include <imgui_impl_opengl3.h>
 #include <imgui_impl_sdl3.h>
 
@@ -70,7 +72,7 @@ void application::_init() {
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
-  _sdl_window = SDL_CreateWindow("Aether Engine for Friday Night Funkin'", 1280, 720 + _titlebar_size_px, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_BORDERLESS);
+  _sdl_window = SDL_CreateWindow("Aether Engine", 1280, 720 + _titlebar_size_px, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_BORDERLESS);
   SDL_SetWindowHitTest(_sdl_window, application::_hit_test_callback, nullptr);
   SDL_SetWindowMinimumSize(_sdl_window, 800, 600 + _titlebar_size_px);
 
@@ -87,6 +89,14 @@ void application::_init() {
   ImGuiIO& io = ImGui::GetIO();
   io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
   io.IniFilename = nullptr;
+
+  ImGui::GetStyle().FontSizeBase = (float) _font_size_px;
+
+  {
+    ImFontConfig font_cfg;
+    font_cfg.FontDataOwnedByAtlas = false;
+    io.Fonts->AddFontFromMemoryTTF((void*) embed::no_name_37_Regular_otf, sizeof(embed::no_name_37_Regular_otf), 0.f, &font_cfg);
+  }
 
   _is_running   = true;
   _is_minimized = false;
@@ -143,18 +153,21 @@ void application::_update(float dt) {
   ImGui::SetNextWindowSize(ImVec2(vp->Size.x, (float) _titlebar_size_px), ImGuiCond_Always);
   ImGui::SetNextWindowViewport(vp->ID);
 
-  ImGuiWindowFlags const flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove |
-                                 ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoSavedSettings;
-
   ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.f);
   ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 1.f);
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(5.f, 5.f));
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.f, 0.f));
 
-  if (ImGui::Begin("##menu-bar", nullptr, flags)) {
-    ImGui::Text("%s", SDL_GetWindowTitle(_sdl_window));
+  ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0.5f, 0.5f, 0.5f, 0.5f));
+  ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(1.f, 1.f, 1.f, 1.f));
+
+  if (ImGui::Begin("##titlebar", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoSavedSettings)) {
+    ImGui::SetCursorPos(ImVec2(5.f, (_titlebar_size_px / 2.f) - (_font_size_px / 2.f)));
+    ImGui::TextColored(ImVec4(0.f, 0.f, 0.f, 1.f), "%s", SDL_GetWindowTitle(_sdl_window));
   }
 
   ImGui::End();
+
+  ImGui::PopStyleColor(2);
   ImGui::PopStyleVar(4);
 
   ImGui::ShowDemoWindow();
