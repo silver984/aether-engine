@@ -30,6 +30,7 @@ void application::run() {
 
   while (_is_running) {
     dt.sample();
+
     _poll_events();
 
     if (_is_minimized) {
@@ -38,31 +39,10 @@ void application::run() {
     }
 
     _update(dt.get());
-    _draw(fp);
+    _draw();
+
+    fp.sync();
   }
-}
-
-SDL_HitTestResult application::_hit_test_callback(SDL_Window* window, SDL_Point const* area, void*) {
-  int w, h;
-  SDL_GetWindowSize(window, &w, &h);
-
-  bool const left   = area->x < _border_size_px;
-  bool const right  = area->x >= w - _border_size_px;
-  bool const top    = area->y < _border_size_px;
-  bool const bottom = area->y >= h - _border_size_px;
-
-  if (top && left) return SDL_HITTEST_RESIZE_TOPLEFT;
-  if (top && right) return SDL_HITTEST_RESIZE_TOPRIGHT;
-  if (bottom && left) return SDL_HITTEST_RESIZE_BOTTOMLEFT;
-  if (bottom && right) return SDL_HITTEST_RESIZE_BOTTOMRIGHT;
-  if (left) return SDL_HITTEST_RESIZE_LEFT;
-  if (right) return SDL_HITTEST_RESIZE_RIGHT;
-  if (top) return SDL_HITTEST_RESIZE_TOP;
-  if (bottom) return SDL_HITTEST_RESIZE_BOTTOM;
-
-  constexpr uint32_t btns_width = 100;
-  if (area->y < _titlebar_size_px && area->x < (w - btns_width)) return SDL_HITTEST_DRAGGABLE;
-  return SDL_HITTEST_NORMAL;
 }
 
 void application::_init() {
@@ -72,17 +52,14 @@ void application::_init() {
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
-  _sdl_window = SDL_CreateWindow("Aether Engine", 1280, 720 + _titlebar_size_px, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_BORDERLESS);
-  SDL_SetWindowHitTest(_sdl_window, application::_hit_test_callback, nullptr);
-  SDL_SetWindowMinimumSize(_sdl_window, 800, 600 + _titlebar_size_px);
+  _sdl_window = SDL_CreateWindow("Aether Engine for Friday Night Funkin'", 1280, 720, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+  SDL_SetWindowMinimumSize(_sdl_window, 800, 600);
 
   _sdl_gl_ctx = SDL_GL_CreateContext(_sdl_window);
-
   gladLoadGLLoader((GLADloadproc) SDL_GL_GetProcAddress);
   SDL_GL_MakeCurrent(_sdl_window, _sdl_gl_ctx);
 
   ImGui::CreateContext();
-
   ImGui_ImplSDL3_InitForOpenGL(_sdl_window, _sdl_gl_ctx);
   ImGui_ImplOpenGL3_Init("#version 330 core");
 
@@ -90,7 +67,7 @@ void application::_init() {
   io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
   io.IniFilename = nullptr;
 
-  ImGui::GetStyle().FontSizeBase = (float) _font_size_px;
+  ImGui::GetStyle().FontSizeBase = 13.f;
 
   {
     ImFontConfig font_cfg;
@@ -105,14 +82,11 @@ void application::_init() {
 void application::_shutdown() {
   ImGui_ImplOpenGL3_Shutdown();
   ImGui_ImplSDL3_Shutdown();
-
   ImGui::DestroyPlatformWindows();
   ImGui::DestroyContext();
 
   SDL_GL_DestroyContext(_sdl_gl_ctx);
-
   SDL_DestroyWindow(_sdl_window);
-
   SDL_Quit();
 }
 
@@ -142,51 +116,20 @@ void application::_poll_events() {
 void application::_update(float dt) {
   ImGui_ImplOpenGL3_NewFrame();
   ImGui_ImplSDL3_NewFrame();
-
   ImGui::NewFrame();
-
-  ImGuiViewport* vp = ImGui::GetMainViewport();
-
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2((float) _titlebar_size_px, (float) _titlebar_size_px));
-
-  ImGui::SetNextWindowPos(vp->Pos);
-  ImGui::SetNextWindowSize(ImVec2(vp->Size.x, (float) _titlebar_size_px), ImGuiCond_Always);
-  ImGui::SetNextWindowViewport(vp->ID);
-
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.f);
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 1.f);
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.f, 0.f));
-
-  ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0.5f, 0.5f, 0.5f, 0.5f));
-  ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(1.f, 1.f, 1.f, 1.f));
-
-  if (ImGui::Begin("##titlebar", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoSavedSettings)) {
-    ImGui::SetCursorPos(ImVec2(5.f, (_titlebar_size_px / 2.f) - (_font_size_px / 2.f)));
-    ImGui::TextColored(ImVec4(0.f, 0.f, 0.f, 1.f), "%s", SDL_GetWindowTitle(_sdl_window));
-  }
-
-  ImGui::End();
-
-  ImGui::PopStyleColor(2);
-  ImGui::PopStyleVar(4);
-
   ImGui::ShowDemoWindow();
 }
 
-void application::_draw(frame_pacer& fp) {
+void application::_draw() {
   glClear(GL_COLOR_BUFFER_BIT);
 
   ImGui::Render();
-
   ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-
   ImGui::UpdatePlatformWindows();
   ImGui::RenderPlatformWindowsDefault();
 
   SDL_GL_MakeCurrent(_sdl_window, _sdl_gl_ctx);
   SDL_GL_SwapWindow(_sdl_window);
-
-  fp.sync();
 }
 
 } // namespace aether

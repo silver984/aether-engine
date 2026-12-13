@@ -32,18 +32,14 @@ class strong_ref final {
   explicit strong_ref(val_t* ptr) {
     AETH_ASSERT_NULL(ptr);
     _block = mem::alloc<strong_ref_block<val_t>>(ptr);
-
-    if (!_block) {
-      return;
-    }
+    if (!_block) return;
 
     _ptr                 = ptr;
     _block->strong_count = 1;
     _block->weak_count   = 1; // implicit count
 
-    if constexpr (requires { typename val_t::aether_self_ref_t; }) {
+    if constexpr (requires { typename val_t::aether_self_ref_t; })
       ptr->_init_self_ref(*this);
-    }
   }
 
   strong_ref(strong_ref const& ref)
@@ -71,22 +67,17 @@ class strong_ref final {
   ~strong_ref() { release(); }
 
   void release() {
-    if (!_block) {
-      return;
-    }
+    if (!_block) return;
 
     _ptr                         = nullptr;
     counted_ref_block* old_block = std::exchange(_block, nullptr);
 
-    if (--old_block->strong_count != 0) {
-      return;
-    }
+    if (--old_block->strong_count != 0) return;
 
     old_block->release_ptr();
 
-    if (--old_block->weak_count == 0) {
+    if (--old_block->weak_count == 0)
       old_block->release_self();
-    }
   }
 
   val_t* get() const { return _ptr; }
@@ -99,9 +90,7 @@ class strong_ref final {
   explicit operator bool() const { return get() != nullptr; }
 
   strong_ref& operator=(strong_ref const& ref) {
-    if (this != &ref) {
-      return _copy(ref);
-    }
+    if (this != &ref) return _copy(ref);
     return *this;
   }
 
@@ -111,9 +100,7 @@ class strong_ref final {
   }
 
   strong_ref& operator=(strong_ref&& ref) {
-    if (this != &ref) {
-      return _move(ref);
-    }
+    if (this != &ref) return _move(ref);
     return *this;
   }
 
@@ -137,9 +124,8 @@ class strong_ref final {
 
  private:
   void _increment_strong_count() {
-    if (_block) {
+    if (_block)
       ++_block->strong_count;
-    }
   }
 
   template <std::derived_from<val_t> derived_val_t>

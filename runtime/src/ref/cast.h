@@ -23,10 +23,7 @@ struct ref_cast final {
   template <typename to_t, typename from_t>
   static strong_ref<to_t> dynamic_strong_cast(strong_ref<from_t> const& ref) {
     to_t* ptr = dynamic_cast<to_t*>(ref._ptr);
-
-    if (!ptr) {
-      return nullptr;
-    }
+    if (!ptr) return nullptr;
 
     strong_ref<to_t> out;
     out._ptr   = ptr;
@@ -47,10 +44,7 @@ struct ref_cast final {
   template <typename to_t, typename from_t>
   static unique_ref<to_t> dynamic_unique_cast(unique_ref<from_t> ref) {
     to_t* ptr = dynamic_cast<to_t*>(ref._ptr);
-
-    if (!ptr) {
-      return nullptr;
-    }
+    if (!ptr) return nullptr;
 
     unique_ref<to_t> out;
     out._ptr   = ptr;

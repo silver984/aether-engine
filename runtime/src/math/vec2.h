@@ -24,10 +24,7 @@ struct vec2 final : public vec<vec2, val_t, 2> {
 
   template <typename self_t>
   constexpr decltype(auto) operator[](this self_t&& self, size_t i) {
-    if (i == 0) {
-      return std::forward_like<self_t>(self.x);
-    }
-
+    if (i == 0) return std::forward_like<self_t>(self.x);
     return std::forward_like<self_t>(self.y);
   }
 

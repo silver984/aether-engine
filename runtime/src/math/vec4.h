@@ -29,18 +29,10 @@ struct vec4 : public vec<vec4, val_t, 4> {
   template <typename self_t>
   constexpr decltype(auto) operator[](this self_t&& self, size_t i) {
     switch (i) {
-    case 0: {
-      return std::forward_like<self_t>(self.w);
-    }
-    case 1: {
-      return std::forward_like<self_t>(self.x);
-    }
-    case 2: {
-      return std::forward_like<self_t>(self.y);
-    }
-    default: {
-      return std::forward_like<self_t>(self.z);
-    }
+    case 0:  return std::forward_like<self_t>(self.w);
+    case 1:  return std::forward_like<self_t>(self.x);
+    case 2:  return std::forward_like<self_t>(self.y);
+    default: return std::forward_like<self_t>(self.z);
     }
   }
 

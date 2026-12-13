@@ -46,46 +46,41 @@ class weak_ref final {
   ~weak_ref() { detach(); }
 
   void detach() {
-    if (!_block) {
-      return;
-    }
+    if (!_block) return;
 
     counted_ref_block* old_block = std::exchange(_block, nullptr);
     _ptr                         = nullptr;
 
-    if (--old_block->weak_count == 0 && old_block->strong_count == 0) {
+    if (--old_block->weak_count == 0 && old_block->strong_count == 0)
       old_block->release_self();
-    }
   }
 
   strong_ref<val_t> construct() const {
-    if (is_expired()) {
-      return nullptr;
-    }
+    if (is_expired()) return nullptr;
+
     strong_ref<val_t> out;
     out._ptr   = _ptr;
     out._block = _block;
     out._increment_strong_count();
+
     return out;
   }
 
   bool is_expired() const { return _block == nullptr || _block->strong_count == 0; }
 
   weak_ref& operator=(weak_ref const& ref) {
-    if (this == &ref) {
-      return *this;
-    }
+    if (this == &ref) return *this;
     detach();
     return _copy(ref._ptr, ref._block);
   }
 
   weak_ref& operator=(weak_ref&& ref) {
-    if (this == &ref) {
-      return *this;
-    }
+    if (this == &ref) return *this;
+
     detach();
     _ptr   = std::exchange(ref._ptr, nullptr);
     _block = std::exchange(ref._block, nullptr);
+
     return *this;
   }
 
@@ -102,9 +97,8 @@ class weak_ref final {
 
  private:
   void _increment_weak_count() {
-    if (_block) {
+    if (_block)
       ++_block->weak_count;
-    }
   }
 
   weak_ref& _copy(val_t* p, counted_ref_block* b) {

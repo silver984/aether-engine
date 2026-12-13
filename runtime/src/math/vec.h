@@ -40,9 +40,8 @@ class vec {
   constexpr auto operator-(this self_t const& self) {
     self_t out;
 
-    for (size_t i : range) {
+    for (size_t i : range)
       out[i] = -self[i];
-    }
 
     return out;
   }
@@ -98,12 +97,8 @@ class vec {
   template <typename self_t, typename rhs_t>
     requires same_capacity_c<self_t, rhs_t>
   constexpr bool operator==(this self_t const& self, rhs_t const& rhs) {
-    for (size_t i : range) {
-      if (self[i] != rhs[i]) {
-        return false;
-      }
-    }
-
+    for (size_t i : range)
+      if (self[i] != rhs[i]) return false;
     return true;
   }
 
@@ -124,9 +119,8 @@ class vec {
     derived_t<cmn_val_t> out;
     constexpr op_t       op;
 
-    for (size_t i : range) {
+    for (size_t i : range)
       out[i] = op(static_cast<cmn_val_t>(self[i]), static_cast<cmn_val_t>(rhs[i]));
-    }
 
     return out;
   }
@@ -135,9 +129,8 @@ class vec {
   constexpr decltype(auto) _perf(this self_t&& self, rhs_t const& rhs) {
     constexpr op_t op;
 
-    for (size_t i : range) {
+    for (size_t i : range)
       op(self[i], (val_t) rhs[i]);
-    }
 
     return std::forward_like<self_t>(self);
   }

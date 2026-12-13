@@ -68,9 +68,8 @@ class mat3 final {
       for (size_t col : range) {
         float sum{};
 
-        for (size_t i : range) {
+        for (size_t i : range)
           sum += (*this)[row, i] * other[i, col];
-        }
 
         out[row, col] = sum;
       }

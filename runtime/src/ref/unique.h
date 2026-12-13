@@ -30,9 +30,8 @@ class unique_ref final {
   explicit unique_ref(val_t* ptr) {
     AETH_ASSERT_NULL(ptr);
     _block = mem::alloc<unique_ref_block<val_t>>(ptr);
-    if (_block) {
+    if (_block)
       _ptr = ptr;
-    }
   }
 
   unique_ref(unique_ref&& ref)
@@ -47,9 +46,7 @@ class unique_ref final {
   ~unique_ref() { release(); }
 
   void release() {
-    if (!_block) {
-      return;
-    }
+    if (!_block) return;
 
     _ptr                 = nullptr;
     ref_block* old_block = std::exchange(_block, nullptr);
@@ -67,9 +64,7 @@ class unique_ref final {
   unique_ref& operator=(unique_ref const&) = delete;
 
   unique_ref& operator=(unique_ref&& ref) {
-    if (this != &ref) {
-      return _move(ref);
-    }
+    if (this != &ref) return _move(ref);
     return *this;
   }
 
