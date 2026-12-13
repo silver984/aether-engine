@@ -19,9 +19,9 @@ struct counted_ref_block : ref_block {
   uint32_t weak_count;
 };
 
-template <typename val_t>
+template <typename ValueType>
 struct strong_ref_block final : counted_ref_block {
-  explicit strong_ref_block(val_t* p)
+  explicit strong_ref_block(ValueType* p)
     : ptr(p) {}
 
   void release_ptr() override {
@@ -31,12 +31,12 @@ struct strong_ref_block final : counted_ref_block {
 
   void release_self() override { mem::free(this); }
 
-  val_t* ptr;
+  ValueType* ptr;
 };
 
-template <typename val_t>
+template <typename ValueType>
 struct unique_ref_block final : ref_block {
-  explicit unique_ref_block(val_t* p)
+  explicit unique_ref_block(ValueType* p)
     : ptr(p) {}
 
   void release_ptr() override {
@@ -46,7 +46,7 @@ struct unique_ref_block final : ref_block {
 
   void release_self() override { mem::free(this); }
 
-  val_t* ptr;
+  ValueType* ptr;
 };
 
 } // namespace aether

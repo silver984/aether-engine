@@ -7,7 +7,7 @@
 
 namespace aether {
 
-template <typename val_t>
+template <typename T>
 class self_ref {
   template <typename>
   friend class strong_ref;
@@ -27,13 +27,13 @@ class self_ref {
   self_ref()          = default;
   virtual ~self_ref() = default;
 
-  strong_ref<val_t> _strong_self() const { return _weak.construct(); }
-  weak_ref<val_t>   _weak_self() const { return _weak; }
+  strong_ref<T> _strong_self() const { return _weak.construct(); }
+  weak_ref<T>   _weak_self() const { return _weak; }
 
  private:
-  void _init_self_ref(strong_ref<val_t> const& val) { _weak = val; }
+  void _init_self_ref(strong_ref<T> const& val) { _weak = val; }
 
-  weak_ref<val_t> mutable _weak;
+  weak_ref<T> mutable _weak;
 };
 
 } // namespace aether

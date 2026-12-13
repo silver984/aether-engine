@@ -3,8 +3,6 @@
 
 #pragma once
 
-#include "frame_diagnostic.h"
-
 #include <SDL3/SDL.h>
 
 namespace aether {
@@ -24,10 +22,10 @@ class application final {
   void _update(float dt);
   void _draw();
 
+  void _on_pixel_size_change(SDL_Event const& e);
+
   SDL_Window*   _sdl_window;
   SDL_GLContext _sdl_gl_ctx;
-
-  frame_diagnostic _fd;
 
   bool _is_running;
   bool _is_minimized;

@@ -15,9 +15,9 @@ class mat3 final {
  public:
   constexpr mat3() = default;
 
-  template <typename self_t>
-  constexpr decltype(auto) operator[](this self_t&& self, size_t row, size_t col) {
-    return std::forward_like<self_t>(self.m_[row * 3 + col]);
+  template <typename Self>
+  constexpr decltype(auto) operator[](this Self&& self, size_t row, size_t col) {
+    return std::forward_like<Self>(self.m_[row * 3 + col]);
   }
 
   static mat3 rotation(float rad) {

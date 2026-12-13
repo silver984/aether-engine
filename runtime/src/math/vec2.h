@@ -9,27 +9,27 @@
 
 namespace aether {
 
-template <typename val_t = float>
-  requires std::is_arithmetic_v<val_t>
-struct vec2 final : public vec<vec2, val_t, 2> {
+template <typename T = float>
+  requires std::is_arithmetic_v<T>
+struct vec2 final : vec<vec2, T, 2> {
   constexpr vec2() = default;
 
-  constexpr vec2(val_t v)
+  constexpr vec2(T v)
     : x(v)
     , y(v) {}
 
-  constexpr vec2(val_t xv, val_t yv)
+  constexpr vec2(T xv, T yv)
     : x(xv)
     , y(yv) {}
 
-  template <typename self_t>
-  constexpr decltype(auto) operator[](this self_t&& self, size_t i) {
-    if (i == 0) return std::forward_like<self_t>(self.x);
-    return std::forward_like<self_t>(self.y);
+  template <typename Self>
+  constexpr decltype(auto) operator[](this Self&& self, size_t i) {
+    if (i == 0) return std::forward_like<Self>(self.x);
+    return std::forward_like<Self>(self.y);
   }
 
-  val_t x{};
-  val_t y{};
+  T x{};
+  T y{};
 };
 
 } // namespace aether

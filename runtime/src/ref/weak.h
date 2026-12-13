@@ -10,7 +10,7 @@
 
 namespace aether {
 
-template <typename val_t>
+template <typename T>
 class weak_ref final {
   template <typename>
   friend class self_ref;
@@ -30,15 +30,15 @@ class weak_ref final {
     _block = std::exchange(ref._block, nullptr);
   }
 
-  weak_ref(strong_ref<val_t> const& ref)
+  weak_ref(strong_ref<T> const& ref)
     : _ptr(ref._ptr)
     , _block(ref._block) {
     _increment_weak_count();
   }
 
-  template <std::derived_from<val_t> derived_val_t>
-  weak_ref(strong_ref<derived_val_t> const& ref)
-    : _ptr(static_cast<val_t*>(ref._ptr))
+  template <std::derived_from<T> U>
+  weak_ref(strong_ref<U> const& ref)
+    : _ptr(static_cast<T*>(ref._ptr))
     , _block(ref._block) {
     _increment_weak_count();
   }
@@ -54,10 +54,10 @@ class weak_ref final {
     if (--old_block->weak_count == 0 && old_block->strong_count == 0) old_block->release_self();
   }
 
-  strong_ref<val_t> construct() const {
+  strong_ref<T> construct() const {
     if (is_expired()) return nullptr;
 
-    strong_ref<val_t> out;
+    strong_ref<T> out;
     out._ptr   = _ptr;
     out._block = _block;
     out._increment_strong_count();
@@ -83,15 +83,15 @@ class weak_ref final {
     return *this;
   }
 
-  weak_ref& operator=(strong_ref<val_t> const& ref) {
+  weak_ref& operator=(strong_ref<T> const& ref) {
     detach();
     return _copy(ref._ptr, ref._block);
   }
 
-  template <std::derived_from<val_t> derived_val_t>
-  weak_ref& operator=(strong_ref<derived_val_t> const& ref) {
+  template <std::derived_from<T> U>
+  weak_ref& operator=(strong_ref<U> const& ref) {
     detach();
-    return _copy(static_cast<val_t*>(ref._ptr), ref._block);
+    return _copy(static_cast<T*>(ref._ptr), ref._block);
   }
 
  private:
@@ -99,14 +99,14 @@ class weak_ref final {
     if (_block) ++_block->weak_count;
   }
 
-  weak_ref& _copy(val_t* p, counted_ref_block* b) {
+  weak_ref& _copy(T* p, counted_ref_block* b) {
     _ptr   = p;
     _block = b;
     _increment_weak_count();
     return *this;
   }
 
-  val_t*             _ptr   = nullptr;
+  T*                 _ptr   = nullptr;
   counted_ref_block* _block = nullptr;
 };
 

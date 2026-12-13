@@ -6,57 +6,57 @@
 namespace aether {
 
 struct add_t final {
-  template <typename lhs_t, typename rhs_t>
-  constexpr decltype(auto) operator()(lhs_t lhs, rhs_t rhs) const {
+  template <typename Lhs, typename Rhs>
+  constexpr decltype(auto) operator()(Lhs lhs, Rhs rhs) const {
     return lhs + rhs;
   }
 };
 
 struct add_assign_t final {
-  template <typename lhs_t, typename rhs_t>
-  constexpr lhs_t& operator()(lhs_t& lhs, rhs_t rhs) const {
+  template <typename Lhs, typename Rhs>
+  constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs += rhs;
   }
 };
 
 struct subtr_t final {
-  template <typename lhs_t, typename rhs_t>
-  constexpr decltype(auto) operator()(lhs_t lhs, rhs_t rhs) const {
+  template <typename Lhs, typename Rhs>
+  constexpr decltype(auto) operator()(Lhs lhs, Rhs rhs) const {
     return lhs - rhs;
   }
 };
 
 struct subtr_assign_t final {
-  template <typename lhs_t, typename rhs_t>
-  constexpr lhs_t& operator()(lhs_t& lhs, rhs_t rhs) const {
+  template <typename Lhs, typename Rhs>
+  constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs -= rhs;
   }
 };
 
 struct mult_t final {
-  template <typename lhs_t, typename rhs_t>
-  constexpr decltype(auto) operator()(lhs_t lhs, rhs_t rhs) const {
+  template <typename Lhs, typename Rhs>
+  constexpr decltype(auto) operator()(Lhs lhs, Rhs rhs) const {
     return lhs * rhs;
   }
 };
 
 struct mult_assign_t final {
-  template <typename lhs_t, typename rhs_t>
-  constexpr lhs_t& operator()(lhs_t& lhs, rhs_t rhs) const {
+  template <typename Lhs, typename Rhs>
+  constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs *= rhs;
   }
 };
 
 struct div_t final {
-  template <typename lhs_t, typename rhs_t>
-  constexpr decltype(auto) operator()(lhs_t lhs, rhs_t rhs) const {
+  template <typename Lhs, typename Rhs>
+  constexpr decltype(auto) operator()(Lhs lhs, Rhs rhs) const {
     return lhs / rhs;
   }
 };
 
 struct div_assign_t final {
-  template <typename lhs_t, typename rhs_t>
-  constexpr lhs_t& operator()(lhs_t& lhs, rhs_t rhs) const {
+  template <typename Lhs, typename Rhs>
+  constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs /= rhs;
   }
 };

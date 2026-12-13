@@ -12,11 +12,11 @@ class mem final {
  public:
   mem() = delete;
 
-  template <typename val_t, typename... args_t>
-  static val_t* alloc(args_t&&... args) {
-    val_t* out = new val_t(std::forward<args_t>(args)...);
+  template <typename ValueType, typename... args_t>
+  static ValueType* alloc(args_t&&... args) {
+    ValueType* out = new ValueType(std::forward<args_t>(args)...);
     if (out) {
-      size_t size = sizeof(val_t);
+      size_t size = sizeof(ValueType);
       _heap_size += size;
       _total_heap_size += size;
       return out;
@@ -24,11 +24,11 @@ class mem final {
     return nullptr;
   }
 
-  template <typename val_t>
-  static void free(val_t* ptr) {
+  template <typename ValueType>
+  static void free(ValueType* ptr) {
     if (!ptr) return;
     delete ptr;
-    _heap_size -= sizeof(val_t);
+    _heap_size -= sizeof(ValueType);
   }
 
   static size_t heap_size() { return _heap_size; }
