@@ -51,8 +51,7 @@ class weak_ref final {
     counted_ref_block* old_block = std::exchange(_block, nullptr);
     _ptr                         = nullptr;
 
-    if (--old_block->weak_count == 0 && old_block->strong_count == 0)
-      old_block->release_self();
+    if (--old_block->weak_count == 0 && old_block->strong_count == 0) old_block->release_self();
   }
 
   strong_ref<val_t> construct() const {
@@ -97,8 +96,7 @@ class weak_ref final {
 
  private:
   void _increment_weak_count() {
-    if (_block)
-      ++_block->weak_count;
+    if (_block) ++_block->weak_count;
   }
 
   weak_ref& _copy(val_t* p, counted_ref_block* b) {

@@ -38,8 +38,7 @@ class strong_ref final {
     _block->strong_count = 1;
     _block->weak_count   = 1; // implicit count
 
-    if constexpr (requires { typename val_t::aether_self_ref_t; })
-      ptr->_init_self_ref(*this);
+    if constexpr (requires { typename val_t::aether_self_ref_t; }) ptr->_init_self_ref(*this);
   }
 
   strong_ref(strong_ref const& ref)
@@ -76,8 +75,7 @@ class strong_ref final {
 
     old_block->release_ptr();
 
-    if (--old_block->weak_count == 0)
-      old_block->release_self();
+    if (--old_block->weak_count == 0) old_block->release_self();
   }
 
   val_t* get() const { return _ptr; }
@@ -124,8 +122,7 @@ class strong_ref final {
 
  private:
   void _increment_strong_count() {
-    if (_block)
-      ++_block->strong_count;
+    if (_block) ++_block->strong_count;
   }
 
   template <std::derived_from<val_t> derived_val_t>

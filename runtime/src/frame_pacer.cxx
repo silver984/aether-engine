@@ -14,7 +14,7 @@ frame_pacer::frame_pacer(std::uint32_t target_fps) {
 
 void frame_pacer::set_target_fps(std::uint32_t val) {
   _target_fps = val;
-  _ns         = SDL_NS_PER_SECOND / _target_fps;
+  _ns         = 1'000'000'000 / _target_fps;
 }
 
 void frame_pacer::sync() {
@@ -30,7 +30,7 @@ void frame_pacer::sync() {
 }
 
 void frame_pacer::nap() {
-  SDL_DelayNS(SDL_NS_PER_SECOND);
+  SDL_DelayNS(100'000'000);
   _next_ns = SDL_GetTicksNS();
 }
 

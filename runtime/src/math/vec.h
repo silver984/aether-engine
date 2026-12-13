@@ -40,8 +40,7 @@ class vec {
   constexpr auto operator-(this self_t const& self) {
     self_t out;
 
-    for (size_t i : range)
-      out[i] = -self[i];
+    for (size_t i : range) out[i] = -self[i];
 
     return out;
   }
@@ -115,23 +114,16 @@ class vec {
   template <typename op_t, typename self_t, typename rhs_t>
   constexpr auto _eval(this self_t const& self, rhs_t const& rhs) {
     using cmn_val_t = std::common_type_t<val_t, typename rhs_t::val_t_t>;
-
     derived_t<cmn_val_t> out;
     constexpr op_t       op;
-
-    for (size_t i : range)
-      out[i] = op(static_cast<cmn_val_t>(self[i]), static_cast<cmn_val_t>(rhs[i]));
-
+    for (size_t i : range) out[i] = op(static_cast<cmn_val_t>(self[i]), static_cast<cmn_val_t>(rhs[i]));
     return out;
   }
 
   template <typename op_t, typename self_t, typename rhs_t>
   constexpr decltype(auto) _perf(this self_t&& self, rhs_t const& rhs) {
     constexpr op_t op;
-
-    for (size_t i : range)
-      op(self[i], (val_t) rhs[i]);
-
+    for (size_t i : range) op(self[i], (val_t) rhs[i]);
     return std::forward_like<self_t>(self);
   }
 };

@@ -56,8 +56,7 @@ struct ref_cast final {
 };
 
 template <typename from_t, typename to_t>
-concept statically_castable_c =
-  requires(from_t&& from) { static_cast<to_t>(std::forward_like<from_t>(from)); };
+concept statically_castable_c = requires(from_t&& from) { static_cast<to_t>(std::forward_like<from_t>(from)); };
 
 template <typename to_t, typename from_t>
   requires statically_castable_c<from_t*, to_t*>

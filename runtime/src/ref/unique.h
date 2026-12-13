@@ -30,8 +30,7 @@ class unique_ref final {
   explicit unique_ref(val_t* ptr) {
     AETH_ASSERT_NULL(ptr);
     _block = mem::alloc<unique_ref_block<val_t>>(ptr);
-    if (_block)
-      _ptr = ptr;
+    if (_block) _ptr = ptr;
   }
 
   unique_ref(unique_ref&& ref)

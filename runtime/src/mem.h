@@ -26,9 +26,7 @@ class mem final {
 
   template <typename val_t>
   static void free(val_t* ptr) {
-    if (!ptr) {
-      return;
-    }
+    if (!ptr) return;
     delete ptr;
     _heap_size -= sizeof(val_t);
   }

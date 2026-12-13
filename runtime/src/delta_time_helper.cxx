@@ -12,9 +12,9 @@ delta_time_helper::delta_time_helper() {
 }
 
 void delta_time_helper::sample() {
-  std::uint64_t const now_ns = SDL_GetTicksNS();
-  _val                       = (now_ns - _last_ns) / (float) SDL_NS_PER_SECOND;
-  _last_ns                   = now_ns;
+  uint64_t const now_ns = SDL_GetTicksNS();
+  _val                  = (now_ns - _last_ns) / (float) SDL_NS_PER_SECOND;
+  _last_ns              = now_ns;
 }
 
 } // namespace aether
