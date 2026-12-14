@@ -19,7 +19,13 @@ target_include_directories(
 )
 
 file(GLOB AETHER_SOURCE CONFIGURE_DEPENDS src/*.cxx)
-target_sources(aether_runtime PRIVATE ${AETHER_SOURCE})
+file(GLOB AETHER_GL_SOURCE CONFIGURE_DEPENDS src/gfx/*.cxx)
+
+target_sources(
+  aether_runtime PRIVATE
+  ${AETHER_SOURCE}
+  ${AETHER_GL_SOURCE}
+)
 
 if(MSVC)
   target_compile_options(aether_runtime PRIVATE /EHs-c-)

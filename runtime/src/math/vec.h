@@ -37,7 +37,7 @@ class vec {
   template <typename Self>
   constexpr auto operator-(this Self const& self) {
     Self out;
-    for (size_t i : range) out[i] = -self[i];
+    for (size_t i : _range) out[i] = -self[i];
     return out;
   }
 
@@ -92,7 +92,7 @@ class vec {
   template <typename Self, typename Rhs>
     requires same_capacity_vec_types<Self, Rhs>
   constexpr bool operator==(this Self const& self, Rhs const& rhs) {
-    for (size_t i : range)
+    for (size_t i : _range)
       if (self[i] != rhs[i]) return false;
     return true;
   }
@@ -107,12 +107,11 @@ class vec {
     requires same_capacity_vec_types<Self, Other>
   constexpr explicit operator Other(this Self const& self) {
     Other out;
-    for (size_t i : range) out[i] = static_cast<Other::value_type>(self[i]);
+    for (size_t i : _range) out[i] = static_cast<Other::value_type>(self[i]);
     return out;
   }
 
   static constexpr size_t capacity = Capacity;
-  static constexpr auto   range    = std::views::iota(size_t{}, Capacity);
 
  private:
   template <typename Operation, typename Self, typename Rhs>
@@ -120,16 +119,18 @@ class vec {
     using common_val_t = std::common_type_t<ValueType, typename Rhs::value_type>;
     Derived<common_val_t> out;
     constexpr Operation   op;
-    for (size_t i : range) out[i] = op(static_cast<common_val_t>(self[i]), static_cast<common_val_t>(rhs[i]));
+    for (size_t i : _range) out[i] = op(static_cast<common_val_t>(self[i]), static_cast<common_val_t>(rhs[i]));
     return out;
   }
 
   template <typename Operation, typename Self, typename Rhs>
   constexpr decltype(auto) _perf(this Self&& self, Rhs const& rhs) {
     constexpr Operation op;
-    for (size_t i : range) op(self[i], static_cast<ValueType>(rhs[i]));
+    for (size_t i : _range) op(self[i], static_cast<ValueType>(rhs[i]));
     return std::forward_like<Self>(self);
   }
+
+  static constexpr auto _range = std::views::iota(size_t{}, Capacity);
 };
 
 } // namespace aether

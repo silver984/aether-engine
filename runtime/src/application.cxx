@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0
 
 #include "application.h"
+#include "assert.h"
 #include "delta_time_helper.h"
 #include "frame_pacer.h"
-#include "math/size2d.h"
+#include "gfx/shader.h"
+#include "math/vec2.h"
 
 #include <glad/glad.h>
 
@@ -44,27 +46,47 @@ void application::_init() {
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
-  constexpr size2d<int> window_size(1280, 720);
-  _sdl_window = SDL_CreateWindow("Aether Engine", window_size.width, window_size.height, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
-  SDL_SetWindowMinimumSize(_sdl_window, window_size.width / 2, window_size.height / 2);
+  constexpr vec2<int> window_size(1280, 720);
+  constexpr float     window_size_quot = window_size.quotient();
 
-  constexpr vec2<> window_aspect_ratio(window_size.aspect_ratio());
-  constexpr float  window_aspect = window_aspect_ratio.x / window_aspect_ratio.y;
-  SDL_SetWindowAspectRatio(_sdl_window, window_aspect, window_aspect);
+  _sdl_window = SDL_CreateWindow("Aether Engine", window_size.x, window_size.y, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+  SDL_SetWindowMinimumSize(_sdl_window, window_size.x / 2, window_size.y / 2);
+  SDL_SetWindowAspectRatio(_sdl_window, window_size_quot, window_size_quot);
 
-  _sdl_gl_ctx = SDL_GL_CreateContext(_sdl_window);
+  _sdl_ctx = SDL_GL_CreateContext(_sdl_window);
   gladLoadGLLoader(reinterpret_cast<GLADloadproc>(SDL_GL_GetProcAddress));
-  SDL_GL_MakeCurrent(_sdl_window, _sdl_gl_ctx);
+  SDL_GL_MakeCurrent(_sdl_window, _sdl_ctx);
 
   // turn on vsync
   SDL_GL_SetSwapInterval(1);
+
+  {
+    gfx::shader vertex_shader;
+    vertex_shader.construct(GL_VERTEX_SHADER);
+    vertex_shader.set_source(gfx::vertex_shader_src);
+
+    gfx::shader fragment_shader;
+    fragment_shader.construct(GL_FRAGMENT_SHADER);
+    fragment_shader.set_source(gfx::fragment_shader_src);
+
+    AETH_ASSERT(vertex_shader.compile());
+    AETH_ASSERT(fragment_shader.compile());
+
+    _program.construct();
+    _program.attach_shader(vertex_shader);
+    _program.attach_shader(fragment_shader);
+
+    AETH_ASSERT(_program.link());
+  }
 
   _is_running   = true;
   _is_minimized = false;
 }
 
 void application::_shutdown() {
-  SDL_GL_DestroyContext(_sdl_gl_ctx);
+  _program.release();
+
+  SDL_GL_DestroyContext(_sdl_ctx);
   SDL_DestroyWindow(_sdl_window);
   SDL_Quit();
 }
@@ -87,24 +109,25 @@ void application::_update(float dt) {
 void application::_draw() {
   glClear(GL_COLOR_BUFFER_BIT);
 
-  SDL_GL_MakeCurrent(_sdl_window, _sdl_gl_ctx);
+  { gfx::program_guard const _(_program); }
+
+  SDL_GL_MakeCurrent(_sdl_window, _sdl_ctx);
   SDL_GL_SwapWindow(_sdl_window);
 }
 
 void application::_on_pixel_size_change(SDL_Event const& e) {
-  size2d<int> const window_size(e.window.data1, e.window.data2);
-  vec2<> const      window_aspect_ratio(window_size.aspect_ratio());
-  float const       aspect = window_aspect_ratio.x / window_aspect_ratio.y;
+  vec2<int> const window_size(e.window.data1, e.window.data2);
+  float const     quot = window_size.quotient();
 
-  size2d<int> vp_size(window_size);
-  vp_size.height = static_cast<int>(window_size.width / aspect);
+  vec2<int> vp_size(window_size);
+  vp_size.y = static_cast<int>(window_size.x / quot);
 
-  if (vp_size.height > window_size.height) {
-    vp_size.width  = static_cast<int>(window_size.height / aspect);
-    vp_size.height = window_size.height;
+  if (vp_size.y > window_size.y) {
+    vp_size.x = static_cast<int>(window_size.y / quot);
+    vp_size.y = window_size.y;
   }
 
-  glViewport((window_size.width - vp_size.width) / 2, (window_size.height - vp_size.height) / 2, vp_size.width, vp_size.height);
+  glViewport((window_size.x - vp_size.x) / 2, (window_size.y - vp_size.y) / 2, vp_size.x, vp_size.y);
 }
 
 } // namespace aether

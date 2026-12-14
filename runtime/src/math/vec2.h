@@ -28,6 +28,8 @@ struct vec2 final : vec<vec2, T, 2> {
     return std::forward_like<Self>(self.y);
   }
 
+  constexpr float quotient() const { return static_cast<float>(x) / static_cast<float>(y); }
+
   T x{};
   T y{};
 };
