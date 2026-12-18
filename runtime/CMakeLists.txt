@@ -18,8 +18,8 @@ target_include_directories(
   ${CMAKE_CURRENT_BINARY_DIR}/generated
 )
 
-file(GLOB AETHER_SOURCE CONFIGURE_DEPENDS src/*.cxx)
-file(GLOB AETHER_GL_SOURCE CONFIGURE_DEPENDS src/gl/*.cxx)
+file(GLOB AETHER_SOURCE CONFIGURE_DEPENDS src/*.cpp)
+file(GLOB AETHER_GL_SOURCE CONFIGURE_DEPENDS src/gl/*.cpp)
 
 target_sources(
   aeth_runtime PRIVATE
