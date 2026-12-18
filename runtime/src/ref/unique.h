@@ -24,8 +24,8 @@ class uniqueref final {
   uniqueref(std::nullptr_t) {}
   uniqueref(uniqueref const&) = delete;
 
-  /// @note caller is responsible for raw ptr allocation
-  /// @warning constructor may fail to allocate the block, check using the boolean operator
+  /* caller is responsible for raw ptr allocation. */
+  /* constructor may fail to allocate the block, check using the boolean operator. */
   explicit uniqueref(T* ptr) {
     AETH_ASSERTNULL(ptr);
     _block = mem::alloc<uniquerefblock<T>>(ptr);

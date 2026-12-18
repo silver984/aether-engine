@@ -36,26 +36,13 @@ void app::run() {
 }
 
 void app::_init() {
-  SDL_Init(SDL_INIT_VIDEO);
-
-  SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
-  SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
-  SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
-
-  constexpr vec2<int> windowsize     = vec2<int>(1280, 720);
-  constexpr float     windowsizequot = windowsize.quotient();
-
-  _sdlwindow = SDL_CreateWindow("Aether Engine", windowsize.x, windowsize.y, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
-  SDL_SetWindowMinimumSize(_sdlwindow, windowsize.x / 2, windowsize.y / 2);
-  SDL_SetWindowAspectRatio(_sdlwindow, windowsizequot, windowsizequot);
-
-  _sdlglctx = SDL_GL_CreateContext(_sdlwindow);
-  gladLoadGLLoader(reinterpret_cast<GLADloadproc>(SDL_GL_GetProcAddress));
-  SDL_GL_MakeCurrent(_sdlwindow, _sdlglctx);
-
-  // turn on vsync
+  _initsdl();
+  _createsdlwindow();
+  _createsdlglctx();
+  /* turn on vsync. */
   SDL_GL_SetSwapInterval(1);
-
+  /* todo: move this stuff somewhere else. */
+  /* maybe `glenv` or something */
   {
     glshader vtxshader  = glshader::create(GL_VERTEX_SHADER);
     glshader fragshader = glshader::create(GL_FRAGMENT_SHADER);
@@ -69,7 +56,6 @@ void app::_init() {
   }
   AETH_ASSERT(_glprog.link());
   _glprog.equip();
-
   _isrunning = true;
   _ismini    = false;
 }
@@ -79,6 +65,27 @@ void app::_shutdown() {
   SDL_GL_DestroyContext(_sdlglctx);
   SDL_DestroyWindow(_sdlwindow);
   SDL_Quit();
+}
+
+void app::_initsdl() {
+  SDL_Init(SDL_INIT_VIDEO);
+  SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+  SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
+  SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+}
+
+void app::_createsdlwindow() {
+  constexpr vec2<int> size     = vec2<int>(1280, 720);
+  constexpr float     sizequot = size.quotient();
+  _sdlwindow                   = SDL_CreateWindow("Aether Engine", size.x, size.y, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+  SDL_SetWindowMinimumSize(_sdlwindow, size.x / 2, size.y / 2);
+  SDL_SetWindowAspectRatio(_sdlwindow, sizequot, sizequot);
+}
+
+void app::_createsdlglctx() {
+  _sdlglctx = SDL_GL_CreateContext(_sdlwindow);
+  gladLoadGLLoader(reinterpret_cast<GLADloadproc>(SDL_GL_GetProcAddress));
+  SDL_GL_MakeCurrent(_sdlwindow, _sdlglctx);
 }
 
 void app::_pollevents() {

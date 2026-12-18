@@ -21,6 +21,11 @@ class app final {
 
  private:
   void _init();
+  void _initsdl();
+
+  void _createsdlwindow();
+  void _createsdlglctx();
+
   void _shutdown();
 
   void _pollevents();

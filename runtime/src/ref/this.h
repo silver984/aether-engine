@@ -30,6 +30,7 @@ class thisref {
   weakref<T>   _weakthis() const { return _weak; }
 
  private:
+  /* its important this only gets called once. */
   void _initthisref(strongref<T> const& val) { _weak = val; }
 
   weakref<T> mutable _weak;

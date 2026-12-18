@@ -25,8 +25,8 @@ class strongref final {
   strongref() = default;
   strongref(std::nullptr_t) {}
 
-  /// @note caller is responsible for raw ptr allocation
-  /// @warning constructor may fail to allocate the block, check using the boolean operator
+  /* caller is responsible for raw ptr allocation. */
+  /* constructor may fail to allocate the block, check using the boolean operator. */
   explicit strongref(T* ptr) {
     AETH_ASSERTNULL(ptr);
     _block = mem::alloc<strongrefblock<T>>(ptr);
