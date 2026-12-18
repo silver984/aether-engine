@@ -7,7 +7,7 @@
 
 #include <type_traits>
 
-namespace aether {
+namespace aeth {
 
 template <typename T = float>
   requires std::is_arithmetic_v<T>
@@ -42,4 +42,4 @@ struct vec4 : vec<vec4, T, 4> {
   T z{};
 };
 
-} // namespace aether
+} // namespace aeth

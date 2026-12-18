@@ -7,49 +7,47 @@
 
 #include <utility>
 
-namespace aether {
+namespace aeth {
 
-gl_shader::gl_shader(gl_shader&& other) {
+glshader::glshader(glshader&& other) {
   _move(other);
 }
 
-gl_shader& gl_shader::operator=(gl_shader&& other) {
+glshader& glshader::operator=(glshader&& other) {
   return _move(other);
 }
 
-gl_shader::~gl_shader() {
+glshader::~glshader() {
   release();
 }
 
-gl_shader gl_shader::create(int type) {
-  gl_shader out;
+glshader glshader::create(int type) {
+  glshader out;
   out._id = glCreateShader(type);
   return out;
 }
 
-void gl_shader::release() {
+void glshader::release() {
   glDeleteShader(_id);
 }
 
-void gl_shader::set_source(std::string_view src) {
-  char const* src_c_str = src.data();
-  glShaderSource(_id, 1, &src_c_str, nullptr);
+void glshader::setsource(std::string_view src) {
+  char const* cstr = src.data();
+  glShaderSource(_id, 1, &cstr, nullptr);
 }
 
-bool gl_shader::compile() {
+bool glshader::compile() {
   glCompileShader(_id);
-
   int res;
   glGetShaderiv(_id, GL_COMPILE_STATUS, &res);
-
   if (res != GL_TRUE) return false;
   return true;
 }
 
-gl_shader& gl_shader::_move(gl_shader& other) {
+glshader& glshader::_move(glshader& other) {
   release();
   _id = std::exchange(other._id, 0);
   return *this;
 }
 
-} // namespace aether
+} // namespace aeth

@@ -3,31 +3,31 @@
 
 #pragma once
 
-#include "operations.h"
+#include "ops.h"
 
 #include <cstddef>
 #include <ranges>
 #include <type_traits>
 #include <utility>
 
-namespace aether {
+namespace aeth {
 
 template <typename T>
-concept vec_type = requires { typename T::aether_vec_type; };
+concept vectype = requires { typename T::aeth_vec; };
 
 template <typename A, typename B>
-concept same_capacity_vec_types = requires {
-  requires vec_type<A>;
-  requires vec_type<B>;
+concept samecapacityvectype = requires {
+  requires vectype<A>;
+  requires vectype<B>;
   requires A::capacity == B::capacity;
 };
 
-template <template <typename> typename Derived, typename ValueType, size_t Capacity>
-  requires std::is_arithmetic_v<ValueType>
+template <template <typename> typename Derived, typename ValType, size_t Capacity>
+  requires std::is_arithmetic_v<ValType>
 class vec {
  public:
-  using aether_vec_type = void;
-  using value_type      = ValueType;
+  using aeth_vec = void;
+  using valtype  = ValType;
 
   template <typename Self>
   constexpr decltype(auto) operator+(this Self&& self) {
@@ -42,95 +42,96 @@ class vec {
   }
 
   template <typename Self, typename Rhs>
-    requires same_capacity_vec_types<Self, Rhs>
+    requires samecapacityvectype<Self, Rhs>
   constexpr auto operator+(this Self const& self, Rhs const& rhs) {
-    return self.template _eval<add_t>(rhs);
+    return self.template _eval<add>(rhs);
   }
 
   template <typename Self, typename Rhs>
-    requires same_capacity_vec_types<Self, Rhs>
+    requires samecapacityvectype<Self, Rhs>
   constexpr auto operator-(this Self const& self, Rhs const& rhs) {
-    return self.template _eval<subtr_t>(rhs);
+    return self.template _eval<subtr>(rhs);
   }
 
   template <typename Self, typename Rhs>
-    requires same_capacity_vec_types<Self, Rhs>
+    requires samecapacityvectype<Self, Rhs>
   constexpr auto operator*(this Self const& self, Rhs const& rhs) {
-    return self.template _eval<mult_t>(rhs);
+    return self.template _eval<mult>(rhs);
   }
 
   template <typename Self, typename Rhs>
-    requires same_capacity_vec_types<Self, Rhs>
+    requires samecapacityvectype<Self, Rhs>
   constexpr auto operator/(this Self const& self, Rhs const& rhs) {
-    return self.template _eval<div_t>(rhs);
+    return self.template _eval<div>(rhs);
   }
 
   template <typename Self, typename Rhs>
-    requires same_capacity_vec_types<Self, Rhs>
+    requires samecapacityvectype<Self, Rhs>
   constexpr decltype(auto) operator+=(this Self&& self, Rhs const& rhs) {
-    return std::forward_like<Self>(self).template _perf<add_assign_t>(rhs);
+    return std::forward_like<Self>(self).template _perf<addassign>(rhs);
   }
 
   template <typename Self, typename Rhs>
-    requires same_capacity_vec_types<Self, Rhs>
+    requires samecapacityvectype<Self, Rhs>
   constexpr decltype(auto) operator-=(this Self&& self, Rhs const& rhs) {
-    return std::forward_like<Self>(self).template _perf<subtr_assign_t>(rhs);
+    return std::forward_like<Self>(self).template _perf<subtrassign>(rhs);
   }
 
   template <typename Self, typename Rhs>
-    requires same_capacity_vec_types<Self, Rhs>
+    requires samecapacityvectype<Self, Rhs>
   constexpr decltype(auto) operator*=(this Self&& self, Rhs const& rhs) {
-    return std::forward_like<Self>(self).template _perf<mult_assign_t>(rhs);
+    return std::forward_like<Self>(self).template _perf<multassign>(rhs);
   }
 
   template <typename Self, typename Rhs>
-    requires same_capacity_vec_types<Self, Rhs>
+    requires samecapacityvectype<Self, Rhs>
   constexpr decltype(auto) operator/=(this Self&& self, Rhs const& rhs) {
-    return std::forward_like<Self>(self).template _perf<div_assign_t>(rhs);
+    return std::forward_like<Self>(self).template _perf<divassign>(rhs);
   }
 
   template <typename Self, typename Rhs>
-    requires same_capacity_vec_types<Self, Rhs>
+    requires samecapacityvectype<Self, Rhs>
   constexpr bool operator==(this Self const& self, Rhs const& rhs) {
-    for (size_t i : _range)
+    for (size_t i : _range) {
       if (self[i] != rhs[i]) return false;
+    }
     return true;
   }
 
   template <typename Self, typename Rhs>
-    requires same_capacity_vec_types<Self, Rhs>
+    requires samecapacityvectype<Self, Rhs>
   constexpr bool operator!=(this Self const& self, Rhs const& rhs) {
     return !(self == rhs);
   }
 
   template <typename Self, typename Other>
-    requires same_capacity_vec_types<Self, Other>
+    requires samecapacityvectype<Self, Other>
   constexpr explicit operator Other(this Self const& self) {
     Other out;
-    for (size_t i : _range) out[i] = static_cast<Other::value_type>(self[i]);
+    for (size_t i : _range) out[i] = (typename Other::valtype) self[i];
     return out;
   }
 
   static constexpr size_t capacity = Capacity;
 
  private:
-  template <typename Operation, typename Self, typename Rhs>
+  template <typename Op, typename Self, typename Rhs>
   constexpr auto _eval(this Self const& self, Rhs const& rhs) {
-    using common_val_t = std::common_type_t<ValueType, typename Rhs::value_type>;
+    using common_val_t = std::common_type_t<ValType, typename Rhs::valtype>;
     Derived<common_val_t> out;
-    constexpr Operation   op;
-    for (size_t i : _range) out[i] = op(static_cast<common_val_t>(self[i]), static_cast<common_val_t>(rhs[i]));
+    constexpr Op          op;
+    for (size_t i : _range) out[i] = op((common_val_t) self[i], (common_val_t) rhs[i]);
     return out;
   }
 
-  template <typename Operation, typename Self, typename Rhs>
+  template <typename Op, typename Self, typename Rhs>
   constexpr decltype(auto) _perf(this Self&& self, Rhs const& rhs) {
-    constexpr Operation op;
-    for (size_t i : _range) op(self[i], static_cast<ValueType>(rhs[i]));
+    constexpr Op op;
+    for (size_t i : _range) op(self[i], (ValType) rhs[i]);
     return std::forward_like<Self>(self);
   }
 
   static constexpr auto _range = std::views::iota(size_t{}, Capacity);
 };
 
-} // namespace aether
+} // namespace aeth

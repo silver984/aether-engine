@@ -3,62 +3,62 @@
 
 #pragma once
 
-namespace aether {
+namespace aeth {
 
-struct add_t final {
+struct add final {
   template <typename Lhs, typename Rhs>
   constexpr decltype(auto) operator()(Lhs lhs, Rhs rhs) const {
     return lhs + rhs;
   }
 };
 
-struct add_assign_t final {
+struct addassign final {
   template <typename Lhs, typename Rhs>
   constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs += rhs;
   }
 };
 
-struct subtr_t final {
+struct subtr final {
   template <typename Lhs, typename Rhs>
   constexpr decltype(auto) operator()(Lhs lhs, Rhs rhs) const {
     return lhs - rhs;
   }
 };
 
-struct subtr_assign_t final {
+struct subtrassign final {
   template <typename Lhs, typename Rhs>
   constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs -= rhs;
   }
 };
 
-struct mult_t final {
+struct mult final {
   template <typename Lhs, typename Rhs>
   constexpr decltype(auto) operator()(Lhs lhs, Rhs rhs) const {
     return lhs * rhs;
   }
 };
 
-struct mult_assign_t final {
+struct multassign final {
   template <typename Lhs, typename Rhs>
   constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs *= rhs;
   }
 };
 
-struct div_t final {
+struct div final {
   template <typename Lhs, typename Rhs>
   constexpr decltype(auto) operator()(Lhs lhs, Rhs rhs) const {
     return lhs / rhs;
   }
 };
 
-struct div_assign_t final {
+struct divassign final {
   template <typename Lhs, typename Rhs>
   constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs /= rhs;
   }
 };
 
-} // namespace aether
+} // namespace aeth

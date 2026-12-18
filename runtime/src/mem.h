@@ -6,37 +6,37 @@
 #include <cstddef>
 #include <utility>
 
-namespace aether {
+namespace aeth {
 
 class mem final {
  public:
   mem() = delete;
 
-  template <typename ValueType, typename... args_t>
-  static ValueType* alloc(args_t&&... args) {
-    ValueType* out = new ValueType(std::forward<args_t>(args)...);
+  template <typename T, typename... Args>
+  static T* alloc(Args&&... args) {
+    T* out = new T(std::forward<Args>(args)...);
     if (out) {
-      size_t size = sizeof(ValueType);
-      _heap_size += size;
-      _total_heap_size += size;
+      size_t size = sizeof(T);
+      _heapsize += size;
+      _totalheapsize += size;
       return out;
     }
     return nullptr;
   }
 
-  template <typename ValueType>
-  static void free(ValueType* ptr) {
+  template <typename T>
+  static void free(T* ptr) {
     if (!ptr) return;
     delete ptr;
-    _heap_size -= sizeof(ValueType);
+    _heapsize -= sizeof(T);
   }
 
-  static size_t heap_size() { return _heap_size; }
-  static size_t total_heap_size() { return _total_heap_size; }
+  static size_t heapsize() { return _heapsize; }
+  static size_t totalheapsize() { return _totalheapsize; }
 
  private:
-  static inline size_t _heap_size;
-  static inline size_t _total_heap_size;
+  static inline size_t _heapsize;
+  static inline size_t _totalheapsize;
 };
 
-} // namespace aether
+} // namespace aeth

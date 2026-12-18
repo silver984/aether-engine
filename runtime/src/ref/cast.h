@@ -6,78 +6,74 @@
 #include "strong.h"
 #include "unique.h"
 
-namespace aether {
+namespace aeth {
 
-struct ref_cast final {
-  ref_cast() = delete;
+struct refcast final {
+  refcast() = delete;
 
   template <typename To, typename From>
-  static strong_ref<To> static_strong_cast(strong_ref<From> const& ref) {
-    strong_ref<To> out;
+  static strongref<To> statstrongcast(strongref<From> const& ref) {
+    strongref<To> out;
     out._ptr   = static_cast<To*>(ref._ptr);
     out._block = ref._block;
-    out._increment_strong_count();
+    out._retain();
     return out;
   }
 
   template <typename To, typename From>
-  static strong_ref<To> dynamic_strong_cast(strong_ref<From> const& ref) {
+  static strongref<To> dynstrongcast(strongref<From> const& ref) {
     To* ptr = dynamic_cast<To*>(ref._ptr);
     if (!ptr) return nullptr;
-
-    strong_ref<To> out;
+    strongref<To> out;
     out._ptr   = ptr;
     out._block = ref._block;
-    out._increment_strong_count();
-
+    out._retain();
     return out;
   }
 
   template <typename To, typename From>
-  static unique_ref<To> static_unique_cast(unique_ref<From> ref) {
-    unique_ref<To> out;
+  static uniqueref<To> statuniquecast(uniqueref<From> ref) {
+    uniqueref<To> out;
     out._ptr   = static_cast<To*>(std::exchange(ref._ptr, nullptr));
     out._block = std::exchange(ref._block, nullptr);
     return out;
   }
 
   template <typename To, typename From>
-  static unique_ref<To> dynamic_unique_cast(unique_ref<From> ref) {
+  static uniqueref<To> dynuniquecast(uniqueref<From> ref) {
     To* ptr = dynamic_cast<To*>(ref._ptr);
     if (!ptr) return nullptr;
-
-    unique_ref<To> out;
+    uniqueref<To> out;
     out._ptr   = ptr;
     ref._ptr   = nullptr;
     out._block = std::exchange(ref._block, nullptr);
-
     return out;
   }
 };
 
 template <typename From, typename To>
-concept statically_castable = requires(From&& from) { static_cast<To>(std::forward_like<From>(from)); };
+concept statcast = requires(From&& from) { static_cast<To>(std::forward_like<From>(from)); };
 
 template <typename To, typename From>
-  requires statically_castable<From*, To*>
-static strong_ref<To> static_strong_cast(strong_ref<From> const& ref) {
-  return ref_cast::static_strong_cast<To>(ref);
+  requires statcast<From*, To*>
+static strongref<To> statstrongcast(strongref<From> const& ref) {
+  return refcast::statstrongcast<To>(ref);
 }
 
 template <typename To, typename From>
-static strong_ref<To> dynamic_strong_cast(strong_ref<From> const& ref) {
-  return ref_cast::dynamic_strong_cast<To>(ref);
+static strongref<To> dynstrongcast(strongref<From> const& ref) {
+  return refcast::dynstrongcast<To>(ref);
 }
 
 template <typename To, typename From>
-  requires statically_castable<From*, To*>
-static unique_ref<To> static_unique_cast(unique_ref<From> ref) {
-  return ref_cast::static_unique_cast<To>(std::move(ref));
+  requires statcast<From*, To*>
+static uniqueref<To> statuniquecast(uniqueref<From> ref) {
+  return refcast::statuniquecast<To>(std::move(ref));
 }
 
 template <typename To, typename From>
-static unique_ref<To> dynamic_unique_cast(unique_ref<From> ref) {
-  return ref_cast::dynamic_unique_cast<To>(std::move(ref));
+static uniqueref<To> dynuniquecast(uniqueref<From> ref) {
+  return refcast::dynuniquecast<To>(std::move(ref));
 }
 
-} // namespace aether
+} // namespace aeth

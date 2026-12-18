@@ -6,56 +6,51 @@
 #include <cstdint>
 #include <string_view>
 
-namespace aether {
+namespace aeth {
 
-constexpr std::string_view gl_vertex_shader_src = R"(
+constexpr std::string_view glvtxshadersrc = R"(
 #version 330 core
-    
-uniform mat3 u_proj;
-layout(location = 0) in vec2 a_pos;
-
+uniform mat3 uproj;
+layout(location = 0) in vec2 apos;
 void main() {
-  vec3 pos = u_proj * vec3(a_pos, 1.0);
+  vec3 pos = uproj * vec3(apos, 1.0);
   gl_Position = vec4(pos.xy, 0.0, 1.0);
 }
 )";
 
-constexpr std::string_view gl_fragment_shader_src = R"(
+constexpr std::string_view glfragshadersrc = R"(
 #version 330 core
-
-uniform vec4 u_color;
-out vec4 o_color;
-
+uniform vec4 ucolor;
+out vec4 ocolor;
 void main() {
-  o_color = u_color;
+  ocolor = ucolor;
 }
 )";
 
-class gl_shader final {
-  friend class gl_program;
+class glshader final {
+  friend class glprog;
 
  public:
-  gl_shader() = default;
+  glshader() = default;
 
-  gl_shader(gl_shader&& other);
-  gl_shader& operator=(gl_shader&& other);
+  glshader(glshader&& other);
+  glshader& operator=(glshader&& other);
 
-  gl_shader(gl_shader const&)            = delete;
-  gl_shader& operator=(gl_shader const&) = delete;
+  glshader(glshader const&)            = delete;
+  glshader& operator=(glshader const&) = delete;
 
-  ~gl_shader();
+  ~glshader();
 
-  static gl_shader create(int type);
+  static glshader create(int type);
 
   void release();
-
-  void set_source(std::string_view src);
+  void setsource(std::string_view src);
   bool compile();
 
  private:
-  gl_shader& _move(gl_shader& other);
+  glshader& _move(glshader& other);
 
   uint32_t _id = 0;
 };
 
-} // namespace aether
+} // namespace aeth

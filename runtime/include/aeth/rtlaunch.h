@@ -3,8 +3,10 @@
 
 #pragma once
 
-#include <aether/export.h>
+#include <aeth/export.h>
 
-namespace aether {
-AETH_EXPORT void runtime_launch();
+namespace aeth {
+
+AETH_EXPORT void rtlaunch();
+
 }

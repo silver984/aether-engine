@@ -5,21 +5,21 @@
 
 #include <cstdint>
 
-namespace aether {
+namespace aeth {
 
-class frame_pacer final {
+class framepacer final {
  public:
-  explicit frame_pacer(uint32_t target_fps);
+  explicit framepacer(uint32_t targetfps);
 
-  void set_target_fps(uint32_t val);
+  void settargetfps(uint32_t val);
   void sync();
   void nap();
 
  private:
-  uint64_t _next_ns;
+  uint64_t _nextns;
   uint64_t _ns;
 
-  uint32_t _target_fps;
+  uint32_t _targetfps;
 };
 
-} // namespace aether
+} // namespace aeth

@@ -7,23 +7,22 @@
   #include <cstdlib>
   #include <print>
 
-namespace aether {
+namespace aeth {
 
-void assertion_failure(char const* expr, char const* msg, std::source_location loc) {
-  constexpr char const* fmt_no_msg = R"([Aether] Assertion failed!
+void assertfail(char const* expr, char const* msg, std::source_location loc) {
+  constexpr char const* fmtnomsg = R"([Aether] Assertion failed!
 Expression: {}
 From: "{}" at line #{})";
-
-  constexpr char const* fmt_msg = R"([Aether] Assertion failed!
+  constexpr char const* fmtmsg   = R"([Aether] Assertion failed!
 Expression: {} ("{}")
 From: "{}" at line #{})";
-
-  if (!msg) std::println(stderr, fmt_no_msg, expr, loc.file_name(), loc.line());
-  else
-    std::println(stderr, fmt_msg, expr, msg, loc.file_name(), loc.line());
-
+  if (!msg) {
+    std::println(stderr, fmtnomsg, expr, loc.file_name(), loc.line());
+  } else {
+    std::println(stderr, fmtmsg, expr, msg, loc.file_name(), loc.line());
+  }
   std::abort();
 }
 
-} // namespace aether
+} // namespace aeth
 #endif // AETH_DBG

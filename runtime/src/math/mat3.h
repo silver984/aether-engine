@@ -9,7 +9,7 @@
 #include <ranges>
 #include <utility>
 
-namespace aether {
+namespace aeth {
 
 class mat3 final {
  public:
@@ -61,7 +61,7 @@ class mat3 final {
     return out;
   }
 
-  constexpr vec2<> transform_point(vec2<> val) const {
+  constexpr vec2<> transformpoint(vec2<> val) const {
     return vec2<>(val.x * (*this)[0, 0] + val.y * (*this)[0, 1] + (*this)[0, 2],
                   val.x * (*this)[1, 0] + val.y * (*this)[1, 1] + (*this)[1, 2]);
   }
@@ -71,7 +71,6 @@ class mat3 final {
   constexpr mat3 operator*(mat3 const& other) const {
     mat3           out;
     constexpr auto range = std::views::iota(0, 3);
-
     for (size_t row : range) {
       for (size_t col : range) {
         float sum{};
@@ -79,7 +78,6 @@ class mat3 final {
         out[row, col] = sum;
       }
     }
-
     return out;
   }
 
@@ -87,4 +85,4 @@ class mat3 final {
   float m_[9]{};
 };
 
-} // namespace aether
+} // namespace aeth

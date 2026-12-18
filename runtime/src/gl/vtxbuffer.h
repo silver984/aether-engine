@@ -6,13 +6,13 @@
 #include "../math/vec2.h"
 #include "../math/vec4.h"
 
-namespace aether {
+namespace aeth {
 
-class gl_vertex_buffer final {
+class glvtxbuffer final {
  public:
  private:
   vec2<> _pos;
   vec4<> _color{1.f};
 };
 
-} // namespace aether
+} // namespace aeth

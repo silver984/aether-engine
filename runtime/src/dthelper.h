@@ -5,18 +5,18 @@
 
 #include <cstdint>
 
-namespace aether {
+namespace aeth {
 
-class delta_time_helper final {
+class dthelper final {
  public:
-  delta_time_helper();
+  dthelper();
 
   void  sample();
   float get() const { return _val; }
 
  private:
-  uint64_t _last_ns;
+  uint64_t _lastns;
   float    _val;
 };
 
-} // namespace aether
+} // namespace aeth

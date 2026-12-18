@@ -8,106 +8,100 @@
 
 #include <utility>
 
-namespace aether {
+namespace aeth {
 
 template <typename T>
-class weak_ref final {
+class weakref final {
   template <typename>
-  friend class self_ref;
+  friend class thisref;
 
  public:
-  weak_ref() = default;
-  weak_ref(std::nullptr_t) {}
+  weakref() = default;
+  weakref(std::nullptr_t) {}
 
-  weak_ref(weak_ref const& ref)
+  weakref(weakref const& ref)
     : _ptr(ref._ptr)
     , _block(ref._block) {
-    _increment_weak_count();
+    _retain();
   }
 
-  weak_ref(weak_ref&& ref) {
+  weakref(weakref&& ref) {
     _ptr   = std::exchange(ref._ptr, nullptr);
     _block = std::exchange(ref._block, nullptr);
   }
 
-  weak_ref(strong_ref<T> const& ref)
+  weakref(strongref<T> const& ref)
     : _ptr(ref._ptr)
     , _block(ref._block) {
-    _increment_weak_count();
+    _retain();
   }
 
   template <std::derived_from<T> U>
-  weak_ref(strong_ref<U> const& ref)
+  weakref(strongref<U> const& ref)
     : _ptr(static_cast<T*>(ref._ptr))
     , _block(ref._block) {
-    _increment_weak_count();
+    _retain();
   }
 
-  ~weak_ref() { detach(); }
+  ~weakref() { detach(); }
 
   void detach() {
     if (!_block) return;
-
-    counted_ref_block* old_block = std::exchange(_block, nullptr);
-    _ptr                         = nullptr;
-
-    if (--old_block->weak_count == 0 && old_block->strong_count == 0) old_block->release_self();
+    countedrefblock* oldblock = std::exchange(_block, nullptr);
+    _ptr                      = nullptr;
+    if (--oldblock->weakcount == 0 && oldblock->strongcount == 0) oldblock->freeself();
   }
 
-  strong_ref<T> construct() const {
-    if (is_expired()) return nullptr;
-
-    strong_ref<T> out;
+  strongref<T> get() const {
+    if (isnull()) return nullptr;
+    strongref<T> out;
     out._ptr   = _ptr;
     out._block = _block;
-    out._increment_strong_count();
-
+    out._retain();
     return out;
   }
 
-  bool is_expired() const { return _block == nullptr || _block->strong_count == 0; }
+  bool isnull() const { return _block == nullptr || _block->strongcount == 0; }
 
-  weak_ref& operator=(weak_ref const& ref) {
+  weakref& operator=(weakref const& ref) {
     if (this == &ref) return *this;
     detach();
     return _copy(ref._ptr, ref._block);
   }
 
-  weak_ref& operator=(weak_ref&& ref) {
+  weakref& operator=(weakref&& ref) {
     if (this == &ref) return *this;
-
     detach();
     _ptr   = std::exchange(ref._ptr, nullptr);
     _block = std::exchange(ref._block, nullptr);
-
     return *this;
   }
 
-  weak_ref& operator=(strong_ref<T> const& ref) {
+  weakref& operator=(strongref<T> const& ref) {
     detach();
     return _copy(ref._ptr, ref._block);
   }
 
   template <std::derived_from<T> U>
-  weak_ref& operator=(strong_ref<U> const& ref) {
+  weakref& operator=(strongref<U> const& ref) {
     detach();
     return _copy(static_cast<T*>(ref._ptr), ref._block);
   }
 
  private:
-  void _increment_weak_count() {
-    if (_block) ++_block->weak_count;
+  void _retain() {
+    if (_block) ++_block->weakcount;
   }
 
-  weak_ref& _copy(T* p, counted_ref_block* b) {
+  weakref& _copy(T* p, countedrefblock* b) {
     _ptr   = p;
     _block = b;
-    _increment_weak_count();
+    _retain();
     return *this;
   }
 
-  T*                 _ptr   = nullptr;
-  counted_ref_block* _block = nullptr;
+  T*               _ptr   = nullptr;
+  countedrefblock* _block = nullptr;
 };
 
-} // namespace aether
+} // namespace aeth

@@ -7,46 +7,46 @@
 
 #include <cstdint>
 
-namespace aether {
+namespace aeth {
 
-struct ref_block {
-  virtual void release_ptr()  = 0;
-  virtual void release_self() = 0;
+struct refblock {
+  virtual void freeptr()  = 0;
+  virtual void freeself() = 0;
 };
 
-struct counted_ref_block : ref_block {
-  uint32_t strong_count;
-  uint32_t weak_count;
+struct countedrefblock : refblock {
+  uint32_t strongcount;
+  uint32_t weakcount;
 };
 
 template <typename ValueType>
-struct strong_ref_block final : counted_ref_block {
-  explicit strong_ref_block(ValueType* p)
+struct strongrefblock final : countedrefblock {
+  explicit strongrefblock(ValueType* p)
     : ptr(p) {}
 
-  void release_ptr() override {
+  void freeptr() override {
     mem::free(ptr);
     ptr = nullptr;
   }
 
-  void release_self() override { mem::free(this); }
+  void freeself() override { mem::free(this); }
 
   ValueType* ptr;
 };
 
 template <typename ValueType>
-struct unique_ref_block final : ref_block {
-  explicit unique_ref_block(ValueType* p)
+struct uniquerefblock final : refblock {
+  explicit uniquerefblock(ValueType* p)
     : ptr(p) {}
 
-  void release_ptr() override {
+  void freeptr() override {
     mem::free(ptr);
     ptr = nullptr;
   }
 
-  void release_self() override { mem::free(this); }
+  void freeself() override { mem::free(this); }
 
   ValueType* ptr;
 };
 
-} // namespace aether
+} // namespace aeth
