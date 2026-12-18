@@ -19,7 +19,7 @@ target_include_directories(
 )
 
 file(GLOB AETHER_SOURCE CONFIGURE_DEPENDS src/*.cxx)
-file(GLOB AETHER_GL_SOURCE CONFIGURE_DEPENDS src/gfx/*.cxx)
+file(GLOB AETHER_GL_SOURCE CONFIGURE_DEPENDS src/gl/*.cxx)
 
 target_sources(
   aether_runtime PRIVATE

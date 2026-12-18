@@ -5,7 +5,7 @@
 #include "assert.h"
 #include "delta_time_helper.h"
 #include "frame_pacer.h"
-#include "gfx/shader.h"
+#include "gl/shader.h"
 #include "math/vec2.h"
 
 #include <glad/glad.h>
@@ -53,40 +53,39 @@ void application::_init() {
   SDL_SetWindowMinimumSize(_sdl_window, window_size.x / 2, window_size.y / 2);
   SDL_SetWindowAspectRatio(_sdl_window, window_size_quot, window_size_quot);
 
-  _sdl_ctx = SDL_GL_CreateContext(_sdl_window);
+  _sdl_gl_ctx = SDL_GL_CreateContext(_sdl_window);
   gladLoadGLLoader(reinterpret_cast<GLADloadproc>(SDL_GL_GetProcAddress));
-  SDL_GL_MakeCurrent(_sdl_window, _sdl_ctx);
+  SDL_GL_MakeCurrent(_sdl_window, _sdl_gl_ctx);
 
   // turn on vsync
   SDL_GL_SetSwapInterval(1);
 
-  {
-    gfx::shader vertex_shader;
-    vertex_shader.construct(GL_VERTEX_SHADER);
-    vertex_shader.set_source(gfx::vertex_shader_src);
+  gl_shader vertex_shader = gl_shader::create(GL_VERTEX_SHADER);
+  vertex_shader.set_source(gl_vertex_shader_src);
 
-    gfx::shader fragment_shader;
-    fragment_shader.construct(GL_FRAGMENT_SHADER);
-    fragment_shader.set_source(gfx::fragment_shader_src);
+  gl_shader fragment_shader = gl_shader::create(GL_FRAGMENT_SHADER);
+  fragment_shader.set_source(gl_fragment_shader_src);
 
-    AETH_ASSERT(vertex_shader.compile());
-    AETH_ASSERT(fragment_shader.compile());
+  AETH_ASSERT(vertex_shader.compile());
+  AETH_ASSERT(fragment_shader.compile());
 
-    _program.construct();
-    _program.attach_shader(vertex_shader);
-    _program.attach_shader(fragment_shader);
+  _gl_program = gl_program::create();
+  _gl_program.attach_shader(vertex_shader);
+  _gl_program.attach_shader(fragment_shader);
 
-    AETH_ASSERT(_program.link());
-  }
+  vertex_shader.release();
+  fragment_shader.release();
+
+  AETH_ASSERT(_gl_program.link());
 
   _is_running   = true;
   _is_minimized = false;
 }
 
 void application::_shutdown() {
-  _program.release();
+  _gl_program.release();
 
-  SDL_GL_DestroyContext(_sdl_ctx);
+  SDL_GL_DestroyContext(_sdl_gl_ctx);
   SDL_DestroyWindow(_sdl_window);
   SDL_Quit();
 }
@@ -109,9 +108,9 @@ void application::_update(float dt) {
 void application::_draw() {
   glClear(GL_COLOR_BUFFER_BIT);
 
-  { gfx::program_guard const _(_program); }
+  { gl_program_guard const gl_prog_guard(_gl_program); }
 
-  SDL_GL_MakeCurrent(_sdl_window, _sdl_ctx);
+  SDL_GL_MakeCurrent(_sdl_window, _sdl_gl_ctx);
   SDL_GL_SwapWindow(_sdl_window);
 }
 

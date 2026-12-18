@@ -20,6 +20,14 @@ class mat3 final {
     return std::forward_like<Self>(self.m_[row * 3 + col]);
   }
 
+  constexpr static mat3 identity() {
+    mat3 out;
+    out[0, 0] = 1.f;
+    out[1, 1] = 1.f;
+    out[2, 2] = 1.f;
+    return out;
+  }
+
   static mat3 rotation(float rad) {
     float const c = std::cos(rad);
     float const s = std::sin(rad);
@@ -67,9 +75,7 @@ class mat3 final {
     for (size_t row : range) {
       for (size_t col : range) {
         float sum{};
-
         for (size_t i : range) sum += (*this)[row, i] * other[i, col];
-
         out[row, col] = sum;
       }
     }
@@ -78,15 +84,7 @@ class mat3 final {
   }
 
  private:
-  // clang-format off
-
-  float m_[9] = {
-    1.f, 0.f, 0.f,
-    0.f, 1.f, 0.f,
-    0.f, 0.f, 1.f
-  };
-
-  // clang-format on
+  float m_[9]{};
 };
 
 } // namespace aether

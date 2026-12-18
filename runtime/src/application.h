@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "gfx/program.h"
+#include "gl/program.h"
 
 #include <SDL3/SDL.h>
 
@@ -30,9 +30,9 @@ class application final {
   void _on_pixel_size_change(SDL_Event const& e);
 
   SDL_Window*   _sdl_window;
-  SDL_GLContext _sdl_ctx;
+  SDL_GLContext _sdl_gl_ctx;
 
-  gfx::program _program;
+  gl_program _gl_program;
 
   bool _is_running;
   bool _is_minimized;
