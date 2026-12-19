@@ -34,7 +34,8 @@ class strongref final {
       _ptr                = ptr;
       _block->strongcount = 1;
       _block->weakcount   = 1; // implicit count
-      if constexpr (requires { typename T::aeth_thisref; }) ptr->_initthisref(*this);
+      if constexpr (requires { typename T::aeth_thisref; })
+        ptr->_initthisref(*this);
     }
   }
 
@@ -60,29 +61,49 @@ class strongref final {
     : _ptr(static_cast<T*>(std::exchange(ref._ptr, nullptr)))
     , _block(std::exchange(ref._block, nullptr)) {}
 
-  ~strongref() { release(); }
+  ~strongref() {
+    release();
+  }
 
   void release() {
-    if (!_block) return;
+    if (!_block)
+      return;
     _ptr                      = nullptr;
     countedrefblock* oldblock = std::exchange(_block, nullptr);
     if (--oldblock->strongcount == 0) {
       oldblock->freeptr();
-      if (--oldblock->weakcount == 0) oldblock->freeself();
+      if (--oldblock->weakcount == 0)
+        oldblock->freeself();
     }
   }
 
-  T* get() const { return _ptr; }
-  T* operator->() const { return get(); }
-  T& operator*() const { return *get(); }
+  T* get() const {
+    return _ptr;
+  }
 
-  std::uint32_t strongcount() const { return _block ? _block->strongcount : 0; }
-  std::uint32_t weakcount() const { return _block ? (_block->weakcount - 1) : 0; }
+  T* operator->() const {
+    return get();
+  }
 
-  explicit operator bool() const { return get() != nullptr; }
+  T& operator*() const {
+    return *get();
+  }
+
+  std::uint32_t strongcount() const {
+    return _block ? _block->strongcount : 0;
+  }
+
+  std::uint32_t weakcount() const {
+    return _block ? (_block->weakcount - 1) : 0;
+  }
+
+  explicit operator bool() const {
+    return get() != nullptr;
+  }
 
   strongref& operator=(strongref const& ref) {
-    if (this != &ref) return _copy(ref);
+    if (this != &ref)
+      return _copy(ref);
     return *this;
   }
 
@@ -92,7 +113,8 @@ class strongref final {
   }
 
   strongref& operator=(strongref&& ref) {
-    if (this != &ref) return _move(ref);
+    if (this != &ref)
+      return _move(ref);
     return *this;
   }
 
@@ -101,8 +123,13 @@ class strongref final {
     return _move(ref);
   }
 
-  bool operator==(std::nullptr_t) const { return get() == nullptr; }
-  bool operator!=(std::nullptr_t) const { return !(*this == nullptr); }
+  bool operator==(std::nullptr_t) const {
+    return get() == nullptr;
+  }
+
+  bool operator!=(std::nullptr_t) const {
+    return !(*this == nullptr);
+  }
 
   template <std::derived_from<T> U>
   bool operator==(strongref<U> const& ref) const {
@@ -116,7 +143,8 @@ class strongref final {
 
  private:
   void _retain() {
-    if (_block) ++_block->strongcount;
+    if (_block)
+      ++_block->strongcount;
   }
 
   template <std::derived_from<T> U>
@@ -140,4 +168,4 @@ class strongref final {
   countedrefblock* _block = nullptr;
 };
 
-} // namespace aeth
+} /* namespace aether */

@@ -23,7 +23,8 @@ struct refcast final {
   template <typename To, typename From>
   static strongref<To> dynstrongcast(strongref<From> const& ref) {
     To* ptr = dynamic_cast<To*>(ref._ptr);
-    if (!ptr) return nullptr;
+    if (!ptr)
+      return nullptr;
     strongref<To> out;
     out._ptr   = ptr;
     out._block = ref._block;
@@ -42,7 +43,8 @@ struct refcast final {
   template <typename To, typename From>
   static uniqueref<To> dynuniquecast(uniqueref<From> ref) {
     To* ptr = dynamic_cast<To*>(ref._ptr);
-    if (!ptr) return nullptr;
+    if (!ptr)
+      return nullptr;
     uniqueref<To> out;
     out._ptr   = ptr;
     ref._ptr   = nullptr;
@@ -76,4 +78,4 @@ static uniqueref<To> dynuniquecast(uniqueref<From> ref) {
   return refcast::dynuniquecast<To>(std::move(ref));
 }
 
-} // namespace aeth
+} /* namespace aether */

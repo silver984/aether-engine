@@ -53,4 +53,4 @@ class glshader final {
   uint32_t _id = 0;
 };
 
-} // namespace aeth
+} /* namespace aether */

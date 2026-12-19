@@ -16,13 +16,12 @@ From: "{}" at line #{})";
   constexpr char const* fmtmsg   = R"([Aether] Assertion failed!
 Expression: {} ("{}")
 From: "{}" at line #{})";
-  if (!msg) {
+  if (!msg)
     std::println(stderr, fmtnomsg, expr, loc.file_name(), loc.line());
-  } else {
+  else
     std::println(stderr, fmtmsg, expr, msg, loc.file_name(), loc.line());
-  }
   std::abort();
 }
 
-} // namespace aeth
-#endif // AETH_DBG
+} /* namespace aether */
+#endif /* AETH_DBG */

@@ -49,7 +49,8 @@ bool glprog::link() {
   int res;
   glGetProgramiv(_id, GL_LINK_STATUS, &res);
 
-  if (res != GL_TRUE) return false;
+  if (res != GL_TRUE)
+    return false;
   return true;
 }
 
@@ -59,4 +60,4 @@ glprog& glprog::_move(glprog& other) {
   return *this;
 }
 
-} // namespace aeth
+} /* namespace aether */

@@ -61,4 +61,4 @@ struct divassign final {
   }
 };
 
-} // namespace aeth
+} /* namespace aether */

@@ -15,4 +15,4 @@ class glvtxbuffer final {
   vec4<> _color{1.f};
 };
 
-} // namespace aeth
+} /* namespace aether */

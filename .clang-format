@@ -19,14 +19,14 @@ AlwaysBreakTemplateDeclarations: Yes
 AlignAfterOpenBracket: Align
 AlignOperands: AlignAfterOperator
 
-AllowShortFunctionsOnASingleLine: InlineOnly
-AllowShortIfStatementsOnASingleLine: Always
-AllowShortLoopsOnASingleLine: true
-AllowShortBlocksOnASingleLine: Always
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: false
 AllowShortCaseLabelsOnASingleLine: true
 AllowShortLambdasOnASingleLine: Empty
-AllowShortEnumsOnASingleLine: true
-AllowShortCompoundRequirementOnASingleLine: true
+AllowShortEnumsOnASingleLine: false
+AllowShortCompoundRequirementOnASingleLine: false
 
 AlignConsecutiveAssignments:
   Enabled: true
@@ -56,3 +56,5 @@ SortIncludes:
   Enabled: true
 
 SpaceAfterCStyleCast: true
+
+FixNamespaceComments: false

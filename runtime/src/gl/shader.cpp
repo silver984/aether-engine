@@ -40,7 +40,8 @@ bool glshader::compile() {
   glCompileShader(_id);
   int res;
   glGetShaderiv(_id, GL_COMPILE_STATUS, &res);
-  if (res != GL_TRUE) return false;
+  if (res != GL_TRUE)
+    return false;
   return true;
 }
 
@@ -50,4 +51,4 @@ glshader& glshader::_move(glshader& other) {
   return *this;
 }
 
-} // namespace aeth
+} /* namespace aether */

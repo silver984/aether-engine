@@ -29,7 +29,9 @@ struct strongrefblock final : countedrefblock {
     ptr = nullptr;
   }
 
-  void freeself() override { mem::free(this); }
+  void freeself() override {
+    mem::free(this);
+  }
 
   ValueType* ptr;
 };
@@ -44,9 +46,11 @@ struct uniquerefblock final : refblock {
     ptr = nullptr;
   }
 
-  void freeself() override { mem::free(this); }
+  void freeself() override {
+    mem::free(this);
+  }
 
   ValueType* ptr;
 };
 
-} // namespace aeth
+} /* namespace aether */

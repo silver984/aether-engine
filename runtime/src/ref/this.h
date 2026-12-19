@@ -26,14 +26,21 @@ class thisref {
   thisref()          = default;
   virtual ~thisref() = default;
 
-  strongref<T> _strongthis() const { return _weak.construct(); }
-  weakref<T>   _weakthis() const { return _weak; }
+  strongref<T> _strongthis() const {
+    return _weak.construct();
+  }
+
+  weakref<T> _weakthis() const {
+    return _weak;
+  }
 
  private:
   /* its important this only gets called once. */
-  void _initthisref(strongref<T> const& val) { _weak = val; }
+  void _initthisref(strongref<T> const& val) {
+    _weak = val;
+  }
 
   weakref<T> mutable _weak;
 };
 
-} // namespace aeth
+} /* namespace aether */

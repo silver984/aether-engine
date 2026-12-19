@@ -32,4 +32,4 @@ void framepacer::nap() {
   _nextns = SDL_GetTicksNS();
 }
 
-} // namespace aeth
+} /* namespace aether */

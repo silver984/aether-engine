@@ -17,4 +17,4 @@ void dthelper::sample() {
   _lastns            = now;
 }
 
-} // namespace aeth
+} /* namespace aether */

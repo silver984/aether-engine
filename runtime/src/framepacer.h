@@ -22,4 +22,4 @@ class framepacer final {
   uint32_t _targetfps;
 };
 
-} // namespace aeth
+} /* namespace aether */

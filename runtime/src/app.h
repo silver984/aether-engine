@@ -43,4 +43,4 @@ class app final {
   bool _ismini;
 };
 
-} // namespace aeth
+} /* namespace aether */

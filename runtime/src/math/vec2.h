@@ -24,14 +24,17 @@ struct vec2 final : vec<vec2, T, 2> {
 
   template <typename Self>
   constexpr decltype(auto) operator[](this Self&& self, size_t i) {
-    if (i == 0) return std::forward_like<Self>(self.x);
+    if (i == 0)
+      return std::forward_like<Self>(self.x);
     return std::forward_like<Self>(self.y);
   }
 
-  constexpr float quotient() const { return static_cast<float>(x) / static_cast<float>(y); }
+  constexpr float quotient() const {
+    return static_cast<float>(x) / static_cast<float>(y);
+  }
 
   T x{};
   T y{};
 };
 
-} // namespace aeth
+} /* namespace aether */

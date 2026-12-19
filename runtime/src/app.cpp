@@ -75,7 +75,7 @@ void app::_initsdl() {
 }
 
 void app::_createsdlwindow() {
-  constexpr vec2<int> size     = vec2<int>(1280, 720);
+  constexpr vec2<int> size(1280, 720);
   constexpr float     sizequot = size.quotient();
   _sdlwindow                   = SDL_CreateWindow("Aether Engine", size.x, size.y, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
   SDL_SetWindowMinimumSize(_sdlwindow, size.x / 2, size.y / 2);
@@ -100,8 +100,7 @@ void app::_pollevents() {
   }
 }
 
-void app::_update(float dt) {
-}
+void app::_update(float dt) {}
 
 void app::_draw() {
   glClear(GL_COLOR_BUFFER_BIT);
@@ -110,15 +109,15 @@ void app::_draw() {
 }
 
 void app::_onpixelsizechange(SDL_Event const& e) {
-  vec2<int> const windowsize = vec2<int>(e.window.data1, e.window.data2);
-  vec2<int>       vpsize     = windowsize;
-  float const     quot       = windowsize.quotient();
-  vpsize.y                   = (int) (windowsize.x / quot);
+  vec2<int> const windowsize(e.window.data1, e.window.data2);
+  vec2<int>       vpsize(windowsize);
+  float const     quot = windowsize.quotient();
+  vpsize.y             = static_cast<int>(windowsize.x / quot);
   if (vpsize.y > windowsize.y) {
-    vpsize.x = (int) (windowsize.y / quot);
+    vpsize.x = static_cast<int>(windowsize.y / quot);
     vpsize.y = windowsize.y;
   }
   glViewport((windowsize.x - vpsize.x) / 2, (windowsize.y - vpsize.y) / 2, vpsize.x, vpsize.y);
 }
 
-} // namespace aeth
+} /* namespace aether */

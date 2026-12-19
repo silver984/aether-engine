@@ -12,11 +12,13 @@ class dthelper final {
   dthelper();
 
   void  sample();
-  float get() const { return _val; }
+  float get() const {
+    return _val;
+  }
 
  private:
   uint64_t _lastns;
   float    _val;
 };
 
-} // namespace aeth
+} /* namespace aether */

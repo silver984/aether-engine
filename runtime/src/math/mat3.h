@@ -66,7 +66,9 @@ class mat3 final {
                   val.x * (*this)[1, 0] + val.y * (*this)[1, 1] + (*this)[1, 2]);
   }
 
-  constexpr vec2<> translation() const { return vec2<>((*this)[0, 2], (*this)[1, 2]); }
+  constexpr vec2<> translation() const {
+    return vec2<>((*this)[0, 2], (*this)[1, 2]);
+  }
 
   constexpr mat3 operator*(mat3 const& other) const {
     mat3           out;
@@ -74,7 +76,8 @@ class mat3 final {
     for (size_t row : range) {
       for (size_t col : range) {
         float sum{};
-        for (size_t i : range) sum += (*this)[row, i] * other[i, col];
+        for (size_t i : range)
+          sum += (*this)[row, i] * other[i, col];
         out[row, col] = sum;
       }
     }
@@ -85,4 +88,4 @@ class mat3 final {
   float m_[9]{};
 };
 
-} // namespace aeth
+} /* namespace aether */

@@ -9,4 +9,4 @@ namespace aeth {
 
 AETH_EXPORT void rtlaunch();
 
-}
+} /* namespace aeth */

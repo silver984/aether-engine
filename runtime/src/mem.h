@@ -26,17 +26,22 @@ class mem final {
 
   template <typename T>
   static void free(T* ptr) {
-    if (!ptr) return;
+    if (!ptr)
+      return;
     delete ptr;
     _heapsize -= sizeof(T);
   }
 
-  static size_t heapsize() { return _heapsize; }
-  static size_t totalheapsize() { return _totalheapsize; }
+  static size_t heapsize() {
+    return _heapsize;
+  }
+  static size_t totalheapsize() {
+    return _totalheapsize;
+  }
 
  private:
   static inline size_t _heapsize;
   static inline size_t _totalheapsize;
 };
 
-} // namespace aeth
+} /* namespace aether */

@@ -29,7 +29,8 @@ class uniqueref final {
   explicit uniqueref(T* ptr) {
     AETH_ASSERTNULL(ptr);
     _block = mem::alloc<uniquerefblock<T>>(ptr);
-    if (_block) _ptr = ptr;
+    if (_block)
+      _ptr = ptr;
   }
 
   uniqueref(uniqueref&& ref)
@@ -41,26 +42,40 @@ class uniqueref final {
     : _ptr(static_cast<T*>(std::exchange(ref._ptr, nullptr)))
     , _block(std::exchange(ref._block, nullptr)) {}
 
-  ~uniqueref() { release(); }
+  ~uniqueref() {
+    release();
+  }
 
   void release() {
-    if (!_block) return;
+    if (!_block)
+      return;
     _ptr               = nullptr;
     refblock* oldblock = std::exchange(_block, nullptr);
     oldblock->freeptr();
     oldblock->freeself();
   }
 
-  T* get() const { return _ptr; }
-  T* operator->() const { return get(); }
-  T& operator*() const { return *get(); }
+  T* get() const {
+    return _ptr;
+  }
 
-  explicit operator bool() const { return get() != nullptr; }
+  T* operator->() const {
+    return get();
+  }
+
+  T& operator*() const {
+    return *get();
+  }
+
+  explicit operator bool() const {
+    return get() != nullptr;
+  }
 
   uniqueref& operator=(uniqueref const&) = delete;
 
   uniqueref& operator=(uniqueref&& ref) {
-    if (this != &ref) return _move(ref);
+    if (this != &ref)
+      return _move(ref);
     return *this;
   }
 
@@ -69,8 +84,13 @@ class uniqueref final {
     return _move(ref);
   }
 
-  bool operator==(std::nullptr_t) const { return get() == nullptr; }
-  bool operator!=(std::nullptr_t) const { return !(*this == nullptr); }
+  bool operator==(std::nullptr_t) const {
+    return get() == nullptr;
+  }
+
+  bool operator!=(std::nullptr_t) const {
+    return !(*this == nullptr);
+  }
 
   template <std::derived_from<T> U>
   bool operator==(uniqueref<U> const& ref) const {
@@ -95,4 +115,4 @@ class uniqueref final {
   refblock* _block = nullptr;
 };
 
-} // namespace aeth
+} /* namespace aether */
