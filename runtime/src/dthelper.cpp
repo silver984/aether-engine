@@ -12,9 +12,9 @@ dthelper::dthelper() {
 }
 
 void dthelper::sample() {
-  uint64_t const now = SDL_GetTicksNS();
-  _val               = (now - _lastns) / 1'000'000'000.f;
-  _lastns            = now;
+  u64 const now = SDL_GetTicksNS();
+  _val          = (now - _lastns) / 1'000'000'000.f;
+  _lastns       = now;
 }
 
 } /* namespace aether */

@@ -7,19 +7,19 @@
 
 namespace aeth {
 
-framepacer::framepacer(uint32_t targetfps) {
+framepacer::framepacer(u32 tarfps) {
   _nextns = SDL_GetTicksNS();
-  settargetfps(targetfps);
+  settargetfps(tarfps);
 }
 
-void framepacer::settargetfps(uint32_t val) {
-  _targetfps = val;
-  _ns        = 1'000'000'000 / _targetfps;
+void framepacer::settargetfps(u32 v) {
+  _tarfps = v;
+  _ns     = 1'000'000'000 / _tarfps;
 }
 
 void framepacer::sync() {
   _nextns += _ns;
-  uint64_t const nsnow = SDL_GetTicksNS();
+  u64 const nsnow = SDL_GetTicksNS();
   if (nsnow < _nextns) {
     SDL_DelayPrecise(_nextns - nsnow);
     return;

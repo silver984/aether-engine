@@ -3,12 +3,15 @@
 
 #pragma once
 
-#include <cstdint>
+#include "../int.h"
+
+#include <glad/glad.h>
+
 #include <string_view>
 
 namespace aeth {
 
-constexpr std::string_view glvtxshadersrc = R"(
+constexpr std::string_view gl_vtxshader_src = R"(
 #version 330 core
 uniform mat3 uproj;
 layout(location = 0) in vec2 apos;
@@ -18,7 +21,7 @@ void main() {
 }
 )";
 
-constexpr std::string_view glfragshadersrc = R"(
+constexpr std::string_view gl_fragshader_src = R"(
 #version 330 core
 uniform vec4 ucolor;
 out vec4 ocolor;
@@ -27,30 +30,37 @@ void main() {
 }
 )";
 
+enum class glshadertype : u32 {
+  non  = 0,
+  vtx  = GL_VERTEX_SHADER,
+  geom = GL_GEOMETRY_SHADER,
+  frag = GL_FRAGMENT_SHADER
+};
+
 class glshader final {
   friend class glprog;
 
  public:
   glshader() = default;
 
-  glshader(glshader&& other);
-  glshader& operator=(glshader&& other);
+  glshader(glshader&& o);
+  glshader& operator=(glshader&& o);
 
   glshader(glshader const&)            = delete;
   glshader& operator=(glshader const&) = delete;
 
   ~glshader();
 
-  static glshader create(int type);
+  static glshader create(glshadertype t);
 
   void release();
-  void setsource(std::string_view src);
+  void src(std::string_view s);
   bool compile();
 
  private:
-  glshader& _move(glshader& other);
+  glshader& _mov(glshader& o);
 
-  uint32_t _id = 0;
+  u32 _id = 0;
 };
 
 } /* namespace aether */

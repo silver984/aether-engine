@@ -3,25 +3,24 @@
 
 #pragma once
 
+#include "../int.h"
 #include "../mem.h"
-
-#include <cstdint>
 
 namespace aeth {
 
-struct refblock {
-  virtual void freeptr()  = 0;
-  virtual void freeself() = 0;
+struct refblk {
+  virtual void freeptr() = 0;
+  virtual void freeblk() = 0;
 };
 
-struct countedrefblock : refblock {
-  uint32_t strongcount;
-  uint32_t weakcount;
+struct countrefblk : refblk {
+  u32 scount;
+  u32 wcount;
 };
 
-template <typename ValueType>
-struct strongrefblock final : countedrefblock {
-  explicit strongrefblock(ValueType* p)
+template <typename ValType>
+struct srefblk final : countrefblk {
+  explicit srefblk(ValType* p)
     : ptr(p) {}
 
   void freeptr() override {
@@ -29,16 +28,16 @@ struct strongrefblock final : countedrefblock {
     ptr = nullptr;
   }
 
-  void freeself() override {
+  void freeblk() override {
     mem::free(this);
   }
 
-  ValueType* ptr;
+  ValType* ptr;
 };
 
-template <typename ValueType>
-struct uniquerefblock final : refblock {
-  explicit uniquerefblock(ValueType* p)
+template <typename ValType>
+struct urefblk final : refblk {
+  explicit urefblk(ValType* p)
     : ptr(p) {}
 
   void freeptr() override {
@@ -46,11 +45,11 @@ struct uniquerefblock final : refblock {
     ptr = nullptr;
   }
 
-  void freeself() override {
+  void freeblk() override {
     mem::free(this);
   }
 
-  ValueType* ptr;
+  ValType* ptr;
 };
 
 } /* namespace aether */

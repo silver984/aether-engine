@@ -44,11 +44,11 @@ void app::_init() {
   /* todo: move this stuff somewhere else. */
   /* maybe `glenv` or something */
   {
-    glshader vtxshader  = glshader::create(GL_VERTEX_SHADER);
-    glshader fragshader = glshader::create(GL_FRAGMENT_SHADER);
+    glshader vtxshader  = glshader::create(glshadertype::vtx);
+    glshader fragshader = glshader::create(glshadertype::frag);
     _glprog             = glprog::create();
-    vtxshader.setsource(glvtxshadersrc);
-    fragshader.setsource(glfragshadersrc);
+    vtxshader.src(gl_vtxshader_src);
+    fragshader.src(gl_fragshader_src);
     AETH_ASSERT(vtxshader.compile() == true);
     AETH_ASSERT(fragshader.compile() == true);
     _glprog.attachshader(vtxshader);

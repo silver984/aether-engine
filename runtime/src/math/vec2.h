@@ -23,10 +23,10 @@ struct vec2 final : vec<vec2, T, 2> {
     , y(yv) {}
 
   template <typename Self>
-  constexpr decltype(auto) operator[](this Self&& self, size_t i) {
+  constexpr decltype(auto) operator[](this Self&& s, size_t i) {
     if (i == 0)
-      return std::forward_like<Self>(self.x);
-    return std::forward_like<Self>(self.y);
+      return std::forward_like<Self>(s.x);
+    return std::forward_like<Self>(s.y);
   }
 
   constexpr float quotient() const {

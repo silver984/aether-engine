@@ -12,70 +12,70 @@ struct refcast final {
   refcast() = delete;
 
   template <typename To, typename From>
-  static strongref<To> statstrongcast(strongref<From> const& ref) {
-    strongref<To> out;
-    out._ptr   = static_cast<To*>(ref._ptr);
-    out._block = ref._block;
-    out._retain();
-    return out;
+  static sref<To> stat_scast(sref<From> const& r) {
+    sref<To> o;
+    o._ptr = static_cast<To*>(r._ptr);
+    o._blk = r._blk;
+    o._retain();
+    return o;
   }
 
   template <typename To, typename From>
-  static strongref<To> dynstrongcast(strongref<From> const& ref) {
-    To* ptr = dynamic_cast<To*>(ref._ptr);
+  static sref<To> dyn_scast(sref<From> const& r) {
+    To* ptr = dynamic_cast<To*>(r._ptr);
     if (!ptr)
       return nullptr;
-    strongref<To> out;
-    out._ptr   = ptr;
-    out._block = ref._block;
-    out._retain();
-    return out;
+    sref<To> o;
+    o._ptr = ptr;
+    o._blk = r._blk;
+    o._retain();
+    return o;
   }
 
   template <typename To, typename From>
-  static uniqueref<To> statuniquecast(uniqueref<From> ref) {
-    uniqueref<To> out;
-    out._ptr   = static_cast<To*>(std::exchange(ref._ptr, nullptr));
-    out._block = std::exchange(ref._block, nullptr);
-    return out;
+  static uref<To> stat_ucast(uref<From> r) {
+    uref<To> o;
+    o._ptr = static_cast<To*>(std::exchange(r._ptr, nullptr));
+    o._blk = std::exchange(r._blk, nullptr);
+    return o;
   }
 
   template <typename To, typename From>
-  static uniqueref<To> dynuniquecast(uniqueref<From> ref) {
-    To* ptr = dynamic_cast<To*>(ref._ptr);
+  static uref<To> dyn_ucast(uref<From> r) {
+    To* ptr = dynamic_cast<To*>(r._ptr);
     if (!ptr)
       return nullptr;
-    uniqueref<To> out;
-    out._ptr   = ptr;
-    ref._ptr   = nullptr;
-    out._block = std::exchange(ref._block, nullptr);
-    return out;
+    uref<To> o;
+    o._ptr = ptr;
+    r._ptr = nullptr;
+    o._blk = std::exchange(r._blk, nullptr);
+    return o;
   }
 };
 
 template <typename From, typename To>
-concept statcast = requires(From&& from) { static_cast<To>(std::forward_like<From>(from)); };
+concept statcast = requires(From&& f) { static_cast<To>(std::forward_like<From>(f)); };
 
 template <typename To, typename From>
   requires statcast<From*, To*>
-static strongref<To> statstrongcast(strongref<From> const& ref) {
-  return refcast::statstrongcast<To>(ref);
+static sref<To> stat_scast(sref<From> const& r) {
+  return refcast::stat_scast<To>(r);
 }
 
 template <typename To, typename From>
-static strongref<To> dynstrongcast(strongref<From> const& ref) {
-  return refcast::dynstrongcast<To>(ref);
+static sref<To> dyn_scast(sref<From> const& r) {
+  return refcast::dyn_scast<To>(r);
 }
 
 template <typename To, typename From>
   requires statcast<From*, To*>
-static uniqueref<To> statuniquecast(uniqueref<From> ref) {
-  return refcast::statuniquecast<To>(std::move(ref));
+static uref<To> stat_ucast(uref<From> r) {
+  return refcast::stat_ucast<To>(std::move(r));
 }
 
 template <typename To, typename From>
-static uniqueref<To> dynuniquecast(uniqueref<From> ref) {
-  return refcast::dynuniquecast<To>(std::move(ref));
+static uref<To> dyn_ucast(uref<From> r) {
+  return refcast::dyn_ucast<To>(std::move(r));
 }
 
 } /* namespace aether */

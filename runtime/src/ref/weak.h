@@ -11,107 +11,107 @@
 namespace aeth {
 
 template <typename T>
-class weakref final {
+class wref final {
   template <typename>
   friend class thisref;
 
  public:
-  weakref() = default;
-  weakref(std::nullptr_t) {}
+  wref() = default;
+  wref(std::nullptr_t) {}
 
-  weakref(weakref const& ref)
-    : _ptr(ref._ptr)
-    , _block(ref._block) {
+  wref(wref const& r)
+    : _ptr(r._ptr)
+    , _blk(r._blk) {
     _retain();
   }
 
-  weakref(weakref&& ref) {
-    _ptr   = std::exchange(ref._ptr, nullptr);
-    _block = std::exchange(ref._block, nullptr);
+  wref(wref&& r) {
+    _ptr = std::exchange(r._ptr, nullptr);
+    _blk = std::exchange(r._blk, nullptr);
   }
 
-  weakref(strongref<T> const& ref)
-    : _ptr(ref._ptr)
-    , _block(ref._block) {
+  wref(sref<T> const& r)
+    : _ptr(r._ptr)
+    , _blk(r._blk) {
     _retain();
   }
 
   template <std::derived_from<T> U>
-  weakref(strongref<U> const& ref)
-    : _ptr(static_cast<T*>(ref._ptr))
-    , _block(ref._block) {
+  wref(sref<U> const& r)
+    : _ptr(static_cast<T*>(r._ptr))
+    , _blk(r._blk) {
     _retain();
   }
 
-  ~weakref() {
+  ~wref() {
     detach();
   }
 
   void detach() {
-    if (!_block)
+    if (!_blk)
       return;
-    countedrefblock* oldblock = std::exchange(_block, nullptr);
-    _ptr                      = nullptr;
-    if (--oldblock->weakcount == 0 && oldblock->strongcount == 0)
-      oldblock->freeself();
+    countrefblk* oldblk = std::exchange(_blk, nullptr);
+    _ptr                = nullptr;
+    if (--oldblk->wcount == 0 && oldblk->scount == 0)
+      oldblk->freeblk();
   }
 
-  strongref<T> get() const {
+  sref<T> get() const {
     if (isnull())
       return nullptr;
-    strongref<T> out;
-    out._ptr   = _ptr;
-    out._block = _block;
+    sref<T> out;
+    out._ptr = _ptr;
+    out._blk = _blk;
     out._retain();
     return out;
   }
 
   bool isnull() const {
-    return _block == nullptr || _block->strongcount == 0;
+    return _blk == nullptr || _blk->scount == 0;
   }
 
-  weakref& operator=(weakref const& ref) {
-    if (this == &ref)
+  wref& operator=(wref const& r) {
+    if (this == &r)
       return *this;
     detach();
-    return _copy(ref._ptr, ref._block);
+    return _cpy(r._ptr, r._blk);
   }
 
-  weakref& operator=(weakref&& ref) {
-    if (this == &ref)
+  wref& operator=(wref&& r) {
+    if (this == &r)
       return *this;
     detach();
-    _ptr   = std::exchange(ref._ptr, nullptr);
-    _block = std::exchange(ref._block, nullptr);
+    _ptr = std::exchange(r._ptr, nullptr);
+    _blk = std::exchange(r._blk, nullptr);
     return *this;
   }
 
-  weakref& operator=(strongref<T> const& ref) {
+  wref& operator=(sref<T> const& r) {
     detach();
-    return _copy(ref._ptr, ref._block);
+    return _cpy(r._ptr, r._blk);
   }
 
   template <std::derived_from<T> U>
-  weakref& operator=(strongref<U> const& ref) {
+  wref& operator=(sref<U> const& r) {
     detach();
-    return _copy(static_cast<T*>(ref._ptr), ref._block);
+    return _cpy(static_cast<T*>(r._ptr), r._blk);
   }
 
  private:
   void _retain() {
-    if (_block)
-      ++_block->weakcount;
+    if (_blk)
+      ++_blk->wcount;
   }
 
-  weakref& _copy(T* p, countedrefblock* b) {
-    _ptr   = p;
-    _block = b;
+  wref& _cpy(T* p, countrefblk* b) {
+    _ptr = p;
+    _blk = b;
     _retain();
     return *this;
   }
 
-  T*               _ptr   = nullptr;
-  countedrefblock* _block = nullptr;
+  T*           _ptr = nullptr;
+  countrefblk* _blk = nullptr;
 };
 
 } /* namespace aether */

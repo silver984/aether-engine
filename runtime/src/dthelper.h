@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include <cstdint>
+#include "int.h"
 
 namespace aeth {
 
@@ -11,14 +11,16 @@ class dthelper final {
  public:
   dthelper();
 
-  void  sample();
+  void sample();
+
   float get() const {
     return _val;
   }
 
  private:
-  uint64_t _lastns;
-  float    _val;
+  u64 _lastns;
+
+  float _val;
 };
 
 } /* namespace aether */

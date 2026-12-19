@@ -10,9 +10,9 @@ namespace aeth {
 template <typename T>
 class thisref {
   template <typename>
-  friend class strongref;
+  friend class sref;
   template <typename>
-  friend class weakref;
+  friend class wref;
 
  public:
   using aeth_thisref = void;
@@ -26,21 +26,21 @@ class thisref {
   thisref()          = default;
   virtual ~thisref() = default;
 
-  strongref<T> _strongthis() const {
-    return _weak.construct();
+  sref<T> _sthis() const {
+    return _w.get();
   }
 
-  weakref<T> _weakthis() const {
-    return _weak;
+  wref<T> _wthis() const {
+    return _w;
   }
 
  private:
   /* its important this only gets called once. */
-  void _initthisref(strongref<T> const& val) {
-    _weak = val;
+  void _initthisref(sref<T> const& s) {
+    _w = s;
   }
 
-  weakref<T> mutable _weak;
+  wref<T> mutable _w;
 };
 
 } /* namespace aether */

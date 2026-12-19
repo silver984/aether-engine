@@ -14,45 +14,45 @@
 namespace aeth {
 
 template <typename T>
-class uniqueref final {
+class uref final {
   template <typename>
-  friend class uniqueref;
+  friend class uref;
   friend class refcast;
 
  public:
-  uniqueref() = default;
-  uniqueref(std::nullptr_t) {}
-  uniqueref(uniqueref const&) = delete;
+  uref() = default;
+  uref(std::nullptr_t) {}
+  uref(uref const&) = delete;
 
-  /* caller is responsible for raw ptr allocation. */
+  /* caller is responsible for raw r allocation. */
   /* constructor may fail to allocate the block, check using the boolean operator. */
-  explicit uniqueref(T* ptr) {
+  explicit uref(T* ptr) {
     AETH_ASSERTNULL(ptr);
-    _block = mem::alloc<uniquerefblock<T>>(ptr);
-    if (_block)
+    _blk = mem::alloc<urefblk<T>>(ptr);
+    if (_blk)
       _ptr = ptr;
   }
 
-  uniqueref(uniqueref&& ref)
-    : _ptr(std::exchange(ref._ptr, nullptr))
-    , _block(std::exchange(ref._block, nullptr)) {}
+  uref(uref&& r)
+    : _ptr(std::exchange(r._ptr, nullptr))
+    , _blk(std::exchange(r._blk, nullptr)) {}
 
   template <std::derived_from<T> U>
-  uniqueref(uniqueref<U>&& ref)
-    : _ptr(static_cast<T*>(std::exchange(ref._ptr, nullptr)))
-    , _block(std::exchange(ref._block, nullptr)) {}
+  uref(uref<U>&& r)
+    : _ptr(static_cast<T*>(std::exchange(r._ptr, nullptr)))
+    , _blk(std::exchange(r._blk, nullptr)) {}
 
-  ~uniqueref() {
+  ~uref() {
     release();
   }
 
   void release() {
-    if (!_block)
+    if (!_blk)
       return;
-    _ptr               = nullptr;
-    refblock* oldblock = std::exchange(_block, nullptr);
-    oldblock->freeptr();
-    oldblock->freeself();
+    _ptr           = nullptr;
+    refblk* oldblk = std::exchange(_blk, nullptr);
+    oldblk->freeptr();
+    oldblk->freeblk();
   }
 
   T* get() const {
@@ -71,17 +71,17 @@ class uniqueref final {
     return get() != nullptr;
   }
 
-  uniqueref& operator=(uniqueref const&) = delete;
+  uref& operator=(uref const&) = delete;
 
-  uniqueref& operator=(uniqueref&& ref) {
-    if (this != &ref)
-      return _move(ref);
+  uref& operator=(uref&& r) {
+    if (this != &r)
+      return _mov(r);
     return *this;
   }
 
   template <std::derived_from<T> U>
-  uniqueref& operator=(uniqueref<U>&& ref) {
-    return _move(ref);
+  uref& operator=(uref<U>&& r) {
+    return _mov(r);
   }
 
   bool operator==(std::nullptr_t) const {
@@ -93,26 +93,26 @@ class uniqueref final {
   }
 
   template <std::derived_from<T> U>
-  bool operator==(uniqueref<U> const& ref) const {
-    return get() == ref.get();
+  bool operator==(uref<U> const& r) const {
+    return get() == r.get();
   }
 
   template <std::derived_from<T> U>
-  bool operator!=(uniqueref<U> const& ref) const {
-    return !(*this == ref);
+  bool operator!=(uref<U> const& r) const {
+    return !(*this == r);
   }
 
  private:
   template <std::derived_from<T> U>
-  uniqueref& _move(uniqueref<U>& ref) {
+  uref& _mov(uref<U>& r) {
     release();
-    _ptr   = static_cast<T*>(std::exchange(ref._ptr, nullptr));
-    _block = std::exchange(ref._block, nullptr);
+    _ptr = static_cast<T*>(std::exchange(r._ptr, nullptr));
+    _blk = std::exchange(r._blk, nullptr);
     return *this;
   }
 
-  T*        _ptr   = nullptr;
-  refblock* _block = nullptr;
+  T*      _ptr = nullptr;
+  refblk* _blk = nullptr;
 };
 
 } /* namespace aether */

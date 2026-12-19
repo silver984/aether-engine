@@ -3,23 +3,23 @@
 
 #pragma once
 
-#include <cstdint>
+#include "int.h"
 
 namespace aeth {
 
 class framepacer final {
  public:
-  explicit framepacer(uint32_t targetfps);
+  explicit framepacer(u32 tarfps);
 
-  void settargetfps(uint32_t val);
+  void settargetfps(u32 v);
   void sync();
   void nap();
 
  private:
-  uint64_t _nextns;
-  uint64_t _ns;
+  u64 _nextns;
+  u64 _ns;
 
-  uint32_t _targetfps;
+  u32 _tarfps;
 };
 
 } /* namespace aether */

@@ -3,9 +3,8 @@
 
 #pragma once
 
+#include "../int.h"
 #include "shader.h"
-
-#include <cstdint>
 
 namespace aeth {
 
@@ -15,8 +14,8 @@ class glprog final {
  public:
   glprog() = default;
 
-  glprog(glprog&& other);
-  glprog& operator=(glprog&& other);
+  glprog(glprog&& o);
+  glprog& operator=(glprog&& o);
 
   glprog(glprog const&)            = delete;
   glprog& operator=(glprog const&) = delete;
@@ -34,9 +33,9 @@ class glprog final {
   bool link();
 
  private:
-  glprog& _move(glprog& other);
+  glprog& _mov(glprog& o);
 
-  uint32_t _id = 0;
+  u32 _id = 0;
 };
 
-} /* namespace aether */ 
+} /* namespace aether */

@@ -2,6 +2,7 @@
 /* SPDX-License-Identifier: GPL-3.0 */
 
 #include "prog.h"
+#include "../assert.h"
 
 #include <glad/glad.h>
 
@@ -9,12 +10,12 @@
 
 namespace aeth {
 
-glprog::glprog(glprog&& other) {
-  _move(other);
+glprog::glprog(glprog&& o) {
+  _mov(o);
 }
 
-glprog& glprog::operator=(glprog&& other) {
-  return _move(other);
+glprog& glprog::operator=(glprog&& o) {
+  return _mov(o);
 }
 
 glprog::~glprog() {
@@ -22,9 +23,9 @@ glprog::~glprog() {
 }
 
 glprog glprog::create() {
-  glprog out;
-  out._id = glCreateProgram();
-  return out;
+  glprog o;
+  o._id = glCreateProgram();
+  return o;
 }
 
 void glprog::release() {
@@ -32,10 +33,14 @@ void glprog::release() {
 }
 
 void glprog::attachshader(glshader const& s) {
+  AETH_ASSERTMSG(this->_id != 0, "Attempted to attach glshader to invalid glprog.");
+  AETH_ASSERTMSG(s._id != 0, "Attempted to attach invalid glshader to glprog.");
   glAttachShader(_id, s._id);
 }
 
 void glprog::detachshader(glshader const& s) {
+  AETH_ASSERTMSG(this->_id != 0, "Attempted to detach glshader from invalid glprog.");
+  AETH_ASSERTMSG(s._id != 0, "Attempted to detach invalid glshader from glprog.");
   glDetachShader(_id, s._id);
 }
 
@@ -44,19 +49,18 @@ void glprog::equip() {
 }
 
 bool glprog::link() {
+  AETH_ASSERTMSG(this->_id != 0, "Attempted to link invalid glprog.");
   glLinkProgram(_id);
-
-  int res;
+  int res{};
   glGetProgramiv(_id, GL_LINK_STATUS, &res);
-
   if (res != GL_TRUE)
     return false;
   return true;
 }
 
-glprog& glprog::_move(glprog& other) {
+glprog& glprog::_mov(glprog& o) {
   release();
-  _id = std::exchange(other._id, 0);
+  _id = std::exchange(o._id, 0);
   return *this;
 }
 
