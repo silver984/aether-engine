@@ -16,16 +16,16 @@ uniform mat3 uproj;
 
 layout(location = 0) in vec2 apos;
 layout(location = 1) in vec2 atexuv;
-layout(location = 2) in vec2 acolor;
+layout(location = 2) in vec4 acolor;
 
 out vec2 vtxtexuv;
 out vec4 vtxcolor;
 
 void main() {
-  vec3 pos = uniproj * vec3(attrpos, 1.0);
+  vec3 pos = uproj * vec3(apos, 1.0);
   gl_Position = vec4(pos.xy, 0.0, 1.0);
-  vtxtexuv = texuv;
-  vtxtexuv = color;
+  vtxtexuv = atexuv;
+  vtxcolor = acolor;
 }
 )";
 
@@ -40,7 +40,7 @@ in vec4 vtxcolor;
 out vec4 fragcolor;
 
 void main() {
-  fragcolor = texture(utex, vtxtexuv) * vtxcolor;
+  fragcolor = texture(usampler, vtxtexuv) * vtxcolor;
 }
 )";
 

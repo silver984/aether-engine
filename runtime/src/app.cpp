@@ -51,12 +51,12 @@ void app::_init() {
   _prog.attach(vtxshader);
   _prog.attach(fragshader);
   _prog.link();
-  _uproj       = gluni::from(_prog, "uprog");
+  _uproj       = gluni::from(_prog, "uproj");
   _usampler    = gluni::from(_prog, "usampler");
   glvtx vtxs[] = {
     {.pos = vec2<>(100.f, 0.f),   .texuv = vec2<>(0.5f, 1.f), .color = vec4<>(1.f, 0.f, 0.f, 1.f)},
-    {.pos = vec2<>(0.f,   400.f), .texuv = vec2<>(0.f,  0.f), .color = vec4<>(0.f, 1.f, 0.f, 1.f)},
-    {.pos = vec2<>(200.f, 400.f), .texuv = vec2<>(1.f,  0.f), .color = vec4<>(0.f, 0.f, 1.f, 1.f)}
+    {.pos = vec2<>(0.f,   200.f), .texuv = vec2<>(0.f,  0.f), .color = vec4<>(0.f, 1.f, 0.f, 1.f)},
+    {.pos = vec2<>(200.f, 200.f), .texuv = vec2<>(1.f,  0.f), .color = vec4<>(0.f, 0.f, 1.f, 1.f)}
   };
   vec4<u8> color(255, 255, 255, 255);
   _vao         = glvtxarr::gen();
@@ -70,6 +70,7 @@ void app::_init() {
     _whitetex.spec(reinterpret_cast<u8*>(&color), vec2<size_t>(1, 1), GL_RGBA8, GL_RGBA);
     _whitetex.setfilter(GL_NEAREST);
   }
+  glViewport(0, 0, 1280, 720);
   glClearColor(0.f, 0.f, 0.f, 1.f);
   _isrunning = true;
   _ismini    = false;

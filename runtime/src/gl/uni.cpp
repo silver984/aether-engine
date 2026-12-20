@@ -14,7 +14,7 @@ gluni gluni::from(glprog const& p, std::string_view s) {
 }
 
 void gluni::mat3fv(mat3 const& o) {
-  glUniformMatrix3fv(_loc, 1, GL_FALSE, o.data());
+  glUniformMatrix3fv(_loc, 1, GL_TRUE, o.data());
 }
 
 void gluni::uni4f(vec4<> o) {

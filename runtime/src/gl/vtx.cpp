@@ -31,7 +31,7 @@ glvtxbuf glvtxbuf::gen() {
 
 void glvtxbuf::upload(std::span<glvtx> vtxs) {
   int curbound{};
-  glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &curbound);
+  glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &curbound);
   if (curbound != _id)
     return;
   glBufferData(GL_ARRAY_BUFFER, vtxs.size_bytes(), vtxs.data(), GL_STATIC_DRAW);

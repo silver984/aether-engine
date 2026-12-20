@@ -45,7 +45,7 @@ bool glprog::link() {
   glLinkProgram(_id);
   int res{};
   glGetProgramiv(_id, GL_LINK_STATUS, &res);
-  return res = GL_TRUE;
+  return res == GL_TRUE;
 }
 
 void glprog::release() {
