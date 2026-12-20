@@ -4,6 +4,10 @@
 #pragma once
 
 #include "gl/prog.h"
+#include "gl/tex.h"
+#include "gl/uni.h"
+#include "gl/vtx.h"
+#include "math/mat3.h"
 
 #include <SDL3/SDL.h>
 
@@ -34,13 +38,19 @@ class app final {
 
   void _onpixelsizechange(SDL_Event const& e);
 
-  SDL_Window*   _sdlwindow;
-  SDL_GLContext _sdlglctx;
+  SDL_Window*   _sdlwindow = nullptr;
+  SDL_GLContext _sdlglctx  = nullptr;
 
-  glprog _glprog;
+  glprog   _prog;
+  glvtxarr _vao;
+  gluni    _uproj;
+  gluni    _usampler;
+  gltex    _whitetex;
 
-  bool _isrunning;
-  bool _ismini;
+  mat3 _proj = mat3::iden();
+
+  bool _isrunning = false;
+  bool _ismini    = false;
 };
 
 } /* namespace aether */

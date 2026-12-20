@@ -108,7 +108,7 @@ class vec {
 
   template <typename Self, typename Other>
     requires samecap_vectype<Self, Other>
-  constexpr explicit operator Other(this Self const& s) {
+  constexpr operator Other(this Self const& s) {
     Other out;
     for (size_t i : _range)
       out[i] = static_cast<typename Other::valtype>(s[i]);

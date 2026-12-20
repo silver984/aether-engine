@@ -9,33 +9,41 @@
 namespace aeth {
 
 class glprog final {
-  friend class glprogguard;
 
  public:
-  glprog() = default;
-
+  glprog()              = default;
+  glprog(glprog const&) = delete;
   glprog(glprog&& o);
-  glprog& operator=(glprog&& o);
-
-  glprog(glprog const&)            = delete;
-  glprog& operator=(glprog const&) = delete;
 
   ~glprog();
+
+  glprog& operator=(glprog const&) = delete;
+  glprog& operator=(glprog&& o);
 
   static glprog create();
 
   void release();
-  void attachshader(glshader const& s);
-  void detachshader(glshader const& s);
-  void equip();
-  void unequip();
+  void attach(glshader const& s);
+  void detach(glshader const& s);
 
   bool link();
 
  private:
   glprog& _mov(glprog& o);
 
-  u32 _id = 0;
+  u32 _id{};
+
+  friend class glprog_usegrd;
+  friend class gluni;
+};
+
+class glprog_usegrd final {
+ public:
+  glprog_usegrd(glprog const& p);
+  ~glprog_usegrd();
+
+ private:
+  int _prev{};
 };
 
 } /* namespace aether */

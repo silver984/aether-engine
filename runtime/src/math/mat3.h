@@ -47,7 +47,7 @@ class mat3 final {
     return o;
   }
 
-  constexpr static mat3 translation(vec2<> v) {
+  constexpr static mat3 translate(vec2<> v) {
     mat3 o;
     o[0, 2] = v.x;
     o[1, 2] = v.y;
@@ -61,12 +61,30 @@ class mat3 final {
     return o;
   }
 
+  constexpr static mat3 orthoproj(vec2<> v) {
+    mat3 o;
+    o[0, 0] = 2.f / v.x;
+    o[1, 1] = -2.f / v.y;
+    o[0, 2] = -1.f;
+    o[1, 2] = 1.f;
+    o[2, 2] = 1.f;
+    return o;
+  }
+
   constexpr vec2<> transform(vec2<> v) const {
     return vec2<>(v.x * (*this)[0, 0] + v.y * (*this)[0, 1] + (*this)[0, 2], v.x * (*this)[1, 0] + v.y * (*this)[1, 1] + (*this)[1, 2]);
   }
 
-  constexpr vec2<> translation() const {
+  constexpr vec2<> translate() const {
     return vec2<>((*this)[0, 2], (*this)[1, 2]);
+  }
+
+  constexpr float* data() {
+    return _m;
+  }
+
+  constexpr float const* data() const {
+    return _m;
   }
 
   constexpr mat3 operator*(mat3 const& m) const {

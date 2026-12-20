@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0
 
 add_library(aeth_runtime SHARED)
-set_target_properties(aeth_runtime PROPERTIES OUTPUT_NAME "aeth-rt")
+set_target_properties(aeth_runtime PROPERTIES OUTPUT_NAME "runtime")
 
 include(GenerateExportHeader)
 
