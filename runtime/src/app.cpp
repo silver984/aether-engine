@@ -1,8 +1,5 @@
-/**
- * @b app.cpp
- * @author silver984 (https://github.com/silver984)
- * @copyright Copyright (c) 2026 silver984. Licensed under the GPL-3.0 License.
- */
+/* Copyright (c) 2026 silver984 (https://github.com/silver984) */
+/* SPDX-License-Identifier: GPL-3.0 */
 
 #include "app.h"
 #include "dthelper.h"
