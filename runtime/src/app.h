@@ -7,6 +7,7 @@
 #include "gl/tex.h"
 #include "gl/uni.h"
 #include "gl/vtx.h"
+#include "logsys.h"
 #include "math/mat3.h"
 
 #include <SDL3/SDL.h>
@@ -38,8 +39,12 @@ class app final {
 
   void _onpixelsizechange(SDL_Event const& e);
 
-  SDL_Window*   _sdlwindow = nullptr;
-  SDL_GLContext _sdlglctx  = nullptr;
+  SDL_Window* _sdlwindow = nullptr;
+
+  /* todo: move gl stuff away */
+  SDL_GLContext _sdlglctx = nullptr;
+
+  logsys _logger;
 
   glprog   _prog;
   glvtxarr _vao;

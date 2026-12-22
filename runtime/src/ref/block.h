@@ -14,8 +14,8 @@ struct refblk {
 };
 
 struct countrefblk : refblk {
-  u32 scount;
-  u32 wcount;
+  u64 scount;
+  u64 wcount;
 };
 
 template <typename ValType>

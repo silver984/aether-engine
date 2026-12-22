@@ -2,7 +2,7 @@
 /* SPDX-License-Identifier: GPL-3.0 */
 
 #include "../math/mat3.h"
-#include "../math/vec4.h"
+#include "../math/vec.h"
 #include "prog.h"
 
 #include <string_view>
@@ -16,7 +16,7 @@ class gluni final {
   static gluni from(glprog const& p, std::string_view s);
 
   void mat3fv(mat3 const& o);
-  void uni4f(vec4<> o);
+  void uni4f(vec4f o);
   void uni1i(int o);
 
  private:

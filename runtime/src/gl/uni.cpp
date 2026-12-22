@@ -17,8 +17,8 @@ void gluni::mat3fv(mat3 const& o) {
   glUniformMatrix3fv(_loc, 1, GL_TRUE, o.data());
 }
 
-void gluni::uni4f(vec4<> o) {
-  glUniform4f(_loc, o.w, o.x, o.y, o.z);
+void gluni::uni4f(vec4f o) {
+  glUniform4f(_loc, o[0], o[1], o[2], o[3]);
 }
 
 void gluni::uni1i(int o) {

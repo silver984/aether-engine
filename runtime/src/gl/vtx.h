@@ -2,17 +2,16 @@
 /* SPDX-License-Identifier: GPL-3.0 */
 
 #include "../int.h"
-#include "../math/vec2.h"
-#include "../math/vec4.h"
+#include "../math/vec.h"
 
 #include <span>
 
 namespace aeth {
 
 struct glvtx {
-  vec2<> pos;
-  vec2<> texuv;
-  vec4<> color;
+  vec2f pos;
+  vec2f texuv;
+  vec4f color;
 };
 
 class glvtxbuf final {
@@ -28,24 +27,20 @@ class glvtxbuf final {
 
   static glvtxbuf gen();
 
-  void upload(std::span<glvtx> vtxs);
+  void upload(std::span<glvtx const> vtxs);
+
+  void bind();
+  void unbind();
+
   void release();
 
  private:
   glvtxbuf& _mov(glvtxbuf& o);
 
+  u32 _curbound() const;
+
   u32 _id{};
-
-  friend class glvtxbuf_bindgrd;
-};
-
-class glvtxbuf_bindgrd final {
- public:
-  glvtxbuf_bindgrd(glvtxbuf& o);
-  ~glvtxbuf_bindgrd();
-
- private:
-  int _prev{};
+  u32 _prevbound{};
 };
 
 class glvtxarr final {
@@ -61,23 +56,17 @@ class glvtxarr final {
 
   static glvtxarr gen();
 
+  void bind();
+  void unbind();
   void release();
 
  private:
   glvtxarr& _mov(glvtxarr& o);
 
+  u32 _curbound() const;
+
   u32 _id{};
-
-  friend class glvtxarr_bindgrd;
-};
-
-class glvtxarr_bindgrd final {
- public:
-  glvtxarr_bindgrd(glvtxarr const& o);
-  ~glvtxarr_bindgrd();
-
- private:
-  int _prev{};
+  u32 _prevbound{};
 };
 
 } /* namespace aeth */

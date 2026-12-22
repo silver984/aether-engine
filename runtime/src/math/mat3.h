@@ -3,7 +3,8 @@
 
 #pragma once
 
-#include "vec2.h"
+#include "../int.h"
+#include "vec.h"
 
 #include <cmath>
 #include <ranges>
@@ -16,8 +17,8 @@ class mat3 final {
   constexpr mat3() = default;
 
   template <typename Self>
-  constexpr decltype(auto) operator[](this Self&& s, size_t row, size_t col) {
-    return std::forward_like<Self>(s._m[row * 3 + col]);
+  constexpr decltype(auto) operator[](this Self&& s, u64 row, u64 col) {
+    return std::forward_like<Self>(s._m[(row * 3) + col]);
   }
 
   constexpr static mat3 iden() {
@@ -39,44 +40,44 @@ class mat3 final {
     return o;
   }
 
-  static mat3 skewrad(vec2<> v) {
-    vec2<> const t(std::tan(v.x), std::tan(v.y));
-    mat3         o;
-    o[0, 1] = t.x;
-    o[1, 0] = t.y;
+  static mat3 skewrad(vec2f v) {
+    vec2f const t(std::tan(v[0]), std::tan(v[1]));
+    mat3        o;
+    o[0, 1] = t[0];
+    o[1, 0] = t[1];
     return o;
   }
 
-  constexpr static mat3 translate(vec2<> v) {
+  constexpr static mat3 translate(vec2f v) {
     mat3 o;
-    o[0, 2] = v.x;
-    o[1, 2] = v.y;
+    o[0, 2] = v[0];
+    o[1, 2] = v[1];
     return o;
   }
 
-  constexpr static mat3 scale(vec2<> v) {
+  constexpr static mat3 scale(vec2f v) {
     mat3 o;
-    o[0, 0] = v.x;
-    o[1, 1] = v.y;
+    o[0, 0] = v[0];
+    o[1, 1] = v[1];
     return o;
   }
 
-  constexpr static mat3 orthoproj(vec2<> v) {
+  constexpr static mat3 orthoproj(vec2f v) {
     mat3 o;
-    o[0, 0] = 2.f / v.x;
-    o[1, 1] = -2.f / v.y;
+    o[0, 0] = 2.f / v[0];
+    o[1, 1] = -2.f / v[1];
     o[0, 2] = -1.f;
     o[1, 2] = 1.f;
     o[2, 2] = 1.f;
     return o;
   }
 
-  constexpr vec2<> transform(vec2<> v) const {
-    return vec2<>(v.x * (*this)[0, 0] + v.y * (*this)[0, 1] + (*this)[0, 2], v.x * (*this)[1, 0] + v.y * (*this)[1, 1] + (*this)[1, 2]);
+  constexpr vec2f transform(vec2f v) const {
+    return vec2f(v[0] * (*this)[0, 0] + v[1] * (*this)[0, 1] + (*this)[0, 2], v[0] * (*this)[1, 0] + v[1] * (*this)[1, 1] + (*this)[1, 2]);
   }
 
-  constexpr vec2<> translate() const {
-    return vec2<>((*this)[0, 2], (*this)[1, 2]);
+  constexpr vec2f translate() const {
+    return vec2f((*this)[0, 2], (*this)[1, 2]);
   }
 
   constexpr float* data() {

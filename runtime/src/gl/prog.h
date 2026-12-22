@@ -23,27 +23,25 @@ class glprog final {
   static glprog create();
 
   void release();
+
   void attach(glshader const& s);
   void detach(glshader const& s);
+
+  void use();
+  void unuse();
 
   bool link();
 
  private:
   glprog& _mov(glprog& o);
 
+  u32 _curuse() const;
+
   u32 _id{};
+  u32 _prevuse{};
 
   friend class glprog_usegrd;
   friend class gluni;
-};
-
-class glprog_usegrd final {
- public:
-  glprog_usegrd(glprog const& p);
-  ~glprog_usegrd();
-
- private:
-  int _prev{};
 };
 
 } /* namespace aether */

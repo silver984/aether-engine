@@ -40,6 +40,20 @@ void glprog::detach(glshader const& s) {
   glDetachShader(_id, s._id);
 }
 
+void glprog::use() {
+  AETH_ASSERT(_id != 0);
+  u32 const cur = _curuse();
+  if (cur == _id)
+    return;
+  _prevuse = cur;
+  glUseProgram(_id);
+}
+
+void glprog::unuse() {
+  AETH_ASSERT(_curuse() == _id);
+  glUseProgram(_prevuse);
+}
+
 bool glprog::link() {
   AETH_ASSERT(_id != 0);
   glLinkProgram(_id);
@@ -63,14 +77,11 @@ glprog& glprog::_mov(glprog& o) {
   return *this;
 }
 
-glprog_usegrd::glprog_usegrd(glprog const& p) {
-  AETH_ASSERT(p._id != 0);
-  glGetIntegerv(GL_CURRENT_PROGRAM, &_prev);
-  glUseProgram(p._id);
-}
-
-glprog_usegrd::~glprog_usegrd() {
-  glUseProgram(_prev);
+u32 glprog::_curuse() const {
+  int o{};
+  glGetIntegerv(GL_CURRENT_PROGRAM, &o);
+  AETH_ASSERT(o >= 0);
+  return (u32) o;
 }
 
 } /* namespace aether */

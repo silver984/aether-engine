@@ -3,9 +3,9 @@
 
 #pragma once
 
+#include "../int.h"
 #include "ops.h"
 
-#include <cstddef>
 #include <ranges>
 #include <type_traits>
 #include <utility>
@@ -13,21 +13,32 @@
 namespace aeth {
 
 template <typename T>
-concept vectype = requires { typename T::aeth_vec; };
+concept arithmetic = std::is_arithmetic_v<T>;
 
 template <typename A, typename B>
-concept samecap_vectype = requires {
-  requires vectype<A>;
-  requires vectype<B>;
-  requires A::capacity == B::capacity;
+concept samecapvecs = requires {
+  typename A::aeth_vec;
+  typename B::aeth_vec;
+  requires(A::cap == B::cap);
 };
 
-template <template <typename> typename Der, typename ValType, size_t Cap>
-  requires std::is_arithmetic_v<ValType>
-class vec {
+template <arithmetic T, u64 Cap>
+class vec final {
  public:
   using aeth_vec = void;
-  using valtype  = ValType;
+  using type     = T;
+
+  constexpr vec() = default;
+
+  template <arithmetic... Args>
+    requires(sizeof...(Args) == Cap)
+  constexpr vec(Args... args)
+    : _v((T) args...) {}
+
+  template <typename Self>
+  constexpr decltype(auto) operator[](this Self&& s, u64 i) {
+    return std::forward_like<Self>(s._v[i]);
+  }
 
   template <typename Self>
   constexpr decltype(auto) operator+(this Self&& s) {
@@ -36,64 +47,64 @@ class vec {
 
   template <typename Self>
   constexpr auto operator-(this Self const& s) {
-    Self out;
-    for (size_t i : _range)
-      out[i] = -s[i];
-    return out;
+    Self o;
+    for (u64 i : _range)
+      o[i] = -s[i];
+    return o;
   }
 
   template <typename Self, typename Rhs>
-    requires samecap_vectype<Self, Rhs>
+    requires(samecapvecs<Self, Rhs>)
   constexpr auto operator+(this Self const& s, Rhs const& r) {
     return s.template _eval<add>(r);
   }
 
   template <typename Self, typename Rhs>
-    requires samecap_vectype<Self, Rhs>
+    requires(samecapvecs<Self, Rhs>)
   constexpr auto operator-(this Self const& s, Rhs const& r) {
     return s.template _eval<subtr>(r);
   }
 
   template <typename Self, typename Rhs>
-    requires samecap_vectype<Self, Rhs>
+    requires(samecapvecs<Self, Rhs>)
   constexpr auto operator*(this Self const& s, Rhs const& r) {
     return s.template _eval<mult>(r);
   }
 
   template <typename Self, typename Rhs>
-    requires samecap_vectype<Self, Rhs>
+    requires(samecapvecs<Self, Rhs>)
   constexpr auto operator/(this Self const& s, Rhs const& r) {
     return s.template _eval<div>(r);
   }
 
   template <typename Self, typename Rhs>
-    requires samecap_vectype<Self, Rhs>
+    requires(samecapvecs<Self, Rhs>)
   constexpr decltype(auto) operator+=(this Self&& s, Rhs const& r) {
-    return std::forward_like<Self>(s).template _perf<add_asgn>(r);
+    return std::forward_like<Self>(s).template _perf<add_assign>(r);
   }
 
   template <typename Self, typename Rhs>
-    requires samecap_vectype<Self, Rhs>
+    requires(samecapvecs<Self, Rhs>)
   constexpr decltype(auto) operator-=(this Self&& s, Rhs const& r) {
-    return std::forward_like<Self>(s).template _perf<subtr_asgn>(r);
+    return std::forward_like<Self>(s).template _perf<subtr_assign>(r);
   }
 
   template <typename Self, typename Rhs>
-    requires samecap_vectype<Self, Rhs>
+    requires(samecapvecs<Self, Rhs>)
   constexpr decltype(auto) operator*=(this Self&& s, Rhs const& r) {
-    return std::forward_like<Self>(s).template _perf<mult_asgn>(r);
+    return std::forward_like<Self>(s).template _perf<mult_assign>(r);
   }
 
   template <typename Self, typename Rhs>
-    requires samecap_vectype<Self, Rhs>
+    requires(samecapvecs<Self, Rhs>)
   constexpr decltype(auto) operator/=(this Self&& s, Rhs const& r) {
-    return std::forward_like<Self>(s).template _perf<div_asgn>(r);
+    return std::forward_like<Self>(s).template _perf<div_assign>(r);
   }
 
   template <typename Self, typename Rhs>
-    requires samecap_vectype<Self, Rhs>
+    requires(samecapvecs<Self, Rhs>)
   constexpr bool operator==(this Self const& s, Rhs const& r) {
-    for (size_t i : _range) {
+    for (u64 i : _range) {
       if (s[i] != r[i])
         return false;
     }
@@ -101,42 +112,76 @@ class vec {
   }
 
   template <typename Self, typename Rhs>
-    requires samecap_vectype<Self, Rhs>
+    requires(samecapvecs<Self, Rhs>)
   constexpr bool operator!=(this Self const& s, Rhs const& r) {
     return !(s == r);
   }
 
   template <typename Self, typename Other>
-    requires samecap_vectype<Self, Other>
+    requires(samecapvecs<Self, Other>)
   constexpr operator Other(this Self const& s) {
-    Other out;
-    for (size_t i : _range)
-      out[i] = static_cast<typename Other::valtype>(s[i]);
-    return out;
+    Other o;
+    for (u64 i : _range)
+      o[i] = (typename Other::type) s[i];
+    return o;
   }
 
-  static constexpr size_t capacity = Cap;
+  static constexpr u64 cap = Cap;
 
  private:
   template <typename Op, typename Self, typename Rhs>
   constexpr auto _eval(this Self const& s, Rhs const& r) {
-    using cmn_valtype = std::common_type_t<ValType, typename Rhs::valtype>;
-    Der<cmn_valtype> out;
-    constexpr Op     op;
-    for (size_t i : _range)
-      out[i] = op(static_cast<cmn_valtype>(s[i]), static_cast<cmn_valtype>(r[i]));
-    return out;
+    using common = std::common_type_t<T, typename Rhs::type>;
+    vec          o;
+    constexpr Op op;
+    for (u64 i : _range)
+      o[i] = op((common) s[i], (common) r[i]);
+    return o;
   }
 
   template <typename Op, typename Self, typename Rhs>
   constexpr decltype(auto) _perf(this Self&& s, Rhs const& r) {
     constexpr Op op;
-    for (size_t i : _range)
-      op(s[i], static_cast<ValType>(r[i]));
+    for (u64 i : _range)
+      op(s[i], (T) r[i]);
     return std::forward_like<Self>(s);
   }
 
-  static constexpr auto _range = std::views::iota(size_t{}, Cap);
+  static constexpr auto _range = std::views::iota(u64{}, Cap);
+
+  T _v[Cap]{};
 };
+
+template <arithmetic T = float>
+using vec2 = vec<T, 2ui64>;
+
+template <arithmetic T = float>
+using vec4 = vec<T, 4ui64>;
+
+using vec2f = vec2<>;
+
+using vec2i   = vec2<int>;
+using vec2i8  = vec2<i8>;
+using vec2i16 = vec2<i16>;
+using vec2i32 = vec2<i32>;
+using vec2i64 = vec2<i64>;
+
+using vec2u8  = vec2<u8>;
+using vec2u16 = vec2<u16>;
+using vec2u32 = vec2<u32>;
+using vec2u64 = vec2<u64>;
+
+using vec4f = vec4<>;
+
+using vec4i   = vec4<int>;
+using vec4i8  = vec4<i8>;
+using vec4i16 = vec4<i16>;
+using vec4i32 = vec4<i32>;
+using vec4i64 = vec4<i64>;
+
+using vec4u8  = vec4<u8>;
+using vec4u16 = vec4<u16>;
+using vec4u32 = vec4<u32>;
+using vec4u64 = vec4<u64>;
 
 } /* namespace aether */

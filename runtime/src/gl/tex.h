@@ -2,7 +2,7 @@
 /* SPDX-License-Identifier: GPL-3.0 */
 
 #include "../int.h"
-#include "../math/vec2.h"
+#include "../math/vec.h"
 
 #include <glad/glad.h>
 
@@ -21,26 +21,22 @@ class gltex final {
 
   static gltex gen();
 
-  void spec(u8* data, vec2<size_t> bounds, u32 internalfmt, u32 fmt);
+  void spec(u8* data, vec2i bounds, u32 internalfmt, u32 fmt);
+
   void setfilter(u32 f);
+
+  void bind(u32 unit);
+  void unbind();
+
   void release();
 
  private:
   gltex& _mov(gltex& o);
-  bool   _iscurbound() const;
+
+  u32 _curbound() const;
 
   u32 _id{};
-
-  friend class gltex_bindgrd;
-};
-
-class gltex_bindgrd final {
- public:
-  gltex_bindgrd(gltex const& o, u32 unit = 0);
-  ~gltex_bindgrd();
-
- private:
-  int _prev{};
+  u32 _prevbound{};
 };
 
 } /* namespace aeth */

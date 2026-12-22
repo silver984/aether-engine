@@ -29,18 +29,29 @@ glvtxbuf glvtxbuf::gen() {
   return o;
 }
 
-void glvtxbuf::upload(std::span<glvtx> vtxs) {
-  int curbound{};
-  glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &curbound);
-  if (curbound != _id)
-    return;
-  glBufferData(GL_ARRAY_BUFFER, vtxs.size_bytes(), vtxs.data(), GL_STATIC_DRAW);
-  glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(glvtx), reinterpret_cast<void*>(offsetof(glvtx, pos)));
-  glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(glvtx), reinterpret_cast<void*>(offsetof(glvtx, texuv)));
-  glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(glvtx), reinterpret_cast<void*>(offsetof(glvtx, color)));
+void glvtxbuf::upload(std::span<glvtx const> vtxs) {
+  AETH_ASSERT(_curbound() == _id);
+  glBufferData(GL_ARRAY_BUFFER, vtxs.size_bytes(), (void*) vtxs.data(), GL_STATIC_DRAW);
+  glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(glvtx), (void*) offsetof(glvtx, pos));
+  glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(glvtx), (void*) offsetof(glvtx, texuv));
+  glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(glvtx), (void*) offsetof(glvtx, color));
   glEnableVertexAttribArray(0);
   glEnableVertexAttribArray(1);
   glEnableVertexAttribArray(2);
+}
+
+void glvtxbuf::bind() {
+  AETH_ASSERT(_id != 0);
+  u32 const cur = _curbound();
+  if (cur == _id)
+    return;
+  _prevbound = cur;
+  glBindBuffer(GL_ARRAY_BUFFER, _id);
+}
+
+void glvtxbuf::unbind() {
+  AETH_ASSERT(_curbound() == _id);
+  glBindBuffer(GL_ARRAY_BUFFER, _prevbound);
 }
 
 void glvtxbuf::release() {
@@ -58,14 +69,11 @@ glvtxbuf& glvtxbuf::_mov(glvtxbuf& o) {
   return *this;
 }
 
-glvtxbuf_bindgrd::glvtxbuf_bindgrd(glvtxbuf& o) {
-  AETH_ASSERT(o._id != 0);
-  glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &_prev);
-  glBindBuffer(GL_ARRAY_BUFFER, o._id);
-}
-
-glvtxbuf_bindgrd::~glvtxbuf_bindgrd() {
-  glBindBuffer(GL_ARRAY_BUFFER, _prev);
+u32 glvtxbuf::_curbound() const {
+  int o{};
+  glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &o);
+  AETH_ASSERT(o >= 0);
+  return (u32) o;
 }
 
 glvtxarr::glvtxarr(glvtxarr&& o) {
@@ -86,7 +94,22 @@ glvtxarr glvtxarr::gen() {
   return o;
 }
 
+void glvtxarr::bind() {
+  u32 const cur = _curbound();
+  if (cur == _id)
+    return;
+  _prevbound = cur;
+  glBindVertexArray(_id);
+}
+
+void glvtxarr::unbind() {
+  AETH_ASSERT(_curbound() == _id);
+  glBindVertexArray(_prevbound);
+}
+
 void glvtxarr::release() {
+  if (_id == 0)
+    return;
   glDeleteVertexArrays(1, &_id);
   _id = 0;
 }
@@ -99,14 +122,11 @@ glvtxarr& glvtxarr::_mov(glvtxarr& o) {
   return *this;
 }
 
-glvtxarr_bindgrd::glvtxarr_bindgrd(glvtxarr const& o) {
-  AETH_ASSERT(o._id != 0);
-  glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &_prev);
-  glBindVertexArray(o._id);
-}
-
-glvtxarr_bindgrd::~glvtxarr_bindgrd() {
-  glBindVertexArray(_prev);
+u32 glvtxarr::_curbound() const {
+  int o{};
+  glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &o);
+  AETH_ASSERT(o >= 0);
+  return (u32) o;
 }
 
 } /* namespace aeth */

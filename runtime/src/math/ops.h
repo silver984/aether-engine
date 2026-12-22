@@ -12,7 +12,7 @@ struct add final {
   }
 };
 
-struct add_asgn final {
+struct add_assign final {
   template <typename Lhs, typename Rhs>
   constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs += rhs;
@@ -26,7 +26,7 @@ struct subtr final {
   }
 };
 
-struct subtr_asgn final {
+struct subtr_assign final {
   template <typename Lhs, typename Rhs>
   constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs -= rhs;
@@ -40,7 +40,7 @@ struct mult final {
   }
 };
 
-struct mult_asgn final {
+struct mult_assign final {
   template <typename Lhs, typename Rhs>
   constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs *= rhs;
@@ -54,7 +54,7 @@ struct div final {
   }
 };
 
-struct div_asgn final {
+struct div_assign final {
   template <typename Lhs, typename Rhs>
   constexpr Lhs& operator()(Lhs& lhs, Rhs rhs) const {
     return lhs /= rhs;

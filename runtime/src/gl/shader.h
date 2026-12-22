@@ -58,7 +58,9 @@ class glshader final {
   static glshader create(u32 type);
 
   void set(std::string_view s);
+
   bool compile();
+
   void release();
 
  private:

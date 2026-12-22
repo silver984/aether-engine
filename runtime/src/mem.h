@@ -3,7 +3,8 @@
 
 #pragma once
 
-#include <cstddef>
+#include "int.h"
+
 #include <utility>
 
 namespace aeth {
@@ -16,7 +17,7 @@ class mem final {
   static T* alloc(Args&&... args) {
     T* out = new T(std::forward<Args>(args)...);
     if (out) {
-      size_t size = sizeof(T);
+      u64 size = sizeof(T);
       _heapsize += size;
       _totalheapsize += size;
       return out;
@@ -32,16 +33,16 @@ class mem final {
     _heapsize -= sizeof(T);
   }
 
-  static size_t heapsize() {
+  static u64 heapsize() {
     return _heapsize;
   }
-  static size_t totalheapsize() {
+  static u64 totalheapsize() {
     return _totalheapsize;
   }
 
  private:
-  static inline size_t _heapsize;
-  static inline size_t _totalheapsize;
+  static inline u64 _heapsize;
+  static inline u64 _totalheapsize;
 };
 
 } /* namespace aether */

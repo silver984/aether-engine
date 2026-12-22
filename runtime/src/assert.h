@@ -15,7 +15,6 @@ void assertfail(char const* expr, char const* msg = nullptr, std::source_locatio
   #define AETH_ASSERTMSG(__EXPR__, __MSG__) ((__EXPR__) ? ((void) 0) : aeth::assertfail(#__EXPR__, __MSG__))
   #define AETH_ASSERT(__EXPR__)             AETH_ASSERTMSG(__EXPR__, nullptr)
   #define AETH_ASSERTNULL(__PTR__)          AETH_ASSERT((__PTR__) != nullptr)
-
 #else /* AETH_DBG */
   #define AETH_ASSERTMSG(__EXPR__, ...) ((void) 0)
   #define AETH_ASSERT(__EXPR__, ...)    ((void) 0)

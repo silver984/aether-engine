@@ -28,17 +28,31 @@ gltex gltex::gen() {
   return o;
 }
 
-void gltex::spec(u8* data, vec2<size_t> bounds, u32 internalfmt, u32 fmt) {
-  if (!_iscurbound())
-    return;
-  glTexImage2D(GL_TEXTURE_2D, 0, internalfmt, bounds.x, bounds.y, 0, fmt, GL_UNSIGNED_BYTE, reinterpret_cast<void*>(data));
+void gltex::spec(u8* data, vec2i bounds, u32 internalfmt, u32 fmt) {
+  AETH_ASSERT(_curbound() == _id);
+  glTexImage2D(GL_TEXTURE_2D, 0, internalfmt, bounds[0], bounds[1], 0, fmt, GL_UNSIGNED_BYTE, (void*) data);
+  setfilter(GL_NEAREST);
 }
 
 void gltex::setfilter(u32 f) {
-  if (!_iscurbound())
-    return;
+  AETH_ASSERT(_curbound() == _id);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, f);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, f);
+}
+
+void gltex::bind(u32 unit) {
+  AETH_ASSERT(_id != 0);
+  u32 const cur = _curbound();
+  if (cur == _id)
+    return;
+  _prevbound = cur;
+  glActiveTexture(GL_TEXTURE0 + unit);
+  glBindTexture(GL_TEXTURE_2D, _id);
+}
+
+void gltex::unbind() {
+  AETH_ASSERT(_curbound() == _id);
+  glBindTexture(GL_TEXTURE_2D, _prevbound);
 }
 
 void gltex::release() {
@@ -56,23 +70,11 @@ gltex& gltex::_mov(gltex& o) {
   return *this;
 }
 
-bool gltex::_iscurbound() const {
-  if (_id == 0)
-    return false;
+u32 gltex::_curbound() const {
   int o{};
   glGetIntegerv(GL_TEXTURE_BINDING_2D, &o);
-  return o == _id;
-}
-
-gltex_bindgrd::gltex_bindgrd(gltex const& o, u32 unit) {
-  AETH_ASSERT(o._id != 0);
-  glGetIntegerv(GL_TEXTURE_BINDING_2D, &_prev);
-  glActiveTexture(GL_TEXTURE0 + unit);
-  glBindTexture(GL_TEXTURE_2D, o._id);
-}
-
-gltex_bindgrd::~gltex_bindgrd() {
-  glBindTexture(GL_TEXTURE_2D, _prev);
+  AETH_ASSERT(o >= 0);
+  return (u32) o;
 }
 
 } /* namespace aeth */
