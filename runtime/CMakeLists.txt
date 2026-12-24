@@ -1,39 +1,21 @@
 # Copyright (c) 2026 silver984 (https://github.com/silver984)
 # SPDX-License-Identifier: GPL-3.0
 
-add_library(aeth_runtime SHARED)
-set_target_properties(aeth_runtime PROPERTIES OUTPUT_NAME "runtime")
+add_library(aetherlib SHARED)
+set_target_properties(aetherlib PROPERTIES OUTPUT_NAME "runtime")
 
-include(GenerateExportHeader)
-
-generate_export_header(
-  aeth_runtime
-  BASE_NAME        AETH
-  EXPORT_FILE_NAME ${CMAKE_CURRENT_BINARY_DIR}/generated/aeth/export.h
-)
-
-target_include_directories(
-  aeth_runtime PUBLIC
-  include
-  ${CMAKE_CURRENT_BINARY_DIR}/generated
-)
+target_include_directories(aetherlib PUBLIC include)
 
 file(GLOB AETHER_SOURCE CONFIGURE_DEPENDS src/*.cpp)
-file(GLOB AETHER_GL_SOURCE CONFIGURE_DEPENDS src/gl/*.cpp)
-file(GLOB AETHER_UTIL_SOURCE CONFIGURE_DEPENDS src/util/*.cpp)
-
-target_sources(
-  aeth_runtime PRIVATE
-  ${AETHER_SOURCE}
-  ${AETHER_GL_SOURCE}
-  ${AETHER_UTIL_SOURCE}
-)
+target_sources(aetherlib PRIVATE ${AETHER_SOURCE})
 
 if(MSVC)
-  target_compile_options(aeth_runtime PRIVATE /EHs-c-)
+  target_compile_options(aetherlib PRIVATE /EHs-c-)
 else()
-  target_compile_options(aeth_runtime PRIVATE -fno-exceptions)
+  target_compile_options(aetherlib PRIVATE -fno-exceptions)
 endif()
+
+target_compile_definitions(aetherlib PRIVATE aether_buildlib)
 
 include(${CMAKE_SOURCE_DIR}/cmake/CPM.cmake)
 
@@ -54,7 +36,7 @@ target_sources(glad PRIVATE ${GLAD_DIR}/src/glad.c)
 target_include_directories(glad PUBLIC ${GLAD_DIR}/include)
 
 target_link_libraries(
-  aeth_runtime PUBLIC
+  aetherlib PUBLIC
   SDL3::SDL3
   glad
 )
@@ -62,7 +44,7 @@ target_link_libraries(
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 add_custom_command(
-  TARGET aeth_runtime POST_BUILD
-  COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/scripts/runtimepostbuild.py --source ${CMAKE_SOURCE_DIR} --output ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
+  TARGET aetherlib POST_BUILD
+  COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/scripts/postbuild.py --source ${CMAKE_SOURCE_DIR} --output ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
   VERBATIM
 )

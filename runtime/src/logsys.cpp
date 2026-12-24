@@ -1,8 +1,10 @@
-/* Copyright (c) 2026 silver984 (https://github.com/silver984) */
-/* SPDX-License-Identifier: GPL-3.0 */
+/*
+** Copyright (c) 2026 silver984 (https://github.com/silver984)
+** SPDX-License-Identifier: GPL-3.0
+*/
 
-#include "logsys.h"
-#include "int.h"
+#include "logsys.hpp"
+#include "int.hpp"
 
 #include <chrono>
 #include <filesystem>
@@ -10,7 +12,7 @@
 namespace fs  = std::filesystem;
 namespace chr = std::chrono;
 
-namespace aeth {
+namespace aether {
 
 void logsys::_init() {
   std::error_code ec;
@@ -75,4 +77,4 @@ void logsys::_rawlog(std::string_view lvl, std::string str, std::source_location
   _cv.notify_one();
 }
 
-} /* namespace aeth */
+}

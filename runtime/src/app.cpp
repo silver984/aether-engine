@@ -1,13 +1,15 @@
-/* Copyright (c) 2026 silver984 (https://github.com/silver984) */
-/* SPDX-License-Identifier: GPL-3.0 */
+/*
+** Copyright (c) 2026 silver984 (https://github.com/silver984)
+** SPDX-License-Identifier: GPL-3.0
+*/
 
-#include "app.h"
-#include "util/dtsampler.h"
-#include "util/framepacer.h"
+#include "app.hpp"
+#include "delta.hpp"
+#include "framepacer.hpp"
 
 #include <glad/glad.h>
 
-namespace aeth {
+namespace aether {
 
 app::app() {
   _init();
@@ -19,7 +21,7 @@ app::~app() {
 
 void app::run() {
   framepacer fp(240);
-  dtsampler  dt;
+  delta      dt;
   while (_isrunning) {
     dt.sample();
     _pollevents();
@@ -46,6 +48,7 @@ void app::_init() {
 }
 
 void app::_shutdown() {
+  /* LIFO shutdown */
   _renderer._shutdown();
   _window._shutdown();
   SDL_Quit();
@@ -70,4 +73,4 @@ void app::_draw() {
   _renderer._end(_window._hnd);
 }
 
-} /* namespace aether */
+}

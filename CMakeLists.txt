@@ -10,7 +10,5 @@ project(aether VERSION 1.0 LANGUAGES C CXX)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/aether/bin)
 
-add_compile_definitions($<$<CONFIG:Debug>:AETH_DBG>)
-
 add_subdirectory(runtime)
 add_subdirectory(launcher)

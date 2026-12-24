@@ -1,10 +1,12 @@
-/* Copyright (c) 2026 silver984 (https://github.com/silver984) */
-/* SPDX-License-Identifier: GPL-3.0 */
+/*
+** Copyright (c) 2026 silver984 (https://github.com/silver984)
+** SPDX-License-Identifier: GPL-3.0
+*/
 
-#include "window.h"
-#include "math/vec.h"
+#include "window.hpp"
+#include "vectypes.hpp"
 
-namespace aeth {
+namespace aether {
 
 void window::_init() {
   constexpr vec2i size(1280, 720);
@@ -18,4 +20,4 @@ void window::_shutdown() {
   SDL_DestroyWindow(_hnd);
 }
 
-} /* namespace aeth */
+}

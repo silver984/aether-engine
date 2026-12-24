@@ -17,6 +17,7 @@ def makeid(filename: str) -> str:
 def embedfile(input_path: Path, output_dir: Path) -> None:
   data = input_path.read_bytes()
   name = makeid(input_path.name)
+  nameupper = name.upper()
   output_dir.mkdir(parents=True, exist_ok=True)
   output_path = output_dir / f"{name}.h"
   lines = [
@@ -25,17 +26,20 @@ def embedfile(input_path: Path, output_dir: Path) -> None:
   ]
   array = ",\n  ".join(lines)
   header = f"""\
-#pragma once
+#ifndef __AETHER_EMBED_{nameupper}_HPP__
+#define __AETHER_EMBED_{nameupper}_HPP__
 
 #include <cstdint>
 
-namespace aeth {{
+namespace aether {{
 
-inline constexpr uint8_t embd_{name}[] = {{
+inline constexpr uint8_t embed_{name}[] = {{
   {array}
 }};
 
 }}
+
+#endif
 """
   output_path.write_text(header, encoding="utf-8")
   print(f"Embedded {input_path} -> {output_path} ({len(data)} bytes)")
