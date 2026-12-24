@@ -5,21 +5,20 @@
 
 #ifdef AETH_DBG
   #include <cstdlib>
+  #include <filesystem>
   #include <print>
+
+namespace fs = std::filesystem;
 
 namespace aeth {
 
-void assertfail(char const* expr, char const* msg, std::source_location loc) {
-  constexpr char const* fmtnomsg = R"([Aether] Assertion failed!
+constexpr char const* fmt = R"([Aether] Assertion failed!
 Expression: {}
 From: "{}" at line #{})";
-  constexpr char const* fmtmsg   = R"([Aether] Assertion failed!
-Expression: {} ("{}")
-From: "{}" at line #{})";
-  if (!msg)
-    std::println(stderr, fmtnomsg, expr, loc.file_name(), loc.line());
-  else
-    std::println(stderr, fmtmsg, expr, msg, loc.file_name(), loc.line());
+
+void assertfail(char const* expr, std::source_location loc) {
+  std::string const filename = fs::path(loc.file_name()).filename().string();
+  std::println(stderr, fmt, expr, filename, loc.line());
   std::abort();
 }
 

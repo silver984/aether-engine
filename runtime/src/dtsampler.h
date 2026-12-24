@@ -7,9 +7,9 @@
 
 namespace aeth {
 
-class dthelper final {
+class dtsampler final {
  public:
-  dthelper();
+  dtsampler();
 
   void sample();
 

@@ -18,8 +18,8 @@ namespace aeth {
 template <typename... Args>
 class logfmtstr final {
  public:
-  template <typename T>
-  consteval logfmtstr(T const& str, std::source_location loc = std::source_location::current())
+  template <typename Str>
+  consteval logfmtstr(Str const& str, std::source_location loc = std::source_location::current())
     : _fmt(str)
     , _loc(loc) {}
 
@@ -37,34 +37,34 @@ class logfmtstr final {
 };
 
 template <typename... T>
-using logfmtstr_iden = std::type_identity_t<logfmtstr<T...>>;
+using logfmtstr_identt = std::type_identity_t<logfmtstr<T...>>;
 
 class logsys final {
  public:
   logsys() = default;
 
   template <typename... T>
-  void trace(logfmtstr_iden<T...> fmt, T&&... args) {
+  void trace(logfmtstr_identt<T...> fmt, T&&... args) {
     _rawlog("trace", fmt.strfrom(std::forward<T>(args)...), fmt.loc());
   }
 
   template <typename... T>
-  void debug(logfmtstr_iden<T...> fmt, T&&... args) {
+  void debug(logfmtstr_identt<T...> fmt, T&&... args) {
     _rawlog("debug", fmt.strfrom(std::forward<T>(args)...), fmt.loc());
   }
 
   template <typename... T>
-  void info(logfmtstr_iden<T...> fmt, T&&... args) {
+  void info(logfmtstr_identt<T...> fmt, T&&... args) {
     _rawlog("info", fmt.strfrom(std::forward<T>(args)...), fmt.loc());
   }
 
   template <typename... T>
-  void warn(logfmtstr_iden<T...> fmt, T&&... args) {
+  void warn(logfmtstr_identt<T...> fmt, T&&... args) {
     _rawlog("warn", fmt.strfrom(std::forward<T>(args)...), fmt.loc());
   }
 
   template <typename... T>
-  void error(logfmtstr_iden<T...> fmt, T&&... args) {
+  void error(logfmtstr_identt<T...> fmt, T&&... args) {
     _rawlog("error", fmt.strfrom(std::forward<T>(args)...), fmt.loc());
   }
 
