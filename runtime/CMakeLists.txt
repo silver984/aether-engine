@@ -20,11 +20,13 @@ target_include_directories(
 
 file(GLOB AETHER_SOURCE CONFIGURE_DEPENDS src/*.cpp)
 file(GLOB AETHER_GL_SOURCE CONFIGURE_DEPENDS src/gl/*.cpp)
+file(GLOB AETHER_UTIL_SOURCE CONFIGURE_DEPENDS src/util/*.cpp)
 
 target_sources(
   aeth_runtime PRIVATE
   ${AETHER_SOURCE}
   ${AETHER_GL_SOURCE}
+  ${AETHER_UTIL_SOURCE}
 )
 
 if(MSVC)

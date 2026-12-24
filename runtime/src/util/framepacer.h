@@ -3,24 +3,23 @@
 
 #pragma once
 
-#include "int.h"
+#include "../int.h"
 
 namespace aeth {
 
-class dtsampler final {
+class framepacer final {
  public:
-  dtsampler();
+  explicit framepacer(u32 tarfps);
 
-  void sample();
-
-  float get() const {
-    return _val;
-  }
+  void settargetfps(u32 v);
+  void sync();
+  void nap();
 
  private:
-  u64 _lastns;
+  u64 _nextns;
+  u64 _ns;
 
-  float _val;
+  u32 _tarfps;
 };
 
 } /* namespace aether */
