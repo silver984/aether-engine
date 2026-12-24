@@ -4,6 +4,7 @@
 */
 
 #include "app.hpp"
+#include "context.hpp"
 #include "delta.hpp"
 #include "framepacer.hpp"
 
@@ -44,6 +45,7 @@ void app::_init() {
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, SDL_GL_CONTEXT_DEBUG_FLAG);
   _window._init();
   _renderer._init(&_logger, _window._hnd);
+  _ctx       = context(&_logger, &_window, &_renderer);
   _isrunning = true;
 }
 

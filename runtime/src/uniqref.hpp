@@ -29,7 +29,7 @@ class uniqref final {
   */
   explicit uniqref(T* ptr) {
     aether_assertnull(ptr);
-    _block = mem::alloc<urefblk<T>>(ptr);
+    _block = mem::alloc<uniqrefblock<T>>(ptr);
     if (_block)
       _ptr = ptr;
   }
@@ -50,10 +50,10 @@ class uniqref final {
   void release() {
     if (!_block)
       return;
-    _ptr                    = nullptr;
-    basicrefblock* oldblock = std::exchange(_block, nullptr);
+    _ptr               = nullptr;
+    refblock* oldblock = std::exchange(_block, nullptr);
     oldblock->freeptr();
-    oldblock->freeblk();
+    oldblock->freeself();
   }
 
   T* get() const {
@@ -112,8 +112,8 @@ class uniqref final {
     return *this;
   }
 
-  T*             _ptr   = nullptr;
-  basicrefblock* _block = nullptr;
+  T*        _ptr   = nullptr;
+  refblock* _block = nullptr;
 
   template <typename>
   friend class uniqref;

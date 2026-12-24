@@ -7,8 +7,8 @@
 #define __AETHER_STRONGREF_HPP__
 
 #include "assert.hpp"
-#include "countedrefblock.hpp"
 #include "mem.hpp"
+#include "refblock.hpp"
 
 #include <concepts>
 #include <cstddef>
@@ -28,12 +28,12 @@ class strongref final {
   */
   explicit strongref(T* ptr) {
     aether_assertnull(ptr);
-    _block = mem::alloc<srefblk<T>>(ptr);
+    _block = mem::alloc<strongrefblock<T>>(ptr);
     if (_block) {
-      _ptr           = ptr;
-      _block->scount = 1;
+      _ptr                = ptr;
+      _block->strongcount = 1;
       /* implicit count */
-      _block->wcount = 1;
+      _block->weakcount = 1;
       if constexpr (requires { typename T::aether_thisref; })
         ptr->_storestrongref(*this);
     }
@@ -70,10 +70,10 @@ class strongref final {
       return;
     _ptr                      = nullptr;
     countedrefblock* oldblock = std::exchange(_block, nullptr);
-    if (--oldblock->scount == 0) {
+    if (--oldblock->strongcount == 0) {
       oldblock->freeptr();
-      if (--oldblock->wcount == 0)
-        oldblock->freeblk();
+      if (--oldblock->weakcount == 0)
+        oldblock->freeself();
     }
   }
 
@@ -89,12 +89,12 @@ class strongref final {
     return *get();
   }
 
-  u32 scount() const {
-    return _block ? _block->scount : 0;
+  u32 strongcount() const {
+    return _block ? _block->strongcount : 0;
   }
 
-  u32 wcount() const {
-    return _block ? (_block->wcount - 1) : 0;
+  u32 weakcount() const {
+    return _block ? (_block->weakcount - 1) : 0;
   }
 
   explicit operator bool() const {
@@ -144,7 +144,7 @@ class strongref final {
  private:
   void _retain() {
     if (_block)
-      ++_block->scount;
+      ++_block->strongcount;
   }
 
   template <std::derived_from<T> U>

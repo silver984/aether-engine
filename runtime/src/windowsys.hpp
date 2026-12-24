@@ -10,9 +10,9 @@
 
 namespace aether {
 
-class window final {
+class windowsys final {
  public:
-  window() = default;
+  windowsys() = default;
 
  private:
   void _init();

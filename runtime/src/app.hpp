@@ -6,9 +6,10 @@
 #ifndef __AETHER_APP_H__
 #define __AETHER_APP_H__
 
+#include "context.hpp"
 #include "logsys.hpp"
-#include "renderer.hpp"
-#include "window.hpp"
+#include "rendersys.hpp"
+#include "windowsys.hpp"
 
 #include <SDL3/SDL.h>
 
@@ -29,9 +30,11 @@ class app final {
   void _update(float dt);
   void _draw();
 
-  logsys   _logger;
-  window   _window;
-  renderer _renderer;
+  logsys    _logger;
+  windowsys _window;
+  rendersys _renderer;
+
+  context _ctx;
 
   bool _isrunning = false;
   bool _ismini    = false;

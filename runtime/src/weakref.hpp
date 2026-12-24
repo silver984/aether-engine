@@ -30,14 +30,14 @@ class weakref final {
     _block = std::exchange(r._block, nullptr);
   }
 
-  weakref(sref<T> const& r)
+  weakref(strongref<T> const& r)
     : _ptr(r._ptr)
     , _block(r._block) {
     _retain();
   }
 
   template <std::derived_from<T> U>
-  weakref(sref<U> const& r)
+  weakref(strongref<U> const& r)
     : _ptr(static_cast<T*>(r._ptr))
     , _block(r._block) {
     _retain();
@@ -52,14 +52,14 @@ class weakref final {
       return;
     countedrefblock* oldblk = std::exchange(_block, nullptr);
     _ptr                    = nullptr;
-    if (--oldblk->wcount == 0 && oldblk->scount == 0)
-      oldblk->freeblk();
+    if (--oldblk->weakcount == 0 && oldblk->strongcount == 0)
+      oldblk->freeself();
   }
 
-  sref<T> get() const {
+  strongref<T> get() const {
     if (isnull())
       return nullptr;
-    sref<T> out;
+    strongref<T> out;
     out._ptr   = _ptr;
     out._block = _block;
     out._retain();
@@ -67,7 +67,7 @@ class weakref final {
   }
 
   bool isnull() const {
-    return _block == nullptr || _block->scount == 0;
+    return _block == nullptr || _block->strongcount == 0;
   }
 
   weakref& operator=(weakref const& r) {
@@ -86,13 +86,13 @@ class weakref final {
     return *this;
   }
 
-  weakref& operator=(sref<T> const& r) {
+  weakref& operator=(strongref<T> const& r) {
     detach();
     return _cpy(r._ptr, r._block);
   }
 
   template <std::derived_from<T> U>
-  weakref& operator=(sref<U> const& r) {
+  weakref& operator=(strongref<U> const& r) {
     detach();
     return _cpy(static_cast<T*>(r._ptr), r._block);
   }
@@ -100,7 +100,7 @@ class weakref final {
  private:
   void _retain() {
     if (_block)
-      ++_block->wcount;
+      ++_block->weakcount;
   }
 
   weakref& _cpy(T* p, countedrefblock* b) {

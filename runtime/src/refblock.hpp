@@ -12,8 +12,8 @@
 namespace aether {
 
 struct refblock {
-  virtual void freeptr() = 0;
-  virtual void freeblk() = 0;
+  virtual void freeptr()  = 0;
+  virtual void freeself() = 0;
 };
 
 struct countedrefblock : refblock {

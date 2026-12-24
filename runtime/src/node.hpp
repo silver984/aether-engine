@@ -6,9 +6,9 @@
 #ifndef __AETHER_NODE_HPP__
 #define __AETHER_NODE_HPP__
 
-#include "strongref.h"
-#include "thisref.h"
-#include "weakref.h"
+#include "strongref.hpp"
+#include "thisref.hpp"
+#include "weakref.hpp"
 
 #include <vector>
 
