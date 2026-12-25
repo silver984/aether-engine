@@ -6,8 +6,8 @@
 #ifndef __AETHER_REFCAST_HPP__
 #define __AETHER_REFCAST_HPP__
 
-#include "strongref.h"
-#include "uniqref.h"
+#include "strongref.hpp"
+#include "uniqref.hpp"
 
 namespace aether {
 
@@ -15,7 +15,7 @@ struct refcast final {
   refcast() = delete;
 
   template <typename To, typename From>
-  static strongref<To> static_strongcast(strongref<From> const& r) {
+  static strongref<To> static_strong_cast(strongref<From> const& r) {
     strongref<To> o;
     o._ptr = static_cast<To*>(r._ptr);
     o._blk = r._blk;
@@ -24,7 +24,7 @@ struct refcast final {
   }
 
   template <typename To, typename From>
-  static strongref<To> dynamic_strongcast(strongref<From> const& r) {
+  static strongref<To> dynamic_strong_cast(strongref<From> const& r) {
     To* ptr = dynamic_cast<To*>(r._ptr);
     if (!ptr)
       return nullptr;
@@ -36,7 +36,7 @@ struct refcast final {
   }
 
   template <typename To, typename From>
-  static uniqref<To> static_uniqcast(uniqref<From> r) {
+  static uniqref<To> static_uniq_cast(uniqref<From> r) {
     uniqref<To> o;
     o._ptr = static_cast<To*>(std::exchange(r._ptr, nullptr));
     o._blk = std::exchange(r._blk, nullptr);
@@ -44,7 +44,7 @@ struct refcast final {
   }
 
   template <typename To, typename From>
-  static uniqref<To> dynamic_uniqcast(uniqref<From> r) {
+  static uniqref<To> dynamic_uniq_cast(uniqref<From> r) {
     To* ptr = dynamic_cast<To*>(r._ptr);
     if (!ptr)
       return nullptr;
@@ -61,24 +61,24 @@ concept static_castable = requires(From&& f) { static_cast<To>(std::forward_like
 
 template <typename To, typename From>
   requires static_castable<From*, To*>
-strongref<To> static_strongcast(strongref<From> const& r) {
-  return refcast::static_strongcast<To>(r);
+strongref<To> static_strong_cast(strongref<From> const& r) {
+  return refcast::static_strong_cast<To>(r);
 }
 
 template <typename To, typename From>
-strongref<To> dynamic_strongcast(strongref<From> const& r) {
-  return refcast::dynamic_strongcast<To>(r);
+strongref<To> dynamic_strong_cast(strongref<From> const& r) {
+  return refcast::dynamic_strong_cast<To>(r);
 }
 
 template <typename To, typename From>
   requires static_castable<From*, To*>
-uniqref<To> static_uniqcast(uniqref<From> r) {
-  return refcast::static_uniqcast<To>(std::move(r));
+uniqref<To> static_uniq_cast(uniqref<From> r) {
+  return refcast::static_uniq_cast<To>(std::move(r));
 }
 
 template <typename To, typename From>
-uniqref<To> dynamic_uniqcast(uniqref<From> r) {
-  return refcast::dynamic_uniqcast<To>(std::move(r));
+uniqref<To> dynamic_uniq_cast(uniqref<From> r) {
+  return refcast::dynamic_uniq_cast<To>(std::move(r));
 }
 
 }

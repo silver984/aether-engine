@@ -32,7 +32,7 @@ glvtxbuf glvtxbuf::gen() {
 }
 
 void glvtxbuf::upload(std::span<glvtx const> vtxs) {
-  aether_assert(_curbound() == _id);
+  AETHER_ASSERT(_curbound() == _id);
   glBufferData(GL_ARRAY_BUFFER, vtxs.size_bytes(), (void*) vtxs.data(), GL_STATIC_DRAW);
   glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(glvtx), (void*) offsetof(glvtx, pos));
   glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(glvtx), (void*) offsetof(glvtx, texuv));
@@ -43,7 +43,7 @@ void glvtxbuf::upload(std::span<glvtx const> vtxs) {
 }
 
 void glvtxbuf::bind() {
-  aether_assert(_id != 0);
+  AETHER_ASSERT(_id != 0);
   u32 const cur = _curbound();
   if (cur == _id)
     return;
@@ -52,7 +52,7 @@ void glvtxbuf::bind() {
 }
 
 void glvtxbuf::unbind() {
-  aether_assert(_curbound() == _id);
+  AETHER_ASSERT(_curbound() == _id);
   glBindBuffer(GL_ARRAY_BUFFER, _prevbound);
 }
 
@@ -74,7 +74,7 @@ glvtxbuf& glvtxbuf::_mov(glvtxbuf& o) {
 u32 glvtxbuf::_curbound() const {
   int o{};
   glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &o);
-  aether_assert(o >= 0);
+  AETHER_ASSERT(o >= 0);
   return (u32) o;
 }
 
@@ -105,7 +105,7 @@ void glvtxarr::bind() {
 }
 
 void glvtxarr::unbind() {
-  aether_assert(_curbound() == _id);
+  AETHER_ASSERT(_curbound() == _id);
   glBindVertexArray(_prevbound);
 }
 
@@ -127,7 +127,7 @@ glvtxarr& glvtxarr::_mov(glvtxarr& o) {
 u32 glvtxarr::_curbound() const {
   int o{};
   glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &o);
-  aether_assert(o >= 0);
+  AETHER_ASSERT(o >= 0);
   return (u32) o;
 }
 

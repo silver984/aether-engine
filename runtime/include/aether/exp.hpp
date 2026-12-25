@@ -8,29 +8,29 @@
 
 #if defined(_WIN32) || defined(__CYGWIN__)
   #if defined(_MSC_VER)
-    #define aether_exp __declspec(dllexport)
-    #define aether_imp __declspec(dllimport)
+    #define AETHER_EXP __declspec(dllexport)
+    #define AETHER_IMP __declspec(dllimport)
   #elif defined(__GNUC__) || defined(__clang__)
-    #define aether_exp __attribute__((dllexport))
-    #define aether_imp __attribute__((dllimport))
+    #define AETHER_EXP __attribute__((dllexport))
+    #define AETHER_IMP __attribute__((dllimport))
   #else
-    #define aether_exp
-    #define aether_imp
+    #define AETHER_EXP
+    #define AETHER_IMP
   #endif
 #else
   #if defined(__GNUC__) || defined(__clang__)
-    #define aether_exp __attribute__((visibility("default")))
-    #define aether_imp __attribute__((visibility("default")))
+    #define AETHER_EXP __attribute__((visibility("default")))
+    #define AETHER_IMP __attribute__((visibility("default")))
   #else
-    #define aether_exp
-    #define aether_imp
+    #define AETHER_EXP
+    #define AETHER_IMP
   #endif
 #endif
 
-#if defined(aether_buildlib)
-  #define aether_lib aether_exp
+#if defined(AETHER_BUILDLIB)
+  #define AETHER_LIB AETHER_EXP
 #else
-  #define aether_lib aether_imp
+  #define AETHER_LIB AETHER_IMP
 #endif
 
 #endif

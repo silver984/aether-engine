@@ -31,19 +31,19 @@ gltex gltex::gen() {
 }
 
 void gltex::spec(u8* data, vec2i bounds, u32 internalfmt, u32 fmt) {
-  aether_assert(_curbound() == _id);
+  AETHER_ASSERT(_curbound() == _id);
   glTexImage2D(GL_TEXTURE_2D, 0, internalfmt, bounds[0], bounds[1], 0, fmt, GL_UNSIGNED_BYTE, (void*) data);
   setfilter(GL_NEAREST);
 }
 
 void gltex::setfilter(u32 f) {
-  aether_assert(_curbound() == _id);
+  AETHER_ASSERT(_curbound() == _id);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, f);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, f);
 }
 
 void gltex::bind(u32 unit) {
-  aether_assert(_id != 0);
+  AETHER_ASSERT(_id != 0);
   u32 const cur = _curbound();
   if (cur == _id)
     return;
@@ -53,7 +53,7 @@ void gltex::bind(u32 unit) {
 }
 
 void gltex::unbind() {
-  aether_assert(_curbound() == _id);
+  AETHER_ASSERT(_curbound() == _id);
   glBindTexture(GL_TEXTURE_2D, _prevbound);
 }
 
@@ -75,7 +75,7 @@ gltex& gltex::_mov(gltex& o) {
 u32 gltex::_curbound() const {
   int o{};
   glGetIntegerv(GL_TEXTURE_BINDING_2D, &o);
-  aether_assert(o >= 0);
+  AETHER_ASSERT(o >= 0);
   return (u32) o;
 }
 

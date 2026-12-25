@@ -31,14 +31,14 @@ glshader glshader::create(u32 type) {
 }
 
 void glshader::set(std::string_view s) {
-  aether_assert(_id != 0);
+  AETHER_ASSERT(_id != 0);
   char const* cstr = s.data();
   int const   len  = (int) s.size();
   glShaderSource(_id, 1, &cstr, &len);
 }
 
 bool glshader::compile() {
-  aether_assert(_id != 0);
+  AETHER_ASSERT(_id != 0);
   glCompileShader(_id);
   int o{};
   glGetShaderiv(_id, GL_COMPILE_STATUS, &o);

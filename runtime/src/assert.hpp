@@ -14,7 +14,7 @@ void assertion(char const* expr, std::source_location loc = std::source_location
 
 }
 
-#define aether_assert(__EXPR__)    ((__EXPR__) ? ((void) 0) : aether::assertion(#__EXPR__))
-#define aether_assertnull(__PTR__) aether_assert((__PTR__) != nullptr)
+#define AETHER_ASSERT(__EXPR__)    ((__EXPR__) ? ((void) 0) : aether::assertion(#__EXPR__))
+#define AETHER_ASSERTNULL(__PTR__) AETHER_ASSERT((__PTR__) != nullptr)
 
 #endif

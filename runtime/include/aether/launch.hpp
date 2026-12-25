@@ -10,7 +10,7 @@
 
 namespace aether {
 
-aether_lib void launch();
+AETHER_LIB void launch();
 
 }
 

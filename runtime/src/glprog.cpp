@@ -31,19 +31,19 @@ glprog glprog::create() {
 }
 
 void glprog::attach(glshader const& s) {
-  aether_assert(_id != 0);
-  aether_assert(s._id != 0);
+  AETHER_ASSERT(_id != 0);
+  AETHER_ASSERT(s._id != 0);
   glAttachShader(_id, s._id);
 }
 
 void glprog::detach(glshader const& s) {
-  aether_assert(_id != 0);
-  aether_assert(s._id != 0);
+  AETHER_ASSERT(_id != 0);
+  AETHER_ASSERT(s._id != 0);
   glDetachShader(_id, s._id);
 }
 
 void glprog::use() {
-  aether_assert(_id != 0);
+  AETHER_ASSERT(_id != 0);
   u32 const cur = _curuse();
   if (cur == _id)
     return;
@@ -52,12 +52,12 @@ void glprog::use() {
 }
 
 void glprog::unuse() {
-  aether_assert(_curuse() == _id);
+  AETHER_ASSERT(_curuse() == _id);
   glUseProgram(_prevuse);
 }
 
 bool glprog::link() {
-  aether_assert(_id != 0);
+  AETHER_ASSERT(_id != 0);
   glLinkProgram(_id);
   int res{};
   glGetProgramiv(_id, GL_LINK_STATUS, &res);
@@ -82,7 +82,7 @@ glprog& glprog::_mov(glprog& o) {
 u32 glprog::_curuse() const {
   int o{};
   glGetIntegerv(GL_CURRENT_PROGRAM, &o);
-  aether_assert(o >= 0);
+  AETHER_ASSERT(o >= 0);
   return (u32) o;
 }
 

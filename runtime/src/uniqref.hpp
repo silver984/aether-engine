@@ -28,7 +28,7 @@ class uniqref final {
   ** constructor may fail to allocate the block, check using the boolean operator
   */
   explicit uniqref(T* ptr) {
-    aether_assertnull(ptr);
+    AETHER_ASSERTNULL(ptr);
     _block = mem::alloc<uniqrefblock<T>>(ptr);
     if (_block)
       _ptr = ptr;

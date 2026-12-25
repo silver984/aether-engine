@@ -27,7 +27,7 @@ class strongref final {
   ** constructor may fail to allocate the block, check using the boolean operator
   */
   explicit strongref(T* ptr) {
-    aether_assertnull(ptr);
+    AETHER_ASSERTNULL(ptr);
     _block = mem::alloc<strongrefblock<T>>(ptr);
     if (_block) {
       _ptr                = ptr;

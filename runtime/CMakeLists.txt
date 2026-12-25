@@ -15,7 +15,7 @@ else()
   target_compile_options(aetherlib PRIVATE -fno-exceptions)
 endif()
 
-target_compile_definitions(aetherlib PRIVATE aether_buildlib)
+target_compile_definitions(aetherlib PRIVATE AETHER_BUILDLIB)
 
 include(${CMAKE_SOURCE_DIR}/cmake/CPM.cmake)
 
