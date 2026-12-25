@@ -6,16 +6,13 @@
 #ifndef __AETHER_CONTEXT_HPP__
 #define __AETHER_CONTEXT_HPP__
 
-#include "logsys.hpp"
-#include "rendersys.hpp"
-#include "windowsys.hpp"
-
 namespace aether {
 
 struct context final {
-  logsys*    logger;
-  windowsys* window;
-  rendersys* renderer;
+  class logsys*    logger;
+  class windowsys* window;
+  class rendersys* renderer;
+  class scenesys*  scene;
 };
 
 }

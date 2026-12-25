@@ -14,7 +14,7 @@ namespace aether {
 class glprog final {
 
  public:
-  glprog()              = default;
+  glprog() {}
   glprog(glprog const&) = delete;
   glprog(glprog&& o);
 

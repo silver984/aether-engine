@@ -17,7 +17,7 @@ namespace aether {
 
 class mat3 final {
  public:
-  constexpr mat3() = default;
+  constexpr mat3() {}
 
   template <typename Self>
   constexpr decltype(auto) operator[](this Self&& s, u64 row, u64 col) {

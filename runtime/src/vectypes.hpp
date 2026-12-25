@@ -31,7 +31,7 @@ class vec final {
   using aether_vec = void;
   using type       = T;
 
-  constexpr vec() = default;
+  constexpr vec() {}
 
   template <arithmetic... Args>
     requires(sizeof...(Args) == Cap)

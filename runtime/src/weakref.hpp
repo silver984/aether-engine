@@ -16,8 +16,7 @@ namespace aether {
 template <typename T>
 class weakref final {
  public:
-  weakref() = default;
-  weakref(std::nullptr_t) {}
+  weakref() {}
 
   weakref(weakref const& r)
     : _ptr(r._ptr)
@@ -50,10 +49,10 @@ class weakref final {
   void detach() {
     if (!_block)
       return;
-    countedrefblock* oldblk = std::exchange(_block, nullptr);
-    _ptr                    = nullptr;
-    if (--oldblk->weakcount == 0 && oldblk->strongcount == 0)
-      oldblk->freeself();
+    countedrefblock* oldblock = std::exchange(_block, nullptr);
+    _ptr                      = nullptr;
+    if (--oldblock->weakcount == 0 && oldblock->strongcount == 0)
+      oldblock->freeself();
   }
 
   strongref<T> get() const {

@@ -21,7 +21,7 @@ struct glvtx {
 
 class glvtxbuf final {
  public:
-  glvtxbuf()                = default;
+  glvtxbuf() {}
   glvtxbuf(glvtxbuf const&) = delete;
   glvtxbuf(glvtxbuf&&);
 
@@ -50,7 +50,7 @@ class glvtxbuf final {
 
 class glvtxarr final {
  public:
-  glvtxarr()                = default;
+  glvtxarr() {}
   glvtxarr(glvtxarr const&) = delete;
   glvtxarr(glvtxarr&& o);
 

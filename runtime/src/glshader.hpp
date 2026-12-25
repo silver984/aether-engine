@@ -49,7 +49,7 @@ void main() {
 
 class glshader final {
  public:
-  glshader()                = default;
+  glshader() {}
   glshader(glshader const&) = delete;
   glshader(glshader&& o);
 

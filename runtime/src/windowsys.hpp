@@ -12,7 +12,7 @@ namespace aether {
 
 class windowsys final {
  public:
-  windowsys() = default;
+  windowsys() {}
 
  private:
   void _init();

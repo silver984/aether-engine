@@ -17,7 +17,7 @@ namespace aether {
 
 class rendersys final {
  public:
-  rendersys() = default;
+  rendersys() {}
 
  private:
   static void GLAPIENTRY _gllog(u32 src, u32 type, u32 id, u32 severity, int len, char const* msg, void const* data);

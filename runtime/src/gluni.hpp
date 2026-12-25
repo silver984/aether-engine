@@ -16,7 +16,7 @@ namespace aether {
 
 class gluni final {
  public:
-  gluni() = default;
+  gluni() {}
 
   static gluni from(glprog const& p, std::string_view s);
 

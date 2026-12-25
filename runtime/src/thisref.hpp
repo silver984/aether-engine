@@ -21,8 +21,8 @@ class thisref {
   thisref& operator=(thisref&&) {}
 
  protected:
-  thisref()          = default;
-  virtual ~thisref() = default;
+  thisref() {}
+  virtual ~thisref() {}
 
   strongref<T> _strongthis() const {
     return _w.get();

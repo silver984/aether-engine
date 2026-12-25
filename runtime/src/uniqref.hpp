@@ -19,7 +19,7 @@ namespace aether {
 template <typename T>
 class uniqref final {
  public:
-  uniqref() = default;
+  uniqref() {}
   uniqref(std::nullptr_t) {}
   uniqref(uniqref const&) = delete;
 

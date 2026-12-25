@@ -44,7 +44,7 @@ using logfmtstr_identt = std::type_identity_t<logfmtstr<T...>>;
 
 class logsys final {
  public:
-  logsys() = default;
+  logsys() {}
 
   template <typename... T>
   void trace(logfmtstr_identt<T...> fmt, T&&... args) {

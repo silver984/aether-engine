@@ -13,6 +13,7 @@
 
 namespace aether {
 
+/* todo: components */
 class node final : public thisref<node> {
  public:
   node(context const* ctx)
@@ -20,9 +21,14 @@ class node final : public thisref<node> {
 
   static strongref<node> create(context const* ctx);
 
-  void addchild(strongref<node> const& o);
-  bool rmvchild(strongref<node> const& o);
-  bool contains(strongref<node> const& o);
+  bool addchild(strongref<node> const& o);
+
+  bool removechild(strongref<node> const& o);
+  bool removefromparent();
+
+  bool containschild(strongref<node> const& o);
+
+  strongref<class scene> getscene() const;
 
  private:
   void _update(float dt);
@@ -32,7 +38,10 @@ class node final : public thisref<node> {
 
   std::vector<strongref<node>> _children;
   weakref<node>                _parent;
-  context const*               _ctx;
+  weakref<class scene>         _scene;
+  context const* const         _ctx;
+
+  friend class scene;
 };
 
 }

@@ -4,41 +4,71 @@
 */
 
 #include "node.hpp"
+#include "assert.hpp"
+#include "scene.hpp"
 
 #include <algorithm>
 
 namespace aether {
 
 strongref<node> node::create(context const* ctx) {
-  node* ptr = mem::alloc<node>(ctx);
-  if (!ptr)
+  AETHER_ASSERTNULL(ctx);
+  node* p = mem::alloc<node>(ctx);
+  if (!p)
     return nullptr;
-  strongref<node> o(ptr);
+  strongref<node> o(p);
   if (!o)
-    mem::free(ptr);
+    mem::free(p);
   return o;
 }
 
-void node::addchild(strongref<node> const& o) {
-  strongref<node> s = _strongthis();
-  if (!o || o == s || o->_isdescendentof(s))
-    return;
-  strongref<node> p = o->_parent.get();
-  if (p)
-    p->rmvchild(o);
-  o->_parent = _strongthis();
+bool node::addchild(strongref<node> const& o) {
+  strongref<node> s = this->_strongthis();
+  if (!o || o == s || o->_isdescendentof(s) || containschild(o))
+    return false;
+  o->removefromparent();
+  o->_parent = this->_strongthis();
   _children.push_back(o);
+  return true;
 }
 
-bool node::contains(strongref<node> const& o) {
+bool node::removechild(strongref<node> const& o) {
+  if (o == this->_strongthis())
+    return false;
+  /* internal equality check via == operator */
+  return std::erase(_children, o) != 0;
+}
+
+bool node::removefromparent() {
+  strongref<node> p = _parent.get();
+  if (!p)
+    return false;
+  p->removechild(this->_strongthis());
+  return true;
+}
+
+bool node::containschild(strongref<node> const& o) {
   if (!o)
     return false;
+  /* internal equality check via == operator also */
   bool f = std::ranges::contains(_children, o);
   return f;
 }
 
-bool node::_isdescendentof(strongref<node> const& o) const {
+strongref<scene> node::getscene() const {
   /* walk up the tree */
+  /* root node has the scene stored as weak reference */
+  strongref<node> o = this->_strongthis();
+  while (o) {
+    if (strongref<scene> s = o->_scene.get())
+      return s;
+    o = o->_parent.get();
+  }
+  return nullptr;
+}
+
+bool node::_isdescendentof(strongref<node> const& o) const {
+  /* walk up the tree starting from the parent */
   strongref<node> p = o->_parent.get();
   while (p) {
     if (p == o)

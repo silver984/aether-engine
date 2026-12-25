@@ -19,7 +19,7 @@ namespace aether {
 template <typename T>
 class strongref final {
  public:
-  strongref() = default;
+  strongref() {}
   strongref(std::nullptr_t) {}
 
   /*
