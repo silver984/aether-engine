@@ -67,6 +67,16 @@ strongref<scene> node::getscene() const {
   return nullptr;
 }
 
+void node::_update(float dt) {
+  for (strongref<nodecomp> const& o : _comps)
+    o->_update(dt);
+}
+
+void node::_draw() {
+  for (strongref<nodecomp> const& o : _comps)
+    o->_draw();
+}
+
 bool node::_isdescendentof(strongref<node> const& o) const {
   /* walk up the tree starting from the parent */
   strongref<node> p = o->_parent.get();

@@ -39,6 +39,7 @@ class mem final {
   static u64 heapsize() {
     return _heapsize;
   }
+
   static u64 totalheapsize() {
     return _totalheapsize;
   }

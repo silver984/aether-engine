@@ -10,10 +10,12 @@
 #include "mem.hpp"
 #include "node.hpp"
 
-#include <concepts>
 #include <utility>
 
 namespace aether {
+
+template <typename T>
+concept isscene = std::derived_from<T, class scene> && !std::same_as<T, class scene>;
 
 class scene : public thisref<scene> {
  public:
@@ -22,7 +24,9 @@ class scene : public thisref<scene> {
 
   virtual ~scene() {}
 
-  template <std::derived_from<scene> T, typename... Args>
+  /* couldve been uniqref instead but strongref is better suited for lua */
+  /* forcing ownership on that kind of language just isnt idiomatic */
+  template <isscene T, typename... Args>
   static strongref<T> create(context const* ctx, Args&&... args) {
     AETHER_ASSERTNULL(ctx);
     T* p = mem::alloc<T>(ctx, std::forward<Args>(args)...);

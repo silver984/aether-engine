@@ -7,13 +7,13 @@
 #define __AETHER_NODE_HPP__
 
 #include "context.hpp"
+#include "nodecomp.hpp"
 #include "ref.hpp"
 
 #include <vector>
 
 namespace aether {
 
-/* todo: components */
 class node final : public thisref<node> {
  public:
   node(context const* ctx)
@@ -28,6 +28,48 @@ class node final : public thisref<node> {
 
   bool containschild(strongref<node> const& o);
 
+  template <isnodecomp T>
+  strongref<T> addcomp() {
+    /* if component already found, return it */
+    if (strongref<T> c = getcomp<T>())
+      return c;
+    T* p = mem::alloc<T>(_ctx, this->_strongthis());
+    if (!p)
+      return nullptr;
+    strongref<T> o(p);
+    if (!o) {
+      mem::free(p);
+      return nullptr;
+    }
+    _comps.push_back(o);
+    return o;
+  }
+
+  template <isnodecomp T>
+  strongref<T> getcomp() const {
+    /* im not sure how bad this is */
+    /* but before nerding out about probable performance, actually provide benchmarks */
+    /* eitherway, this function should never be called per frame */
+    for (strongref<nodecomp> const& c : _comps) {
+      if (strongref<T> o = dynamic_strong_cast<T>(c))
+        return o;
+    }
+    return nullptr;
+  }
+
+  template <isnodecomp T>
+  bool removecomp() {
+    strongref<T> c = getcomp<T>();
+    /* false if component is null (not found) or if its in use somewhere else (presumably another component) */
+    /* components can use other components as dependencies */
+    /* because of this, arbitrary removals are guarded */
+    if (!c || c.strongcount() > 1)
+      return false;
+    strongref<nodecomp> o = static_strong_cast<nodecomp>(c);
+    std::erase(_comps, o);
+    return true;
+  }
+
   strongref<class scene> getscene() const;
 
  private:
@@ -36,10 +78,11 @@ class node final : public thisref<node> {
 
   bool _isdescendentof(strongref<node> const& o) const;
 
-  std::vector<strongref<node>> _children;
-  weakref<node>                _parent;
-  weakref<class scene>         _scene;
-  context const* const         _ctx;
+  std::vector<strongref<node>>     _children;
+  std::vector<strongref<nodecomp>> _comps;
+  weakref<node>                    _parent;
+  weakref<class scene>             _scene;
+  context const* const             _ctx;
 
   friend class scene;
 };
