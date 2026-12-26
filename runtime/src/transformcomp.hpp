@@ -90,14 +90,14 @@ class transformcomp : public nodecomp {
   vec2f _pos;
   vec2f _size;
   /* normalized */
-  vec2f _anchor;
+  vec2f _anchor{0.5f};
   vec2f _shear;
   vec2f _scale{1.f};
 
   /* degrees */
   float _rot = 0.f;
 
-  vec2<bool> _flip;
+  vec2<bool> _flip{false};
 
   bool _dirty = false;
 };
