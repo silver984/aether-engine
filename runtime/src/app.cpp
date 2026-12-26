@@ -45,12 +45,14 @@ void app::_init() {
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, SDL_GL_CONTEXT_DEBUG_FLAG);
   _window._init();
   _renderer._init(&_logger, _window._hnd);
-  _ctx       = context(&_logger, &_window, &_renderer);
+  _ctx = context(&_logger, &_window, &_renderer, &_scene);
+  _scene._init(&_ctx);
   _isrunning = true;
 }
 
 void app::_shutdown() {
   /* LIFO shutdown */
+  _scene._shutdown();
   _renderer._shutdown();
   _window._shutdown();
   SDL_Quit();
@@ -68,10 +70,13 @@ void app::_pollevents() {
   }
 }
 
-void app::_update(float dt) {}
+void app::_update(float dt) {
+  _scene._update(dt);
+}
 
 void app::_draw() {
   _renderer._begin();
+  _scene._draw();
   _renderer._end(_window._hnd);
 }
 

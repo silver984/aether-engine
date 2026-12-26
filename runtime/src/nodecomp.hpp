@@ -11,29 +11,37 @@
 
 namespace aether {
 
-template <typename T>
-concept isnodecomp = std::derived_from<T, class nodecomp> && !std::same_as<T, class nodecomp>;
-
 class nodecomp {
  public:
-  nodecomp(context const* ctx, strongref<class node> const& n)
-    : _node(n)
-    , _ctx(ctx) {}
+  nodecomp(context const* ctx)
+    : _ctx(ctx) {}
 
   virtual ~nodecomp() {}
 
  protected:
+  virtual bool _init(void* data) {
+    return true;
+  }
+
   /* not all components need to update and draw */
   /* maybe consider a different approach? */
-  void _update(float dt) {}
-  void _draw() {}
+
+  virtual void _update(float dt) {}
+  virtual void _draw() {}
 
  private:
+  bool _initnvi(void* data) {
+    return _init(data);
+  }
+
   weakref<class node>  _node;
   context const* const _ctx;
 
   friend class node;
 };
+
+template <typename T>
+concept isnodecomp = std::derived_from<T, nodecomp> && !std::same_as<T, nodecomp>;
 
 }
 

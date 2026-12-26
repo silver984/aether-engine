@@ -9,6 +9,7 @@
 #include "context.hpp"
 #include "logsys.hpp"
 #include "rendersys.hpp"
+#include "scenesys.hpp"
 #include "windowsys.hpp"
 
 #include <SDL3/SDL.h>
@@ -33,6 +34,7 @@ class app final {
   logsys    _logger;
   windowsys _window;
   rendersys _renderer;
+  scenesys  _scene;
 
   context _ctx;
 

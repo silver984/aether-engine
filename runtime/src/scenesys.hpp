@@ -7,6 +7,7 @@
 #define __AETHER_SCENESYS_HPP__
 
 #include "context.hpp"
+#include "mem.hpp"
 #include "scene.hpp"
 
 namespace aether {
@@ -20,12 +21,22 @@ class scenesys final {
   scenesys& operator=(scenesys const&) = delete;
   scenesys& operator=(scenesys&&)      = delete;
 
-  template <isscene T, typename... Args>
-  bool switchto(Args&&... args) {
+  template <isscene T>
+  bool switchto(void* data = nullptr) {
+    /* return if theres already a pending scene */
     if (_pendingscene)
-      return false; /* theres already a pending scene */
-    _pendingscene = scene::create<T>(_ctx, std::forward<Args>(args)...);
-    return _pendingscene != nullptr;
+      return false;
+    T* p = mem::alloc<T>(_ctx);
+    if (!p)
+      return false;
+    strongref<T> s(p);
+    if (!s)
+      return false;
+    if (s && s->_initnvi(data)) {
+      _pendingscene = s;
+      return true;
+    }
+    return false;
   }
 
  private:

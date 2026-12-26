@@ -15,7 +15,7 @@ namespace aether {
 
 class gltex final {
  public:
-  gltex()             = default;
+  gltex() {}
   gltex(gltex const&) = delete;
   gltex(gltex&& o);
 

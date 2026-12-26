@@ -29,20 +29,23 @@ class node final : public thisref<node> {
   bool containschild(strongref<node> const& o);
 
   template <isnodecomp T>
-  strongref<T> addcomp() {
+  strongref<T> addcomp(void* data) {
     /* if component already found, return it */
     if (strongref<T> c = getcomp<T>())
       return c;
-    T* p = mem::alloc<T>(_ctx, this->_strongthis());
+    T* p = mem::alloc<T>(_ctx);
     if (!p)
       return nullptr;
     strongref<T> o(p);
-    if (!o) {
-      mem::free(p);
-      return nullptr;
+    if (o) {
+      o->_node = this->_weakthis();
+      if (o->_initnvi(data)) {
+        _comps.push_back(o);
+        return o;
+      }
     }
-    _comps.push_back(o);
-    return o;
+    mem::free(p);
+    return nullptr;
   }
 
   template <isnodecomp T>
@@ -67,6 +70,7 @@ class node final : public thisref<node> {
       return false;
     strongref<nodecomp> o = static_strong_cast<nodecomp>(c);
     std::erase(_comps, o);
+    o->_node.detach();
     return true;
   }
 
