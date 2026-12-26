@@ -15,7 +15,7 @@ class testscene : public scene {
   using scene::scene;
 
  protected:
-  bool _init(void* data) override;
+  bool _init(void*) override;
 };
 
 }

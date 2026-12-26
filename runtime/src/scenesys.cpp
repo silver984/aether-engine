@@ -22,7 +22,7 @@ void scenesys::_shutdown() {
 
 void scenesys::_update(float dt) {
   if (_pendingscene)
-    /* curscene should release here, enforced by copy operator */
+    /* curscene releases here, enforced by copy operator */
     /* unless referenced somewhere else */
     _curscene = _pendingscene;
   if (_curscene)

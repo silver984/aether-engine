@@ -10,6 +10,7 @@
 #include "nodecomp.hpp"
 #include "ref.hpp"
 
+#include <span>
 #include <vector>
 
 namespace aether {
@@ -29,7 +30,7 @@ class node final : public thisref<node> {
   bool containschild(strongref<node> const& o);
 
   template <isnodecomp T>
-  strongref<T> addcomp(void* data) {
+  strongref<T> addcomp(void* data = nullptr) {
     /* if component already found, return it */
     if (strongref<T> c = getcomp<T>())
       return c;
@@ -70,17 +71,32 @@ class node final : public thisref<node> {
       return false;
     strongref<nodecomp> o = static_strong_cast<nodecomp>(c);
     std::erase(_comps, o);
-    o->_node.detach();
+    o->_owner.detach();
     return true;
   }
 
+  strongref<node> parent() const {
+    return _parent.get();
+  }
+
   strongref<class scene> getscene() const;
+
+  std::span<strongref<node> const> children() const {
+    return _children;
+  }
+
+  std::span<strongref<nodecomp> const> comps() const {
+    return _comps;
+  }
 
  private:
   void _update(float dt);
   void _draw();
 
   bool _isdescendentof(strongref<node> const& o) const;
+
+  void _on_parented() const;
+  void _on_removed() const;
 
   std::vector<strongref<node>>     _children;
   std::vector<strongref<nodecomp>> _comps;

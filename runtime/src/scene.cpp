@@ -7,7 +7,7 @@
 
 namespace aether {
 
-bool scene::_init(void* data) {
+bool scene::_init(void*) {
   _root = node::create(_ctx);
   if (!_root)
     return false;

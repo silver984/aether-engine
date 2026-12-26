@@ -8,8 +8,8 @@
 
 namespace aether {
 
-bool testscene::_init(void* data) {
-  if (!scene::_init(data))
+bool testscene::_init(void*) {
+  if (!scene::_init(nullptr))
     return false;
   logsys* l = this->_ctx->logger;
   l->info("wsp");

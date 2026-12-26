@@ -18,23 +18,28 @@ class nodecomp {
 
   virtual ~nodecomp() {}
 
+  strongref<class node> owner() const {
+    return _owner.get();
+  }
+
  protected:
-  virtual bool _init(void* data) {
+  virtual bool _init(void*) {
     return true;
   }
 
-  /* not all components need to update and draw */
-  /* maybe consider a different approach? */
-
   virtual void _update(float dt) {}
+  virtual void _visit() {}
   virtual void _draw() {}
+
+  virtual void _on_owner_parented() {}
+  virtual void _on_owner_removed() {}
 
  private:
   bool _initnvi(void* data) {
     return _init(data);
   }
 
-  weakref<class node>  _node;
+  weakref<class node>  _owner;
   context const* const _ctx;
 
   friend class node;

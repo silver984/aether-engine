@@ -38,6 +38,9 @@ class vec final {
   constexpr vec(Args... args)
     : _v((T) args...) {}
 
+  constexpr vec(T o)
+    : _v(o) {}
+
   template <typename Self>
   constexpr decltype(auto) operator[](this Self&& s, u64 i) {
     return std::forward_like<Self>(s._v[i]);

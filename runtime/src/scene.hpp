@@ -22,7 +22,7 @@ class scene : public thisref<scene> {
   }
 
  protected:
-  virtual bool _init(void* data);
+  virtual bool _init(void*);
   virtual void _update(float dt);
   virtual void _draw();
 

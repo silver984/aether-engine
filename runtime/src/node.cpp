@@ -27,8 +27,9 @@ bool node::addchild(strongref<node> const& o) {
   if (!o || o == s || o->_isdescendentof(s) || containschild(o))
     return false;
   o->removefromparent();
-  o->_parent = this->_strongthis();
   _children.push_back(o);
+  o->_parent = this->_strongthis();
+  o->_on_parented();
   return true;
 }
 
@@ -36,7 +37,10 @@ bool node::removechild(strongref<node> const& o) {
   if (o == this->_strongthis())
     return false;
   /* internal equality check via == operator */
-  return std::erase(_children, o) != 0;
+  bool v = std::erase(_children, o) != 0;
+  if (v)
+    o->_on_removed();
+  return v;
 }
 
 bool node::removefromparent() {
@@ -68,12 +72,14 @@ strongref<scene> node::getscene() const {
 }
 
 void node::_update(float dt) {
-  for (strongref<nodecomp> const& o : _comps)
+  for (auto const& o : _comps)
     o->_update(dt);
 }
 
 void node::_draw() {
-  for (strongref<nodecomp> const& o : _comps)
+  for (auto const& o : _comps)
+    o->_visit();
+  for (auto const& o : _comps)
     o->_draw();
 }
 
@@ -86,6 +92,16 @@ bool node::_isdescendentof(strongref<node> const& o) const {
     p = p->_parent.get();
   }
   return false;
+}
+
+void node::_on_parented() const {
+  for (auto const& o : _comps)
+    o->_on_owner_parented();
+}
+
+void node::_on_removed() const {
+  for (auto const& o : _comps)
+    o->_on_owner_removed();
 }
 
 }
