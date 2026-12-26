@@ -7,6 +7,8 @@
 #include "assert.hpp"
 #include "testscene.hpp"
 
+#include <utility>
+
 namespace aether {
 
 void scenesys::_init(context const* ctx) {
@@ -22,9 +24,9 @@ void scenesys::_shutdown() {
 
 void scenesys::_update(float dt) {
   if (_pendingscene)
-    /* curscene releases here, enforced by copy operator */
-    /* unless referenced somewhere else */
-    _curscene = _pendingscene;
+    /* curscene and pendingscene releases here, enforced by move operator */
+    /* although curscene may still exist if referenced somewhere else */
+    _curscene = std::move(_pendingscene);
   if (_curscene)
     _curscene->_update(dt);
 }

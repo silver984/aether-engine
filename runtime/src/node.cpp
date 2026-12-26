@@ -81,12 +81,16 @@ u64 node::recursechildcount() const {
 void node::_update(float dt) {
   for (auto const& o : _comps)
     o->_update(dt);
+  for (auto const& o : _children)
+    o->_update(dt);
 }
 
 void node::_draw() {
   for (auto const& o : _comps)
     o->_visit();
   for (auto const& o : _comps)
+    o->_draw();
+  for (auto const& o : _children)
     o->_draw();
 }
 

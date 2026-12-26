@@ -35,38 +35,38 @@ class mat3 final {
   static mat3 rotrad(float v) {
     float const c = std::cos(v);
     float const s = std::sin(v);
-    mat3        o;
-    o[0, 0] = c;
-    o[0, 1] = -s;
-    o[1, 0] = s;
-    o[1, 1] = c;
+    mat3        o = iden();
+    o[0, 0]       = c;
+    o[0, 1]       = -s;
+    o[1, 0]       = s;
+    o[1, 1]       = c;
     return o;
   }
 
   static mat3 skewrad(vec2f v) {
     vec2f const t(std::tan(v[0]), std::tan(v[1]));
-    mat3        o;
-    o[0, 1] = t[0];
-    o[1, 0] = t[1];
+    mat3        o = iden();
+    o[0, 1]       = t[0];
+    o[1, 0]       = t[1];
     return o;
   }
 
   constexpr static mat3 translate(vec2f v) {
-    mat3 o;
+    mat3 o  = iden();
     o[0, 2] = v[0];
     o[1, 2] = v[1];
     return o;
   }
 
   constexpr static mat3 scale(vec2f v) {
-    mat3 o;
+    mat3 o  = iden();
     o[0, 0] = v[0];
     o[1, 1] = v[1];
     return o;
   }
 
   constexpr static mat3 orthoproj(vec2f v) {
-    mat3 o;
+    mat3 o  = iden();
     o[0, 0] = 2.f / v[0];
     o[1, 1] = -2.f / v[1];
     o[0, 2] = -1.f;

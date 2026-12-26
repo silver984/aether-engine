@@ -92,7 +92,7 @@ class transformcomp : public nodecomp {
   /* normalized */
   vec2f _anchor;
   vec2f _shear;
-  vec2f _scale;
+  vec2f _scale{1.f};
 
   /* degrees */
   float _rot = 0.f;

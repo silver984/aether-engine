@@ -56,17 +56,17 @@ void transformcomp::setanchor(vec2f o) {
 
 void transformcomp::setanchorx(float o) {
   o = std::clamp(o, 0.f, 1.f);
-  if (_size[0] == o)
+  if (_anchor[0] == o)
     return;
-  _size[0] = o;
+  _anchor[0] = o;
   _recursedirty();
 }
 
 void transformcomp::setanchory(float o) {
   o = std::clamp(o, 0.f, 1.f);
-  if (_size[1] == o)
+  if (_anchor[1] == o)
     return;
-  _size[1] = o;
+  _anchor[1] = o;
   _recursedirty();
 }
 
