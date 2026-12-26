@@ -14,13 +14,15 @@ namespace aether {
 class nodecomp {
  public:
   nodecomp(context const* ctx)
-    : _ctx(ctx) {}
+    : ctx(ctx) {}
 
   virtual ~nodecomp() {}
 
   strongref<class node> owner() const {
     return _owner.get();
   }
+
+  context const* const ctx;
 
  protected:
   virtual bool _init(void*) {
@@ -39,8 +41,7 @@ class nodecomp {
     return _init(data);
   }
 
-  weakref<class node>  _owner;
-  context const* const _ctx;
+  weakref<class node> _owner;
 
   friend class node;
 };

@@ -31,7 +31,7 @@ class app final {
   void _update(float dt);
   void _draw();
 
-  logsys    _logger;
+  logsys    _log;
   windowsys _window;
   rendersys _renderer;
   scenesys  _scene;

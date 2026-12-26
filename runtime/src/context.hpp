@@ -9,7 +9,7 @@
 namespace aether {
 
 struct context final {
-  class logsys*    logger;
+  class logsys*    log;
   class windowsys* window;
   class rendersys* renderer;
   class scenesys*  scene;

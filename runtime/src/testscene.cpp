@@ -5,14 +5,19 @@
 
 #include "testscene.hpp"
 #include "logsys.hpp"
+#include "node.hpp"
+#include "testcomp.hpp"
 
 namespace aether {
 
 bool testscene::_init(void*) {
   if (!scene::_init(nullptr))
     return false;
-  logsys* l = this->_ctx->logger;
+  logsys* l = this->ctx->log;
   l->info("wsp");
+  strongref<node> n = node::create(ctx);
+  n->addcomp<testcomp>();
+  this->add(n);
   return true;
 }
 

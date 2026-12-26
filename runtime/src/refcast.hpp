@@ -17,8 +17,8 @@ struct refcast final {
   template <typename To, typename From>
   static strongref<To> static_strong_cast(strongref<From> const& r) {
     strongref<To> o;
-    o._ptr = static_cast<To*>(r._ptr);
-    o._blk = r._blk;
+    o._ptr   = static_cast<To*>(r._ptr);
+    o._block = r._block;
     o._retain();
     return o;
   }
@@ -29,8 +29,8 @@ struct refcast final {
     if (!ptr)
       return nullptr;
     strongref<To> o;
-    o._ptr = ptr;
-    o._blk = r._blk;
+    o._ptr   = ptr;
+    o._block = r._block;
     o._retain();
     return o;
   }
@@ -38,8 +38,8 @@ struct refcast final {
   template <typename To, typename From>
   static uniqref<To> static_uniq_cast(uniqref<From> r) {
     uniqref<To> o;
-    o._ptr = static_cast<To*>(std::exchange(r._ptr, nullptr));
-    o._blk = std::exchange(r._blk, nullptr);
+    o._ptr   = static_cast<To*>(std::exchange(r._ptr, nullptr));
+    o._block = std::exchange(r._block, nullptr);
     return o;
   }
 
@@ -49,9 +49,9 @@ struct refcast final {
     if (!ptr)
       return nullptr;
     uniqref<To> o;
-    o._ptr = ptr;
-    r._ptr = nullptr;
-    o._blk = std::exchange(r._blk, nullptr);
+    o._ptr   = ptr;
+    r._ptr   = nullptr;
+    o._block = std::exchange(r._block, nullptr);
     return o;
   }
 };

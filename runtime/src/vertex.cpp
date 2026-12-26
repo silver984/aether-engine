@@ -3,7 +3,7 @@
 ** SPDX-License-Identifier: GPL-3.0
 */
 
-#include "glvtx.hpp"
+#include "vertex.hpp"
 #include "assert.hpp"
 
 #include <glad/glad.h>
@@ -13,36 +13,36 @@
 
 namespace aether {
 
-glvtxbuf::glvtxbuf(glvtxbuf&& o) {
+vertexbuf::vertexbuf(vertexbuf&& o) {
   _mov(o);
 }
 
-glvtxbuf::~glvtxbuf() {
+vertexbuf::~vertexbuf() {
   release();
 }
 
-glvtxbuf& glvtxbuf::operator=(glvtxbuf&& o) {
+vertexbuf& vertexbuf::operator=(vertexbuf&& o) {
   return _mov(o);
 }
 
-glvtxbuf glvtxbuf::gen() {
-  glvtxbuf o;
+vertexbuf vertexbuf::gen() {
+  vertexbuf o;
   glGenBuffers(1, &o._id);
   return o;
 }
 
-void glvtxbuf::upload(std::span<glvtx const> vtxs) {
+void vertexbuf::upload(std::span<vertex const> vtxs) {
   AETHER_ASSERT(_curbound() == _id);
   glBufferData(GL_ARRAY_BUFFER, vtxs.size_bytes(), (void*) vtxs.data(), GL_STATIC_DRAW);
-  glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(glvtx), (void*) offsetof(glvtx, pos));
-  glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(glvtx), (void*) offsetof(glvtx, texuv));
-  glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(glvtx), (void*) offsetof(glvtx, color));
+  glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(vertex), (void*) offsetof(vertex, pos));
+  glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(vertex), (void*) offsetof(vertex, texuv));
+  glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(vertex), (void*) offsetof(vertex, color));
   glEnableVertexAttribArray(0);
   glEnableVertexAttribArray(1);
   glEnableVertexAttribArray(2);
 }
 
-void glvtxbuf::bind() {
+void vertexbuf::bind() {
   AETHER_ASSERT(_id != 0);
   u32 const cur = _curbound();
   if (cur == _id)
@@ -51,19 +51,19 @@ void glvtxbuf::bind() {
   glBindBuffer(GL_ARRAY_BUFFER, _id);
 }
 
-void glvtxbuf::unbind() {
+void vertexbuf::unbind() {
   AETHER_ASSERT(_curbound() == _id);
   glBindBuffer(GL_ARRAY_BUFFER, _prevbound);
 }
 
-void glvtxbuf::release() {
+void vertexbuf::release() {
   if (_id == 0)
     return;
   glDeleteBuffers(1, &_id);
   _id = 0;
 }
 
-glvtxbuf& glvtxbuf::_mov(glvtxbuf& o) {
+vertexbuf& vertexbuf::_mov(vertexbuf& o) {
   if (this == &o)
     return *this;
   release();
@@ -71,32 +71,32 @@ glvtxbuf& glvtxbuf::_mov(glvtxbuf& o) {
   return *this;
 }
 
-u32 glvtxbuf::_curbound() const {
+u32 vertexbuf::_curbound() const {
   int o{};
   glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &o);
   AETHER_ASSERT(o >= 0);
   return (u32) o;
 }
 
-glvtxarr::glvtxarr(glvtxarr&& o) {
+vertexarr::vertexarr(vertexarr&& o) {
   _mov(o);
 }
 
-glvtxarr::~glvtxarr() {
+vertexarr::~vertexarr() {
   release();
 }
 
-glvtxarr& glvtxarr::operator=(glvtxarr&& o) {
+vertexarr& vertexarr::operator=(vertexarr&& o) {
   return _mov(o);
 }
 
-glvtxarr glvtxarr::gen() {
-  glvtxarr o;
+vertexarr vertexarr::gen() {
+  vertexarr o;
   glGenVertexArrays(1, &o._id);
   return o;
 }
 
-void glvtxarr::bind() {
+void vertexarr::bind() {
   u32 const cur = _curbound();
   if (cur == _id)
     return;
@@ -104,19 +104,19 @@ void glvtxarr::bind() {
   glBindVertexArray(_id);
 }
 
-void glvtxarr::unbind() {
+void vertexarr::unbind() {
   AETHER_ASSERT(_curbound() == _id);
   glBindVertexArray(_prevbound);
 }
 
-void glvtxarr::release() {
+void vertexarr::release() {
   if (_id == 0)
     return;
   glDeleteVertexArrays(1, &_id);
   _id = 0;
 }
 
-glvtxarr& glvtxarr::_mov(glvtxarr& o) {
+vertexarr& vertexarr::_mov(vertexarr& o) {
   if (this == &o)
     return *this;
   release();
@@ -124,7 +124,7 @@ glvtxarr& glvtxarr::_mov(glvtxarr& o) {
   return *this;
 }
 
-u32 glvtxarr::_curbound() const {
+u32 vertexarr::_curbound() const {
   int o{};
   glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &o);
   AETHER_ASSERT(o >= 0);

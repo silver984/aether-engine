@@ -3,8 +3,8 @@
 ** SPDX-License-Identifier: GPL-3.0
 */
 
-#ifndef __AETHER_GLTEX_HPP__
-#define __AETHER_GLTEX_HPP__
+#ifndef __AETHER_TEXTURE_HPP__
+#define __AETHER_TEXTURE_HPP__
 
 #include "int.hpp"
 #include "vectypes.hpp"
@@ -13,18 +13,18 @@
 
 namespace aether {
 
-class gltex final {
+class texture final {
  public:
-  gltex() {}
-  gltex(gltex const&) = delete;
-  gltex(gltex&& o);
+  texture() {}
+  texture(texture const&) = delete;
+  texture(texture&& o);
 
-  ~gltex();
+  ~texture();
 
-  gltex& operator=(gltex const&) = delete;
-  gltex& operator=(gltex&& o);
+  texture& operator=(texture const&) = delete;
+  texture& operator=(texture&& o);
 
-  static gltex gen();
+  static texture gen();
 
   void spec(u8* data, vec2i bounds, u32 internalfmt, u32 fmt);
 
@@ -36,7 +36,7 @@ class gltex final {
   void release();
 
  private:
-  gltex& _mov(gltex& o);
+  texture& _mov(texture& o);
 
   u32 _curbound() const;
 

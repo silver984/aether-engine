@@ -3,22 +3,22 @@
 ** SPDX-License-Identifier: GPL-3.0
 */
 
-#ifndef __AETHER_GLUNI_HPP__
-#define __AETHER_GLUNI_HPP__
+#ifndef __AETHER_UNIFORM_HPP__
+#define __AETHER_UNIFORM_HPP__
 
-#include "glprog.hpp"
 #include "mat3.hpp"
+#include "shaderprog.hpp"
 #include "vectypes.hpp"
 
 #include <string_view>
 
 namespace aether {
 
-class gluni final {
+class uniform final {
  public:
-  gluni() {}
+  uniform() {}
 
-  static gluni from(glprog const& p, std::string_view s);
+  static uniform from(shaderprog const& p, std::string_view s);
 
   void mat3fv(mat3 const& o);
   void uni4f(vec4f o);

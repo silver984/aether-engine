@@ -3,7 +3,7 @@
 ** SPDX-License-Identifier: GPL-3.0
 */
 
-#include "glprog.hpp"
+#include "shaderprog.hpp"
 #include "assert.hpp"
 
 #include <glad/glad.h>
@@ -12,37 +12,37 @@
 
 namespace aether {
 
-glprog::glprog(glprog&& o) {
+shaderprog::shaderprog(shaderprog&& o) {
   _mov(o);
 }
 
-glprog::~glprog() {
+shaderprog::~shaderprog() {
   release();
 }
 
-glprog& glprog::operator=(glprog&& o) {
+shaderprog& shaderprog::operator=(shaderprog&& o) {
   return _mov(o);
 }
 
-glprog glprog::create() {
-  glprog o;
+shaderprog shaderprog::create() {
+  shaderprog o;
   o._id = glCreateProgram();
   return o;
 }
 
-void glprog::attach(glshader const& s) {
+void shaderprog::attach(shader const& s) {
   AETHER_ASSERT(_id != 0);
   AETHER_ASSERT(s._id != 0);
   glAttachShader(_id, s._id);
 }
 
-void glprog::detach(glshader const& s) {
+void shaderprog::detach(shader const& s) {
   AETHER_ASSERT(_id != 0);
   AETHER_ASSERT(s._id != 0);
   glDetachShader(_id, s._id);
 }
 
-void glprog::use() {
+void shaderprog::use() {
   AETHER_ASSERT(_id != 0);
   u32 const cur = _curuse();
   if (cur == _id)
@@ -51,12 +51,12 @@ void glprog::use() {
   glUseProgram(_id);
 }
 
-void glprog::unuse() {
+void shaderprog::unuse() {
   AETHER_ASSERT(_curuse() == _id);
   glUseProgram(_prevuse);
 }
 
-bool glprog::link() {
+bool shaderprog::link() {
   AETHER_ASSERT(_id != 0);
   glLinkProgram(_id);
   int res{};
@@ -64,14 +64,14 @@ bool glprog::link() {
   return res == GL_TRUE;
 }
 
-void glprog::release() {
+void shaderprog::release() {
   if (_id == 0)
     return;
   glDeleteProgram(_id);
   _id = 0;
 }
 
-glprog& glprog::_mov(glprog& o) {
+shaderprog& shaderprog::_mov(shaderprog& o) {
   if (this == &o)
     return *this;
   release();
@@ -79,7 +79,7 @@ glprog& glprog::_mov(glprog& o) {
   return *this;
 }
 
-u32 glprog::_curuse() const {
+u32 shaderprog::_curuse() const {
   int o{};
   glGetIntegerv(GL_CURRENT_PROGRAM, &o);
   AETHER_ASSERT(o >= 0);

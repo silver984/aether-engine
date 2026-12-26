@@ -3,7 +3,7 @@
 ** SPDX-License-Identifier: GPL-3.0
 */
 
-#include "gltex.hpp"
+#include "texture.hpp"
 #include "assert.hpp"
 
 #include <glad/glad.h>
@@ -12,37 +12,37 @@
 
 namespace aether {
 
-gltex::gltex(gltex&& o) {
+texture::texture(texture&& o) {
   _mov(o);
 }
 
-gltex::~gltex() {
+texture::~texture() {
   release();
 }
 
-gltex& gltex::operator=(gltex&& o) {
+texture& texture::operator=(texture&& o) {
   return _mov(o);
 }
 
-gltex gltex::gen() {
-  gltex o;
+texture texture::gen() {
+  texture o;
   glGenTextures(1, &o._id);
   return o;
 }
 
-void gltex::spec(u8* data, vec2i bounds, u32 internalfmt, u32 fmt) {
+void texture::spec(u8* data, vec2i bounds, u32 internalfmt, u32 fmt) {
   AETHER_ASSERT(_curbound() == _id);
   glTexImage2D(GL_TEXTURE_2D, 0, internalfmt, bounds[0], bounds[1], 0, fmt, GL_UNSIGNED_BYTE, (void*) data);
   setfilter(GL_NEAREST);
 }
 
-void gltex::setfilter(u32 f) {
+void texture::setfilter(u32 f) {
   AETHER_ASSERT(_curbound() == _id);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, f);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, f);
 }
 
-void gltex::bind(u32 unit) {
+void texture::bind(u32 unit) {
   AETHER_ASSERT(_id != 0);
   u32 const cur = _curbound();
   if (cur == _id)
@@ -52,19 +52,19 @@ void gltex::bind(u32 unit) {
   glBindTexture(GL_TEXTURE_2D, _id);
 }
 
-void gltex::unbind() {
+void texture::unbind() {
   AETHER_ASSERT(_curbound() == _id);
   glBindTexture(GL_TEXTURE_2D, _prevbound);
 }
 
-void gltex::release() {
+void texture::release() {
   if (_id == 0)
     return;
   glDeleteTextures(1, &_id);
   _id = 0;
 }
 
-gltex& gltex::_mov(gltex& o) {
+texture& texture::_mov(texture& o) {
   if (this == &o)
     return *this;
   release();
@@ -72,7 +72,7 @@ gltex& gltex::_mov(gltex& o) {
   return *this;
 }
 
-u32 gltex::_curbound() const {
+u32 texture::_curbound() const {
   int o{};
   glGetIntegerv(GL_TEXTURE_BINDING_2D, &o);
   AETHER_ASSERT(o >= 0);

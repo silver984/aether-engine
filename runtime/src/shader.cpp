@@ -3,7 +3,7 @@
 ** SPDX-License-Identifier: GPL-3.0
 */
 
-#include "glshader.hpp"
+#include "shader.hpp"
 #include "assert.hpp"
 
 #include <glad/glad.h>
@@ -12,32 +12,32 @@
 
 namespace aether {
 
-glshader::glshader(glshader&& o) {
+shader::shader(shader&& o) {
   _mov(o);
 }
 
-glshader::~glshader() {
+shader::~shader() {
   release();
 }
 
-glshader& glshader::operator=(glshader&& o) {
+shader& shader::operator=(shader&& o) {
   return _mov(o);
 }
 
-glshader glshader::create(u32 type) {
-  glshader o;
+shader shader::create(u32 type) {
+  shader o;
   o._id = glCreateShader(type);
   return o;
 }
 
-void glshader::set(std::string_view s) {
+void shader::set(std::string_view s) {
   AETHER_ASSERT(_id != 0);
   char const* cstr = s.data();
   int const   len  = (int) s.size();
   glShaderSource(_id, 1, &cstr, &len);
 }
 
-bool glshader::compile() {
+bool shader::compile() {
   AETHER_ASSERT(_id != 0);
   glCompileShader(_id);
   int o{};
@@ -45,14 +45,14 @@ bool glshader::compile() {
   return o == GL_TRUE;
 }
 
-void glshader::release() {
+void shader::release() {
   if (_id == 0)
     return;
   glDeleteShader(_id);
   _id = 0;
 }
 
-glshader& glshader::_mov(glshader& o) {
+shader& shader::_mov(shader& o) {
   if (this == &o)
     return *this;
   release();

@@ -3,8 +3,8 @@
 ** SPDX-License-Identifier: GPL-3.0
 */
 
-#ifndef __AETHER_GLSHADER_HPP__
-#define __AETHER_GLSHADER_HPP__
+#ifndef __AETHER_SHADER_HPP__
+#define __AETHER_SHADER_HPP__
 
 #include "int.hpp"
 
@@ -12,7 +12,7 @@
 
 namespace aether {
 
-constexpr std::string_view gl_vtxshader_src = R"(
+constexpr std::string_view vertexshadersrc = R"(
 #version 330 core
 
 uniform mat3 uproj;
@@ -32,7 +32,7 @@ void main() {
 }
 )";
 
-constexpr std::string_view gl_fragshader_src = R"(
+constexpr std::string_view fragshadersrc = R"(
 #version 330 core
 
 uniform sampler2D usampler;
@@ -47,18 +47,18 @@ void main() {
 }
 )";
 
-class glshader final {
+class shader final {
  public:
-  glshader() {}
-  glshader(glshader const&) = delete;
-  glshader(glshader&& o);
+  shader() {}
+  shader(shader const&) = delete;
+  shader(shader&& o);
 
-  ~glshader();
+  ~shader();
 
-  glshader& operator=(glshader const&) = delete;
-  glshader& operator=(glshader&& o);
+  shader& operator=(shader const&) = delete;
+  shader& operator=(shader&& o);
 
-  static glshader create(u32 type);
+  static shader create(u32 type);
 
   void set(std::string_view s);
 
@@ -67,11 +67,11 @@ class glshader final {
   void release();
 
  private:
-  glshader& _mov(glshader& o);
+  shader& _mov(shader& o);
 
   u32 _id{};
 
-  friend class glprog;
+  friend class shaderprog;
 };
 
 }

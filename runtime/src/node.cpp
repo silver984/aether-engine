@@ -22,33 +22,33 @@ strongref<node> node::create(context const* ctx) {
   return o;
 }
 
-bool node::addchild(strongref<node> const& o) {
+strongref<node> node::addchild(strongref<node> const& o) {
   strongref<node> s = this->_strongthis();
   if (!o || o == s || o->_isdescendentof(s) || containschild(o))
-    return false;
+    return o;
   o->removefromparent();
   _children.push_back(o);
   o->_parent = this->_strongthis();
   o->_on_parented();
-  return true;
+  return o;
 }
 
-bool node::removechild(strongref<node> const& o) {
+strongref<node> node::removechild(strongref<node> const& o) {
   if (o == this->_strongthis())
-    return false;
+    return o;
   /* internal equality check via == operator */
   bool v = std::erase(_children, o) != 0;
   if (v)
     o->_on_removed();
-  return v;
+  return o;
 }
 
-bool node::removefromparent() {
+strongref<node> node::removefromparent() {
   strongref<node> p = _parent.get();
+  strongref<node> t = this->_strongthis();
   if (!p)
-    return false;
-  p->removechild(this->_strongthis());
-  return true;
+    return t;
+  return p->removechild(t);
 }
 
 bool node::containschild(strongref<node> const& o) {
@@ -69,6 +69,13 @@ strongref<scene> node::getscene() const {
     o = o->_parent.get();
   }
   return nullptr;
+}
+
+u64 node::recursechildcount() const {
+  u64 o = childcount();
+  for (auto const& c : _children)
+    o += c->recursechildcount();
+  return o;
 }
 
 void node::_update(float dt) {

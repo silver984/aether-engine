@@ -11,14 +11,14 @@ namespace aether {
 void rendersys::_gllog(u32 src, u32 type, u32 id, u32 severity, int len, char const* msg, void const* data) {
   AETHER_ASSERTNULL(data);
   rendersys* o = (rendersys*) data;
-  o->_logger->trace("OpenGL msg (src: {}, type: {}, id: {}, severity: {}): {}", src, type, id, severity, msg);
+  o->_log->trace("OpenGL msg (src: {}, type: {}, id: {}, severity: {}): {}", src, type, id, severity, msg);
 }
 
-void rendersys::_init(logsys* logger, SDL_Window* window) {
-  AETHER_ASSERTNULL(logger);
+void rendersys::_init(logsys* log, SDL_Window* window) {
+  AETHER_ASSERTNULL(log);
   AETHER_ASSERTNULL(window);
-  _logger = logger;
-  _glctx  = SDL_GL_CreateContext(window);
+  _log   = log;
+  _glctx = SDL_GL_CreateContext(window);
   gladLoadGLLoader((GLADloadproc) SDL_GL_GetProcAddress);
   _setdbg();
   SDL_GL_MakeCurrent(window, _glctx);

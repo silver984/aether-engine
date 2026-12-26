@@ -22,15 +22,15 @@ class rendersys final {
  private:
   static void GLAPIENTRY _gllog(u32 src, u32 type, u32 id, u32 severity, int len, char const* msg, void const* data);
 
-  void _init(logsys* logger, SDL_Window* window);
+  void _init(logsys* log, SDL_Window* window);
   void _shutdown();
 
   void _setdbg();
   void _begin();
   void _end(SDL_Window* window);
 
-  logsys*       _logger = nullptr;
-  SDL_GLContext _glctx  = nullptr;
+  logsys*       _log   = nullptr;
+  SDL_GLContext _glctx = nullptr;
 
   friend class app;
 };

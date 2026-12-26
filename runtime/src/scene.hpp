@@ -13,20 +13,22 @@ namespace aether {
 class scene : public thisref<scene> {
  public:
   scene(context const* ctx)
-    : _ctx(ctx) {}
+    : ctx(ctx) {}
 
   virtual ~scene() {}
+
+  strongref<node> add(strongref<node> const& o);
 
   strongref<node> root() const {
     return _root;
   }
 
+  context const* const ctx;
+
  protected:
   virtual bool _init(void*);
   virtual void _update(float dt);
   virtual void _draw();
-
-  context const* const _ctx;
 
  private:
   bool _initnvi(void* data) {

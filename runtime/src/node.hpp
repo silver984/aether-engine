@@ -22,10 +22,10 @@ class node final : public thisref<node> {
 
   static strongref<node> create(context const* ctx);
 
-  bool addchild(strongref<node> const& o);
+  strongref<node> addchild(strongref<node> const& o);
 
-  bool removechild(strongref<node> const& o);
-  bool removefromparent();
+  strongref<node> removechild(strongref<node> const& o);
+  strongref<node> removefromparent();
 
   bool containschild(strongref<node> const& o);
 
@@ -39,7 +39,7 @@ class node final : public thisref<node> {
       return nullptr;
     strongref<T> o(p);
     if (o) {
-      o->_node = this->_weakthis();
+      o->_owner = this->_weakthis();
       if (o->_initnvi(data)) {
         _comps.push_back(o);
         return o;
@@ -88,6 +88,12 @@ class node final : public thisref<node> {
   std::span<strongref<nodecomp> const> comps() const {
     return _comps;
   }
+
+  u64 childcount() const {
+    return _children.size();
+  }
+
+  u64 recursechildcount() const;
 
  private:
   void _update(float dt);

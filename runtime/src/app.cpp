@@ -36,7 +36,7 @@ void app::run() {
 }
 
 void app::_init() {
-  _logger._init();
+  _log._init();
   /* this is so damn ugly */
   SDL_Init(SDL_INIT_VIDEO);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
@@ -44,8 +44,8 @@ void app::_init() {
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, SDL_GL_CONTEXT_DEBUG_FLAG);
   _window._init();
-  _renderer._init(&_logger, _window._hnd);
-  _ctx = context(&_logger, &_window, &_renderer, &_scene);
+  _renderer._init(&_log, _window._hnd);
+  _ctx = context(&_log, &_window, &_renderer, &_scene);
   _scene._init(&_ctx);
   _isrunning = true;
 }
@@ -56,7 +56,7 @@ void app::_shutdown() {
   _renderer._shutdown();
   _window._shutdown();
   SDL_Quit();
-  _logger._shutdown();
+  _log._shutdown();
 }
 
 void app::_pollevents() {
