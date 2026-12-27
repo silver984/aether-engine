@@ -4,7 +4,6 @@
 */
 
 #include "shader.hpp"
-#include "assert.hpp"
 
 #include <glad/glad.h>
 
@@ -30,26 +29,30 @@ shader shader::create(u32 type) {
   return o;
 }
 
-void shader::set(std::string_view s) {
-  AETHER_ASSERT(_id != 0);
+bool shader::set(std::string_view s) {
+  if (!valid())
+    return false;
   char const* cstr = s.data();
-  int const   len  = (int) s.size();
+  i32 const   len  = (i32) s.size();
   glShaderSource(_id, 1, &cstr, &len);
+  return true;
 }
 
 bool shader::compile() {
-  AETHER_ASSERT(_id != 0);
+  if (!valid())
+    return false;
   glCompileShader(_id);
-  int o{};
+  i32 o{};
   glGetShaderiv(_id, GL_COMPILE_STATUS, &o);
   return o == GL_TRUE;
 }
 
-void shader::release() {
-  if (_id == 0)
-    return;
+bool shader::release() {
+  if (!valid())
+    return false;
   glDeleteShader(_id);
   _id = 0;
+  return true;
 }
 
 shader& shader::_mov(shader& o) {

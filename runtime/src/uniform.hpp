@@ -21,11 +21,11 @@ class uniform final {
   static uniform from(shaderprog const& p, std::string_view s);
 
   void mat3fv(mat3 const& o);
-  void uni4f(vec4f o);
-  void uni1i(int o);
+  void uni4f(vec4f32 o);
+  void uni1i(i32 o);
 
  private:
-  int _loc{};
+  i32 _loc{};
 };
 
 }

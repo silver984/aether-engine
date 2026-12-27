@@ -6,7 +6,7 @@
 #ifndef __AETHER_SHADERPROG_HPP__
 #define __AETHER_SHADERPROG_HPP__
 
-#include "int.hpp"
+#include "primtypes.hpp"
 #include "shader.hpp"
 
 namespace aether {
@@ -25,20 +25,23 @@ class shaderprog final {
 
   static shaderprog create();
 
-  void release();
+  bool release();
 
-  void attach(shader const& s);
-  void detach(shader const& s);
+  bool attach(shader const& s);
+  bool detach(shader const& s);
 
-  void use();
-  void unuse();
+  bool use();
+  bool cease();
 
   bool link();
 
+  bool valid() const {
+    return _id != 0;
+  }
+
  private:
   shaderprog& _mov(shaderprog& o);
-
-  u32 _curuse() const;
+  u32         _cur() const;
 
   u32 _id{};
   u32 _prevuse{};

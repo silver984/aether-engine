@@ -30,7 +30,7 @@ texture texture::gen() {
   return o;
 }
 
-void texture::spec(u8* data, vec2i bounds, u32 internalfmt, u32 fmt) {
+void texture::spec(u8* data, vec2i32 bounds, u32 internalfmt, u32 fmt) {
   AETHER_ASSERT(_curbound() == _id);
   glTexImage2D(GL_TEXTURE_2D, 0, internalfmt, bounds[0], bounds[1], 0, fmt, GL_UNSIGNED_BYTE, (void*) data);
   setfilter(GL_NEAREST);

@@ -4,7 +4,7 @@
 */
 
 #include "logsys.hpp"
-#include "int.hpp"
+#include "primtypes.hpp"
 
 #include <chrono>
 #include <filesystem>

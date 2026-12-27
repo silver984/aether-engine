@@ -6,7 +6,7 @@
 #ifndef __AETHER_FRAMEPACER_HPP__
 #define __AETHER_FRAMEPACER_HPP__
 
-#include "int.hpp"
+#include "primtypes.hpp"
 
 namespace aether {
 
@@ -21,7 +21,6 @@ class framepacer final {
  private:
   u64 _nextns;
   u64 _ns;
-
   u32 _tarfps;
 };
 

@@ -6,46 +6,43 @@
 #ifndef __AETHER_SHADER_HPP__
 #define __AETHER_SHADER_HPP__
 
-#include "int.hpp"
+#include "primtypes.hpp"
 
 #include <string_view>
 
 namespace aether {
 
-constexpr std::string_view vertexshadersrc = R"(
-#version 330 core
+constexpr char const* vertexshadersrc = R"(#version 330 core
 
-uniform mat3 uproj;
+uniform mat3 proj;
+uniform mat3 model;
 
-layout(location = 0) in vec2 apos;
-layout(location = 1) in vec2 atexuv;
-layout(location = 2) in vec4 acolor;
+layout(location = 0) in vec2 attrpos;
+layout(location = 1) in vec2 attrtexuv;
+layout(location = 2) in vec4 attrcolor;
 
-out vec2 vtxtexuv;
-out vec4 vtxcolor;
+out vec2 texuv;
+out vec4 color;
 
 void main() {
-  vec3 pos = uproj * vec3(apos, 1.0);
+  vec3 pos = proj * model * vec3(attrpos, 1.0);
   gl_Position = vec4(pos.xy, 0.0, 1.0);
-  vtxtexuv = atexuv;
-  vtxcolor = acolor;
-}
-)";
+  texuv = attrtexuv;
+  color = attrcolor;
+})";
 
-constexpr std::string_view fragshadersrc = R"(
-#version 330 core
+constexpr char const* fragshadersrc = R"(#version 330 core
 
-uniform sampler2D usampler;
+uniform sampler2D sampler;
 
-in vec2 vtxtexuv;
-in vec4 vtxcolor;
+in vec2 texuv;
+in vec4 color;
 
 out vec4 fragcolor;
 
 void main() {
-  fragcolor = texture(usampler, vtxtexuv) * vtxcolor;
-}
-)";
+  fragcolor = texture(sampler, texuv) * color;
+})";
 
 class shader final {
  public:
@@ -60,11 +57,13 @@ class shader final {
 
   static shader create(u32 type);
 
-  void set(std::string_view s);
-
+  bool set(std::string_view s);
   bool compile();
+  bool release();
 
-  void release();
+  bool valid() const {
+    return _id != 0;
+  }
 
  private:
   shader& _mov(shader& o);

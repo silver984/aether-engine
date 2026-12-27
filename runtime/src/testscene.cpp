@@ -14,7 +14,7 @@ bool testscene::_init(void*) {
   if (!scene::_init(nullptr))
     return false;
   logsys* l = this->ctx->log;
-  l->info("wsp");
+  l->info("hello from testscene");
   strongref<node> n = node::create(ctx);
   if (!n)
     return false;

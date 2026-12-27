@@ -19,23 +19,23 @@ class transformcomp : public nodecomp {
  public:
   using nodecomp::nodecomp;
 
-  void setpos(vec2f o);
+  void setpos(vec2f32 o);
   void setposx(float o);
   void setposy(float o);
 
-  void setsize(vec2f o);
+  void setsize(vec2f32 o);
   void setsizex(float o);
   void setsizey(float o);
 
-  void setanchor(vec2f o);
+  void setanchor(vec2f32 o);
   void setanchorx(float o);
   void setanchory(float o);
 
-  void setshear(vec2f o);
+  void setshear(vec2f32 o);
   void setshearx(float o);
   void setsheary(float o);
 
-  void setscale(vec2f o);
+  void setscale(vec2f32 o);
   void setscalex(float o);
   void setscaley(float o);
 
@@ -45,23 +45,23 @@ class transformcomp : public nodecomp {
   void setflipx(bool o);
   void setflipy(bool o);
 
-  vec2f pos() const {
+  vec2f32 pos() const {
     return _pos;
   }
 
-  vec2f size() const {
+  vec2f32 size() const {
     return _size;
   }
 
-  vec2f anchor() const {
+  vec2f32 anchor() const {
     return _anchor;
   }
 
-  vec2f shear() const {
+  vec2f32 shear() const {
     return _shear;
   }
 
-  vec2f scale() const {
+  vec2f32 scale() const {
     return _scale;
   }
 
@@ -87,12 +87,12 @@ class transformcomp : public nodecomp {
 
   mat3 _m = mat3::iden();
 
-  vec2f _pos;
-  vec2f _size;
+  vec2f32 _pos;
+  vec2f32 _size;
   /* normalized */
-  vec2f _anchor{0.5f};
-  vec2f _shear;
-  vec2f _scale{1.f};
+  vec2f32 _anchor{0.5f};
+  vec2f32 _shear;
+  vec2f32 _scale{1.f};
 
   /* degrees */
   float _rot = 0.f;

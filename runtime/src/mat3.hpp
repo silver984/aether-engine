@@ -6,7 +6,7 @@
 #ifndef __AETHER_MAT3_HPP__
 #define __AETHER_MAT3_HPP__
 
-#include "int.hpp"
+#include "primtypes.hpp"
 #include "vectypes.hpp"
 
 #include <cmath>
@@ -32,40 +32,40 @@ class mat3 final {
     return o;
   }
 
-  static mat3 rotrad(float v) {
-    float const c = std::cos(v);
-    float const s = std::sin(v);
-    mat3        o = iden();
-    o[0, 0]       = c;
-    o[0, 1]       = -s;
-    o[1, 0]       = s;
-    o[1, 1]       = c;
+  static mat3 rotrad(f32 v) {
+    f32 const c = std::cos(v);
+    f32 const s = std::sin(v);
+    mat3      o = iden();
+    o[0, 0]     = c;
+    o[0, 1]     = -s;
+    o[1, 0]     = s;
+    o[1, 1]     = c;
     return o;
   }
 
-  static mat3 skewrad(vec2f v) {
-    vec2f const t(std::tan(v[0]), std::tan(v[1]));
-    mat3        o = iden();
-    o[0, 1]       = t[0];
-    o[1, 0]       = t[1];
+  static mat3 skewrad(vec2f32 v) {
+    vec2f32 const t(std::tan(v[0]), std::tan(v[1]));
+    mat3          o = iden();
+    o[0, 1]         = t[0];
+    o[1, 0]         = t[1];
     return o;
   }
 
-  constexpr static mat3 translate(vec2f v) {
+  constexpr static mat3 translate(vec2f32 v) {
     mat3 o  = iden();
     o[0, 2] = v[0];
     o[1, 2] = v[1];
     return o;
   }
 
-  constexpr static mat3 scale(vec2f v) {
+  constexpr static mat3 scale(vec2f32 v) {
     mat3 o  = iden();
     o[0, 0] = v[0];
     o[1, 1] = v[1];
     return o;
   }
 
-  constexpr static mat3 orthoproj(vec2f v) {
+  constexpr static mat3 orthoproj(vec2f32 v) {
     mat3 o  = iden();
     o[0, 0] = 2.f / v[0];
     o[1, 1] = -2.f / v[1];
@@ -75,19 +75,20 @@ class mat3 final {
     return o;
   }
 
-  constexpr vec2f transform(vec2f v) const {
-    return vec2f(v[0] * (*this)[0, 0] + v[1] * (*this)[0, 1] + (*this)[0, 2], v[0] * (*this)[1, 0] + v[1] * (*this)[1, 1] + (*this)[1, 2]);
+  constexpr vec2f32 transform(vec2f32 v) const {
+    return vec2f32(v[0] * (*this)[0, 0] + v[1] * (*this)[0, 1] + (*this)[0, 2],
+                   v[0] * (*this)[1, 0] + v[1] * (*this)[1, 1] + (*this)[1, 2]);
   }
 
-  constexpr vec2f translate() const {
-    return vec2f((*this)[0, 2], (*this)[1, 2]);
+  constexpr vec2f32 translate() const {
+    return vec2f32((*this)[0, 2], (*this)[1, 2]);
   }
 
-  constexpr float* data() {
+  constexpr f32* data() {
     return _m;
   }
 
-  constexpr float const* data() const {
+  constexpr f32 const* data() const {
     return _m;
   }
 
@@ -96,7 +97,7 @@ class mat3 final {
     constexpr auto range = std::views::iota(0, 3);
     for (size_t row : range) {
       for (size_t col : range) {
-        float sum{};
+        f32 sum{};
         for (size_t i : range)
           sum += (*this)[row, i] * m[i, col];
         o[row, col] = sum;
@@ -106,7 +107,7 @@ class mat3 final {
   }
 
  private:
-  float _m[9]{};
+  f32 _m[9]{};
 };
 
 }

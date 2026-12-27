@@ -31,7 +31,7 @@ class node final : public thisref<node> {
 
   /*
   ** due to the headaches of ownership, dont allow arbitrary creation of node components via a simple static create function
-  ** instead, let the owning node create it for you instead
+  ** instead, let the owning node create it for you
   ** additionally, youre also not able to push your component into a node
   */
   template <isnodecomp T>

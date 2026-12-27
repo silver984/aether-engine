@@ -6,7 +6,7 @@
 #ifndef __AETHER_TEXTURE_HPP__
 #define __AETHER_TEXTURE_HPP__
 
-#include "int.hpp"
+#include "primtypes.hpp"
 #include "vectypes.hpp"
 
 #include <glad/glad.h>
@@ -26,7 +26,7 @@ class texture final {
 
   static texture gen();
 
-  void spec(u8* data, vec2i bounds, u32 internalfmt, u32 fmt);
+  void spec(u8* data, vec2i32 bounds, u32 internalfmt, u32 fmt);
 
   void setfilter(u32 f);
 
@@ -37,8 +37,7 @@ class texture final {
 
  private:
   texture& _mov(texture& o);
-
-  u32 _curbound() const;
+  u32      _curbound() const;
 
   u32 _id{};
   u32 _prevbound{};

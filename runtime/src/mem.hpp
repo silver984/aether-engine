@@ -6,7 +6,7 @@
 #ifndef __AETHER_MEM_HPP__
 #define __AETHER_MEM_HPP__
 
-#include "int.hpp"
+#include "primtypes.hpp"
 
 #include <utility>
 

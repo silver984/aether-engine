@@ -6,8 +6,8 @@
 #ifndef __AETHER_REFBLOCK_HPP__
 #define __AETHER_REFBLOCK_HPP__
 
-#include "int.hpp"
 #include "mem.hpp"
+#include "primtypes.hpp"
 
 namespace aether {
 

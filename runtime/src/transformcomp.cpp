@@ -11,7 +11,7 @@
 
 namespace aether {
 
-void transformcomp::setpos(vec2f o) {
+void transformcomp::setpos(vec2f32 o) {
   setposx(o[0]);
   setposy(o[1]);
 }
@@ -30,7 +30,7 @@ void transformcomp::setposy(float o) {
   _recursedirty();
 }
 
-void transformcomp::setsize(vec2f o) {
+void transformcomp::setsize(vec2f32 o) {
   setsizex(o[0]);
   setsizey(o[1]);
 }
@@ -49,7 +49,7 @@ void transformcomp::setsizey(float o) {
   _recursedirty();
 }
 
-void transformcomp::setanchor(vec2f o) {
+void transformcomp::setanchor(vec2f32 o) {
   setanchorx(o[0]);
   setanchory(o[1]);
 }
@@ -70,7 +70,7 @@ void transformcomp::setanchory(float o) {
   _recursedirty();
 }
 
-void transformcomp::setshear(vec2f o) {
+void transformcomp::setshear(vec2f32 o) {
   setshearx(o[0]);
   setsheary(o[1]);
 }
@@ -89,7 +89,7 @@ void transformcomp::setsheary(float o) {
   _recursedirty();
 }
 
-void transformcomp::setscale(vec2f o) {
+void transformcomp::setscale(vec2f32 o) {
   setscalex(o[0]);
   setscaley(o[1]);
 }
@@ -162,8 +162,8 @@ void transformcomp::_updmat() {
   constexpr float d2r = std::numbers::pi_v<float> / 180.f;
   mat3 const      t   = mat3::translate(_pos);
   mat3 const      r   = mat3::rotrad(_rot * d2r);
-  mat3 const      s   = mat3::scale(_scale * vec2f(_flip[0] ? -1.f : 1.f, _flip[1] ? -1.f : 1.f));
-  mat3 const      k   = mat3::skewrad(_shear * vec2f(d2r));
+  mat3 const      s   = mat3::scale(_scale * vec2f32(_flip[0] ? -1.f : 1.f, _flip[1] ? -1.f : 1.f));
+  mat3 const      k   = mat3::skewrad(_shear * vec2f32(d2r));
   mat3 const      a   = mat3::translate(-_anchor * _size);
   _m                  = t * r * s * k * a;
   if (strongref<node> p = this->owner()->parent()) {

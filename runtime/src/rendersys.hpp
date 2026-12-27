@@ -6,8 +6,8 @@
 #ifndef __AETHER_RENDERER_HPP__
 #define __AETHER_RENDERER_HPP__
 
-#include "int.hpp"
 #include "logsys.hpp"
+#include "primtypes.hpp"
 
 #include <SDL3/SDL.h>
 

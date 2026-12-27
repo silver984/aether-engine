@@ -6,8 +6,8 @@
 #ifndef __AETHER_VECTYPES_HPP__
 #define __AETHER_VECTYPES_HPP__
 
-#include "int.hpp"
 #include "mathops.hpp"
+#include "primtypes.hpp"
 
 #include <ranges>
 #include <type_traits>
@@ -158,15 +158,14 @@ class vec final {
   T _v[Cap]{};
 };
 
-template <arithmetic T = float>
+template <arithmetic T = f32>
 using vec2 = vec<T, 2>;
 
-template <arithmetic T = float>
+template <arithmetic T = f32>
 using vec4 = vec<T, 4>;
 
-using vec2f = vec2<>;
+using vec2f32 = vec2<>;
 
-using vec2i   = vec2<int>;
 using vec2i8  = vec2<i8>;
 using vec2i16 = vec2<i16>;
 using vec2i32 = vec2<i32>;
@@ -177,9 +176,8 @@ using vec2u16 = vec2<u16>;
 using vec2u32 = vec2<u32>;
 using vec2u64 = vec2<u64>;
 
-using vec4f = vec4<>;
+using vec4f32 = vec4<>;
 
-using vec4i   = vec4<int>;
 using vec4i8  = vec4<i8>;
 using vec4i16 = vec4<i16>;
 using vec4i32 = vec4<i32>;

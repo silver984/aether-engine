@@ -6,7 +6,7 @@
 #ifndef __AETHER_DTSAMPLER_HPP__
 #define __AETHER_DTSAMPLER_HPP__
 
-#include "int.hpp"
+#include "primtypes.hpp"
 
 namespace aether {
 
@@ -16,14 +16,13 @@ class delta final {
 
   void sample();
 
-  float get() const {
+  f32 get() const {
     return _val;
   }
 
  private:
   u64 _lastns;
-
-  float _val;
+  f32 _val;
 };
 
 }

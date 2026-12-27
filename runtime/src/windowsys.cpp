@@ -9,9 +9,9 @@
 namespace aether {
 
 void windowsys::_init() {
-  constexpr vec2i size(1280, 720);
-  constexpr float sizequot = (float) size[0] / size[1];
-  _hnd                     = SDL_CreateWindow("Aether Engine", size[0], size[1], SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+  constexpr vec2i32 size(1280, 720);
+  constexpr float   sizequot = (float) size[0] / size[1];
+  _hnd                       = SDL_CreateWindow("Aether Engine", size[0], size[1], SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
   SDL_SetWindowMinimumSize(_hnd, size[0] / 2, size[1] / 2);
   SDL_SetWindowAspectRatio(_hnd, sizequot, sizequot);
 }
