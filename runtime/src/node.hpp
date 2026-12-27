@@ -73,7 +73,7 @@ class node final : public thisref<node> {
     /* false if component is null (not found) or if its in use somewhere else (presumably another component) */
     /* components can use other components as dependencies */
     /* because of this, arbitrary removals are guarded */
-    if (!c || c.strongcount() > 1)
+    if (!c || c.strongcount() > 2)
       return false;
     strongref<nodecomp> o = static_strong_cast<nodecomp>(c);
     std::erase(_comps, o);
