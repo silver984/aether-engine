@@ -18,7 +18,7 @@ namespace aether {
 class node final : public thisref<node> {
  public:
   node(context const* ctx)
-    : _ctx(ctx) {}
+    : ctx(ctx) {}
 
   static strongref<node> create(context const* ctx);
 
@@ -29,12 +29,17 @@ class node final : public thisref<node> {
 
   bool containschild(strongref<node> const& o);
 
+  /*
+  ** due to the headaches of ownership, dont allow arbitrary creation of node components via a simple static create function
+  ** instead, let the owning node create it for you instead
+  ** additionally, youre also not able to push your component into a node
+  */
   template <isnodecomp T>
   strongref<T> addcomp(void* data = nullptr) {
     /* if component already found, return it */
     if (strongref<T> c = getcomp<T>())
       return c;
-    T* p = mem::alloc<T>(_ctx);
+    T* p = mem::alloc<T>(ctx);
     if (!p)
       return nullptr;
     strongref<T> o(p);
@@ -44,6 +49,7 @@ class node final : public thisref<node> {
         _comps.push_back(o);
         return o;
       }
+      return nullptr;
     }
     mem::free(p);
     return nullptr;
@@ -95,6 +101,8 @@ class node final : public thisref<node> {
 
   u64 recursechildcount() const;
 
+  context const* const ctx;
+
  private:
   void _update(float dt);
   void _draw();
@@ -108,7 +116,6 @@ class node final : public thisref<node> {
   std::vector<strongref<nodecomp>> _comps;
   weakref<node>                    _parent;
   weakref<class scene>             _scene;
-  context const* const             _ctx;
 
   friend class scene;
 };

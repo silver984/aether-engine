@@ -28,7 +28,7 @@ strongref<node> node::addchild(strongref<node> const& o) {
     return o;
   o->removefromparent();
   _children.push_back(o);
-  o->_parent = this->_strongthis();
+  o->_parent = s;
   o->_on_parented();
   return o;
 }

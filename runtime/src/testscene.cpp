@@ -16,6 +16,8 @@ bool testscene::_init(void*) {
   logsys* l = this->ctx->log;
   l->info("wsp");
   strongref<node> n = node::create(ctx);
+  if (!n)
+    return false;
   n->addcomp<testcomp>();
   this->add(n);
   return true;
