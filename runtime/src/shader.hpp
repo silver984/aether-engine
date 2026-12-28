@@ -12,48 +12,25 @@
 
 namespace aether {
 
-constexpr char const* vertexshadersrc = R"(#version 330 core
-
-uniform mat3 proj;
-uniform mat3 model;
-
-layout(location = 0) in vec2 attrpos;
-layout(location = 1) in vec2 attrtexuv;
-layout(location = 2) in vec4 attrcolor;
-
-out vec2 texuv;
-out vec4 color;
-
-void main() {
-  vec3 pos = proj * model * vec3(attrpos, 1.0);
-  gl_Position = vec4(pos.xy, 0.0, 1.0);
-  texuv = attrtexuv;
-  color = attrcolor;
-})";
-
-constexpr char const* fragshadersrc = R"(#version 330 core
-
-uniform sampler2D sampler;
-
-in vec2 texuv;
-in vec4 color;
-
-out vec4 fragcolor;
-
-void main() {
-  fragcolor = texture(sampler, texuv) * color;
-})";
-
 class shader final {
  public:
   shader() {}
-  shader(shader const&) = delete;
-  shader(shader&& o);
 
-  ~shader();
+  shader(shader const&) = delete;
+
+  shader(shader&& o) {
+    _mov(o);
+  }
+
+  ~shader() {
+    release();
+  }
 
   shader& operator=(shader const&) = delete;
-  shader& operator=(shader&& o);
+
+  shader& operator=(shader&& o) {
+    return _mov(o);
+  }
 
   static shader create(u32 type);
 

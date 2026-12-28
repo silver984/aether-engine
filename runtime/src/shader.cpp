@@ -11,18 +11,6 @@
 
 namespace aether {
 
-shader::shader(shader&& o) {
-  _mov(o);
-}
-
-shader::~shader() {
-  release();
-}
-
-shader& shader::operator=(shader&& o) {
-  return _mov(o);
-}
-
 shader shader::create(u32 type) {
   shader o;
   o._id = glCreateShader(type);

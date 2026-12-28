@@ -8,11 +8,16 @@
 
 namespace aether {
 
+class logsys;
+class windowsys;
+class renderersys;
+class scenesys;
+
 struct context final {
-  class logsys*    log;
-  class windowsys* window;
-  class rendersys* renderer;
-  class scenesys*  scene;
+  logsys*      log;
+  windowsys*   window;
+  renderersys* renderer;
+  scenesys*    scene;
 };
 
 }
